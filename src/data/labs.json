@@ -31,8 +31,8 @@
       "en": "Requires Android 7.0 or later. Model requests need an internet connection and a configured provider. Monet dynamic colors and wallpaper blur require Android 12 or later."
     },
     "installation": {
-      "ru": "Когда сборка станет доступна, открой скачанный APK на телефоне. Если Android запросит разрешение, разреши установку браузеру или файловому менеджеру, из которого открыт APK. После запуска подключи модель в разделе «Настройки → Модели».",
-      "en": "Once a build is available, open the downloaded APK on your phone. If Android prompts you, allow installs for the browser or file manager you opened it from. Then connect a model under Settings → Models."
+      "ru": "Открой скачанный APK на телефоне. Если Android запросит разрешение, разреши установку браузеру или файловому менеджеру, из которого открыт APK. После запуска подключи модель в разделе «Настройки → Модели».",
+      "en": "Open the downloaded APK on your phone. If Android prompts you, allow installs for the browser or file manager you opened it from. Then connect a model under Settings → Models."
     },
     "limitations": {
       "ru": "Среда Alpine ставится отдельно и работает на ARM64. Полный сценарий с Alpine ещё предстоит проверить на физическом устройстве.",
@@ -50,6 +50,26 @@
       }
     ],
     "releases": [
+      {
+    "version": "1.8.6",
+    "date": "2026-11-30",
+    "changes": [
+      {
+        "ru": "Первая публичная тестовая сборка.",
+        "en": "First public test build."
+      }
+    ],
+    "downloads": [
+      {
+        "label": {
+          "ru": "Скачать APK",
+          "en": "Download APK"
+        },
+        "url": "downloads/labs/PXL-Coding-1.8.6-release.apk"
+      }
+    ]
+  },
+   
       {
         "version": "1.8.5", "date": "2026-11-30",
         "changes": [{ "ru": "Обновлены проекты и подсказки. Предпросмотр теперь выглядит как чат, а Monet включён по умолчанию.", "en": "Updated projects and suggestions. Preview now matches the chat, and Monet is on by default." }],
