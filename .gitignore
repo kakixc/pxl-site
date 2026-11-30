@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+artifacts/
+/.codex-attachments/
+/.codex/
+/.agents/

@@ -1,0 +1,6 @@
+{
+  "connect": "kakixc/PXLNET-Connect",
+  "cone": "kakixc/PXL-Cone-Launcher",
+  "presence": "kakixc/PXLPresence",
+  "meshastick": "kakixc/pxl-meshtastic-firmware"
+}

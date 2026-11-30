@@ -1,0 +1,17 @@
+{
+  "name": "pxl-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs",
+    "content:update": "node scripts/update-releases.mjs",
+    "content:telegram": "node scripts/update-telegram.mjs"
+  },
+  "dependencies": { "astro": "^6.0.0" },
+  "devDependencies": { "@astrojs/check": "^0.9.4", "typescript": "~5.9.3" }
+}

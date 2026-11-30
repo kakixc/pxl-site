@@ -1,0 +1,211 @@
+---
+import Brand from './Brand.astro';
+import CollectibleMark from './CollectibleMark.astro';
+import Icon from './Icon.astro';
+import { type Locale } from '../data/products';
+
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+---
+<div id="pxl-signature" class="wrap footer-signature" data-pixel-signature>
+  <div class="signature-stage">
+    <button class="signature-button" type="button" aria-label={ru ? 'Пиксель PXL' : 'PXL pixel'} data-pixel-button><Brand /></button>
+    <svg class="signature-particles" viewBox="0 0 96 33" fill="currentColor" aria-hidden="true"></svg>
+    <button class="signature-remnant" type="button" data-pixel-remnant hidden>
+      <span class="remnant-pixel" aria-hidden="true"></span><span data-remnant-label>{ru ? 'Поймать пиксель' : 'Catch the pixel'}</span>
+    </button>
+  </div>
+  <p class="signature-toast" lang="en" role="status" data-pixel-toast></p>
+  <dialog class="pixel-game" aria-labelledby="pixel-game-title" data-pixel-game data-win={ru ? 'Собрано!' : 'You built the X!'} data-replay={ru ? 'Открыть игру' : 'Play again'}>
+    <div class="pixel-game-inner">
+      <form method="dialog" class="dialog-close"><button value="close" aria-label={ru ? 'Закрыть игру' : 'Close the game'}><Icon name="close" /></button></form>
+      <h2 id="pixel-game-title">{ru ? 'Собери X' : 'Build the X'}</h2>
+      <p>{ru ? 'Собери две светящиеся диагонали. Нажатие переключает клетку и её соседей по вертикали и горизонтали.' : 'Light up both diagonals. A move toggles the pixel you press and its neighbors above, below, left and right.'}</p>
+      <div class="pixel-board" role="group" aria-label={ru ? 'Игровое поле, 3 на 3' : '3 by 3 game board'}>
+        {Array.from({ length: 9 }, (_, i) => {
+          const row = Math.floor(i / 3) + 1;
+          const col = i % 3 + 1;
+          return <button type="button" data-cell={i} aria-pressed="false" aria-label={ru ? `Строка ${row}, столбец ${col}` : `Row ${row}, column ${col}`} />;
+        })}
+      </div>
+      <div class="pixel-game-result"><span>{ru ? 'Ходы' : 'Moves'} <output data-moves>0</output></span><p role="status" data-pixel-result></p><button class="button secondary" type="button" data-reset>{ru ? 'Сбросить' : 'Reset'}</button></div>
+    </div>
+  </dialog>
+  <dialog class="pixel-game collectibles-dialog" aria-labelledby="collectibles-title" data-collectibles>
+    <div class="pixel-game-inner">
+      <form method="dialog" class="dialog-close"><button value="close" aria-label={ru ? 'Закрыть коллекцию' : 'Close collectibles'}><Icon name="close" /></button></form>
+      <h2 id="collectibles-title">PXL Collectibles</h2>
+      <article class="collectible-item" data-collectible>
+        <CollectibleMark kind="first" />
+        <div><h3>{ru ? 'Первый пиксель' : 'First Pixel'}</h3>
+          <p data-collectible-locked>{ru ? 'Значок открывается после решения секретной головоломки PXL.' : 'Solve the secret PXL puzzle to unlock this badge.'}</p>
+          <p data-collectible-owned hidden>{ru ? 'Значок получен. Он сохранён в этом браузере.' : 'Badge earned and saved in this browser.'}</p>
+        </div>
+      </article>
+      <article class="collectible-item" data-signature-badge>
+        <CollectibleMark kind="signature" />
+        <div><h3>{ru ? 'Пиксельная подпись' : 'Pixel Signature'}</h3>
+          <p data-signature-locked>{ru ? 'Нарисуй PXL в Playground.' : 'Draw PXL in the Playground.'}</p>
+          <p data-signature-owned hidden>{ru ? 'Значок получен.' : 'Badge earned.'}</p>
+        </div>
+      </article>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const signature = document.querySelector<HTMLElement>('[data-pixel-signature]');
+  const trigger = signature?.querySelector<HTMLButtonElement>('[data-pixel-button]');
+  const toast = signature?.querySelector<HTMLElement>('[data-pixel-toast]');
+  const game = signature?.querySelector<HTMLDialogElement>('[data-pixel-game]');
+  const remnant = signature?.querySelector<HTMLButtonElement>('[data-pixel-remnant]');
+  const collection = signature?.querySelector<HTMLDialogElement>('[data-collectibles]');
+  const collectionTrigger = document.querySelector<HTMLButtonElement>('[data-collectibles-trigger]');
+  const collectionWidget = document.querySelector<HTMLElement>('[data-footer-collection]');
+  const collectionProgress = collectionWidget?.querySelector<HTMLElement>('[data-collection-progress]');
+
+  if (signature && trigger && toast && game && remnant && collection && collectionTrigger) {
+    const glyph = trigger.querySelector<SVGSVGElement>('svg');
+    const particles = signature.querySelector<SVGSVGElement>('.signature-particles');
+    const shape = glyph?.querySelector<SVGPathElement>('path');
+    const dot = glyph?.querySelector<SVGCircleElement>('circle');
+    const fragments: { node: SVGRectElement; vx: number; vy: number; spin: number }[] = [];
+
+    if (shape && dot && particles && typeof shape.isPointInStroke === 'function') {
+      for (let y = 2; y < 33; y += 3) {
+        for (let x = 1; x < 96; x += 3) {
+          const point = new DOMPoint(x, y);
+          const accent = dot.isPointInFill(point);
+          if (!accent && !shape.isPointInStroke(point)) continue;
+          const node = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          node.setAttribute('x', String(x - .96));
+          node.setAttribute('y', String(y - .96));
+          node.setAttribute('width', '1.92');
+          node.setAttribute('height', '1.92');
+          node.setAttribute('rx', '.24');
+          if (accent) node.classList.add('accent');
+          particles.append(node);
+          fragments.push({
+            node, vx: (x - 48) * .28 + (y % 5) - 2, vy: -9 - ((x * 11 + y) % 18), spin: ((x * 7 + y) % 160) - 80,
+          });
+        }
+      }
+    }
+
+    function drop() {
+      if (!glyph || !particles || !fragments.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      const duration = 710;
+      glyph.animate([{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0 }], duration);
+      particles.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .67 }, { opacity: 0 }], duration);
+      for (const { node, vx, vy, spin } of fragments) {
+        node.animate([0, .17, .34, .51, .68, .85, 1].map(offset => ({
+          offset,
+          transform: `translate(${vx * offset}px, ${vy * offset + 100 * offset ** 2}px) rotate(${spin * offset}deg)`,
+        })), duration);
+      }
+      return true;
+    }
+
+    let taps = 0;
+    let toastTimeout = 0;
+    trigger.addEventListener('click', () => {
+      taps = 1;
+      signature.dataset.fallen = '';
+      const animated = drop();
+      trigger.disabled = true;
+      toast.textContent = 'You found a pixel!';
+      remnant.hidden = false;
+      window.setTimeout(() => {
+        if (document.activeElement === document.body || document.activeElement === trigger) remnant.focus({ preventScroll: true });
+      }, animated ? 540 : 0);
+      toastTimeout = window.setTimeout(() => { toast.textContent = ''; }, 2200);
+    });
+    remnant.addEventListener('click', () => {
+      if (taps < 4) taps++;
+      if (taps < 4) {
+        window.clearTimeout(toastTimeout);
+        toast.textContent = 'You found a pixel!';
+        toastTimeout = window.setTimeout(() => { toast.textContent = ''; }, 1250);
+        return;
+      }
+      const label = remnant.querySelector('[data-remnant-label]');
+      if (label) label.textContent = game.dataset.replay || '';
+      remnant.setAttribute('aria-haspopup', 'dialog');
+      if (!game.open) game.showModal();
+    });
+
+    const collectible = collection.querySelector<HTMLElement>('[data-collectible]');
+    const lockedCopy = collection.querySelector<HTMLElement>('[data-collectible-locked]');
+    const ownedCopy = collection.querySelector<HTMLElement>('[data-collectible-owned]');
+    const signatureBadge = collection.querySelector<HTMLElement>('[data-signature-badge]');
+    let firstEarned = false;
+    let signatureEarned = false;
+    function showBadges() {
+      collectible?.toggleAttribute('data-owned', firstEarned);
+      signatureBadge?.toggleAttribute('data-owned', signatureEarned);
+      collectionWidget?.toggleAttribute('data-has-badge', firstEarned || signatureEarned);
+      collectionWidget?.querySelector('[data-badge-preview="first"]')?.toggleAttribute('data-owned', firstEarned);
+      collectionWidget?.querySelector('[data-badge-preview="signature"]')?.toggleAttribute('data-owned', signatureEarned);
+      if (collectionProgress) collectionProgress.textContent = `${Number(firstEarned) + Number(signatureEarned)} / 2 ${collectionProgress.dataset.label}`;
+      if (lockedCopy) lockedCopy.hidden = firstEarned;
+      if (ownedCopy) ownedCopy.hidden = !firstEarned;
+      const signatureLocked = signatureBadge?.querySelector<HTMLElement>('[data-signature-locked]');
+      const signatureOwned = signatureBadge?.querySelector<HTMLElement>('[data-signature-owned]');
+      if (signatureLocked) signatureLocked.hidden = signatureEarned;
+      if (signatureOwned) signatureOwned.hidden = !signatureEarned;
+    }
+    try {
+      firstEarned = localStorage.getItem('pxl-first-pixel') === 'earned';
+      signatureEarned = localStorage.getItem('pxl-pixel-signature') === 'earned';
+    } catch { /* The live badges still work. */ }
+    document.addEventListener('pxl:pixel-signature', () => { signatureEarned = true; showBadges(); });
+    showBadges();
+    collectionTrigger.addEventListener('click', () => collection.showModal());
+    collection.addEventListener('close', () => collectionTrigger.focus());
+
+    const target = 0b101010101;
+    const toggleMasks = Array.from({ length: 9 }, (_, i) => {
+      const row = Math.floor(i / 3);
+      const column = i % 3;
+      return [[row, column], [row - 1, column], [row + 1, column], [row, column - 1], [row, column + 1]]
+        .filter(([r, c]) => r >= 0 && r < 3 && c >= 0 && c < 3)
+        .reduce((mask, [r, c]) => mask | (1 << (r * 3 + c)), 0);
+    });
+    const start = [0, 4, 7].reduce((mask, i) => mask ^ toggleMasks[i], target);
+    const cells = game.querySelectorAll<HTMLButtonElement>('[data-cell]');
+    const counter = game.querySelector<HTMLOutputElement>('[data-moves]');
+    const result = game.querySelector<HTMLElement>('[data-pixel-result]');
+    let board = start;
+    let moves = 0;
+
+    const render = () => {
+      const complete = board === target;
+      game.toggleAttribute('data-complete', complete);
+      cells.forEach((cell, i) => {
+        cell.setAttribute('aria-pressed', String(Boolean(board & (1 << i))));
+        cell.setAttribute('aria-disabled', String(complete));
+      });
+      if (counter) counter.value = String(moves);
+      if (result) result.textContent = complete ? game.dataset.win || '' : '';
+      if (complete) {
+        firstEarned = true;
+        showBadges();
+        try { localStorage.setItem('pxl-first-pixel', 'earned'); } catch { /* This session still shows the reward. */ }
+      }
+    };
+
+    cells.forEach((cell, i) => cell.addEventListener('click', () => {
+      if (board === target) return;
+      board ^= toggleMasks[i];
+      moves++;
+      render();
+    }));
+    game.querySelector('[data-reset]')?.addEventListener('click', () => {
+      board = start;
+      moves = 0;
+      render();
+    });
+    game.addEventListener('close', () => remnant.focus());
+    render();
+  }
+</script>

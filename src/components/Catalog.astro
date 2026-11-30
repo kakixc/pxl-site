@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { catalog, productIds, products, service, type Locale } from '../data/products';
+import { asset, channelLabel, latest, page, version } from '../data/site';
+
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+---
+<div class="wrap content-stack catalog">
+  <section class="catalog-group" aria-labelledby="published-title">
+    <h2 id="published-title">{ru ? 'Доступно сейчас' : 'Available now'}</h2>
+    <div class="project-list">
+      {productIds.map(id => {
+        const product = products[id];
+        const release = latest(id);
+        return <article class={`project-row project-${id}`}>
+          <div class="project-symbol" aria-hidden="true">{product.icon ? <img src={asset(`media/${product.icon}`)} width="46" height="46" alt="" /> : <span>PXL</span>}</div>
+          <div><h3><a href={page(lang, `products/${id}`)}>{product.name}<Icon name="arrow" /></a></h3><p>{product.summary[lang]}</p></div>
+          <div class="project-meta"><span>{product.platform}</span><small>{id === 'meshastick' ? 'PXL 0.2' : version(release)} · {channelLabel(release.channel, lang)}</small></div>
+        </article>;
+      })}
+      <article class="project-row service-row">
+        <div class="project-symbol" aria-hidden="true"><span>PXL</span></div>
+        <div><h3>{service.name}</h3><p>{service.description[lang]}</p></div>
+        <div class="row-links">{service.links?.map(link => <a href={link.url}>{link.label[lang]} <Icon name="external" /></a>)}</div>
+      </article>
+    </div>
+  </section>
+  {catalog.map(group => <section class="catalog-group" id={group.id}><h2>{group.name[lang]}</h2><div class="project-list">
+    {group.items.map(item => <article class="project-row simple"><div><h3>{item.name}</h3><p>{item.description[lang]}</p></div>{item.status && <span class="project-meta">{item.status[lang]}</span>}</article>)}
+  </div></section>)}
+</div>

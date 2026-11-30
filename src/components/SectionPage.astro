@@ -1,0 +1,38 @@
+---
+import Catalog from './Catalog.astro';
+import Icon from './Icon.astro';
+import Releases from './Releases.astro';
+import Site from '../layouts/Site.astro';
+import { contacts, productIds, products, repoUrl, type Locale } from '../data/products';
+import { page, sections } from '../data/site';
+
+const { lang, route } = Astro.props as { lang: Locale; route: (typeof sections)[number] };
+const ru = lang === 'ru';
+const copy = {
+  products: ru ? ['Продукты', 'Приложения, сервисы и инструменты PXL на разных этапах разработки.'] : ['Products', 'PXL apps, services and tools at different stages of development.'],
+  releases: ru ? ['Обновления', 'История публичных релизов приложений и прошивок PXL.'] : ['Releases', 'A history of public releases for PXL apps and firmware.'],
+  about: ru ? ['О PXL', 'PXL (kakixc) — независимый разработчик приложений, сервисов и инструментов.'] : ['About PXL', 'PXL (kakixc) is an independent developer of apps, services and tools.'],
+  support: ru ? ['Поддержка', 'Связь с PXL, помощь с PXLNET и сообщения об ошибках в публичных проектах.'] : ['Support', 'Contact PXL, get help with PXLNET, or report an issue in a public project.'],
+  privacy: ru ? ['Приватность', 'Как сайт PXL хранит настройки, обрабатывает переходы и использует GitHub Pages.'] : ['Privacy', 'How the PXL website stores preferences, handles external links and uses GitHub Pages.'],
+};
+const [title, description] = copy[route];
+---
+<Site {lang} {route} {title} {description}>
+  <header class="page-intro"><div class="wrap"><h1>{title}</h1><p>{description}</p></div></header>
+  {route === 'products' && <Catalog {lang} />}
+  {route === 'releases' && <div class="wrap content-stack release-page"><Releases {lang} /></div>}
+  {route === 'about' && <div class="wrap content-stack prose-page">
+    <section><h2>{ru ? 'Простые цифровые сервисы' : 'Simple digital services'}</h2><p>{ru ? 'PXL объединяет проекты для разных задач: подключение Android к VPN, управление сборками Minecraft, работа с локальными ИИ-агентами и интерфейсы устройств Meshtastic. Каждый продукт развивается отдельно, со своими требованиями и историей обновлений.' : 'PXL brings together projects for different jobs: connecting Android to a VPN, managing Minecraft instances, working with local AI agents, and using Meshtastic devices. Each product has its own requirements and release history.'}</p><a class="text-link" href={page(lang, 'products')}>{ru ? 'Посмотреть проекты' : 'Explore projects'} <Icon name="arrow" /></a></section>
+    <section><h2>{ru ? 'Разработчик' : 'Developer'}</h2><p>{ru ? 'PXL — публичное имя разработчика kakixc. Исходники и выпуски открытых проектов доступны на GitHub, новости экосистемы выходят в Telegram-канале PXL.' : 'PXL is the public name of developer kakixc. Source code and releases for open projects are available on GitHub, and ecosystem news appears in the PXL Telegram channel.'}</p><div class="actions"><a class="button primary" href={contacts.github}>kakixc · GitHub <Icon name="external" /></a><a class="button secondary" href={contacts.telegram}>{ru ? 'Канал PXL' : 'PXL channel'} <Icon name="external" /></a></div></section>
+  </div>}
+  {route === 'support' && <div class="wrap content-stack prose-page">
+    <section><h2>{ru ? 'Связаться с PXL' : 'Contact PXL'}</h2><p>{ru ? 'Вопросы о проектах и общую обратную связь можно отправить в Telegram. Общие новости публикуются в канале PXL.' : 'Send questions about the projects and general feedback through Telegram. Ecosystem news is published in the PXL channel.'}</p><div class="actions"><a class="button primary" href={contacts.support}>{ru ? 'Написать в Telegram' : 'Message on Telegram'} <Icon name="external" /></a><a class="button secondary" href={contacts.telegram}>{ru ? 'Канал PXL' : 'PXL channel'} <Icon name="external" /></a></div></section>
+    <section><h2>{ru ? 'Подписка и сервис PXLNET' : 'PXLNET service and subscription'}</h2><p>{ru ? 'По вопросам подписки и серверов используйте бота PXLNET. У сервиса отдельный канал новостей.' : 'Use the PXLNET bot for questions about subscriptions and servers. Service updates have their own channel.'}</p><div class="actions"><a class="button secondary" href={contacts.pxlnetBot}>{ru ? 'Бот PXLNET' : 'PXLNET bot'} <Icon name="external" /></a><a class="button secondary" href={contacts.pxlnetChannel}>{ru ? 'Канал PXLNET' : 'PXLNET channel'} <Icon name="external" /></a></div></section>
+    <section><h2>{ru ? 'Сообщить об ошибке' : 'Report an issue'}</h2><p>{ru ? 'Укажите версию продукта, платформу, шаги воспроизведения и результат. Перед публикацией логов удалите ключи, ссылки подписок и личные данные.' : 'Include the product version, platform, steps to reproduce and what happened. Remove keys, subscription links and personal information before posting logs.'}</p><ul class="support-list">{productIds.map(id => <li><a class="text-link" href={`${repoUrl(id)}/issues`}>{products[id].name} <Icon name="external" /></a></li>)}</ul></section>
+  </div>}
+  {route === 'privacy' && <div class="wrap content-stack prose-page">
+    <section><h2>{ru ? 'Страницы и настройки' : 'Pages and preferences'}</h2><p>{ru ? 'Сайт PXL состоит из статических страниц. На сайте нет учётных записей, форм, рекламных и аналитических скриптов или собственных cookies. Браузер хранит выбранную тему под ключом pxl-theme и полученные значки под ключами pxl-first-pixel и pxl-pixel-signature. Рисунок Playground хранится под ключом pxl-playground-drawing. Время начала посещения хранится в текущей вкладке под ключом pxl-visit-start. Эти данные остаются в браузере. Их можно удалить, очистив данные сайта.' : 'The PXL website consists of static pages. It uses no accounts, forms, advertising or analytics scripts, or first-party cookies. Your browser saves the selected theme under pxl-theme and earned badges under pxl-first-pixel and pxl-pixel-signature. The Playground drawing is stored under pxl-playground-drawing. The visit start time is stored in the current tab under pxl-visit-start. This data stays in your browser. Clear site data to remove it.'}</p></section>
+    <section><h2>{ru ? 'Хостинг' : 'Hosting'}</h2><p>{ru ? 'Публичная версия предназначена для GitHub Pages. При посещении размещённого сайта GitHub регистрирует IP-адрес в целях безопасности. Условия обработки описаны в документации GitHub.' : 'The public version is designed for GitHub Pages. When you visit a hosted site, GitHub logs your IP address for security purposes. GitHub’s documentation describes its handling of that information.'}</p><a class="text-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages <Icon name="external" /></a></section>
+    <section><h2>{ru ? 'Внешние ссылки и связь' : 'External links and contact'}</h2><p>{ru ? 'После перехода на GitHub, Telegram, Appteka или сайт отдельного продукта действуют правила выбранного сервиса. Эта страница относится к сайту экосистемы PXL.' : 'When you follow a link to GitHub, Telegram, Appteka or a product website, the destination service’s policies apply. This page covers the PXL ecosystem website.'}</p><a class="text-link" href={page(lang, 'support')}>{ru ? 'Связаться с PXL' : 'Contact PXL'} <Icon name="arrow" /></a></section>
+  </div>}
+</Site>

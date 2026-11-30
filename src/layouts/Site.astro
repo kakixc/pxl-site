@@ -1,0 +1,144 @@
+---
+import '../styles/site.css';
+import Brand from '../components/Brand.astro';
+import FooterWidgets from '../components/FooterWidgets.astro';
+import PixelGame from '../components/PixelGame.astro';
+import Icon from '../components/Icon.astro';
+import { contacts, type Locale } from '../data/products';
+import { asset, page } from '../data/site';
+
+interface Props { lang: Locale; route?: string; title: string; description: string; social?: string; noindex?: boolean; schema?: object }
+const { lang, route = '', title, description, social = 'pxl', noindex, schema } = Astro.props;
+const ru = lang === 'ru';
+const nav = [['products', 'Продукты', 'Products'], ['releases', 'Обновления', 'Releases'], ['about', 'О PXL', 'About'], ['support', 'Поддержка', 'Support']];
+const errorEn = (value: string) => noindex && ru ? value : undefined;
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const canonical = absolute(page(lang, route));
+const siteName = ru ? 'PXL — Простые цифровые сервисы' : 'PXL — Simple digital services';
+const headTitle = route ? `${title} · PXL` : siteName;
+const ogImage = absolute(asset(`social/${social}.jpg`));
+const entity = { '@type': 'Person', '@id': `${absolute(page('ru'))}#author`, name: 'PXL', alternateName: 'kakixc', url: absolute(page(lang, 'about')), sameAs: [contacts.github] };
+const graph = { '@context': 'https://schema.org', '@graph': [entity, { '@type': 'WebSite', '@id': `${absolute(page('ru'))}#site`, name: 'PXL', alternateName: siteName, url: absolute(page('ru')), inLanguage: ['ru', 'en'], publisher: { '@id': entity['@id'] } }, ...(schema ? [schema] : [])] };
+const google = import.meta.env.PXL_GOOGLE_VERIFICATION;
+const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{headTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="ru" href={absolute(page('ru', route))} />
+      <link rel="alternate" hreflang="en" href={absolute(page('en', route))} />
+      <link rel="alternate" hreflang="x-default" href={absolute(page('ru', route))} />
+    </>}
+    {google && <meta name="google-site-verification" content={google} />}
+    {yandex && <meta name="yandex-verification" content={yandex} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PXL" />
+    <meta property="og:title" content={headTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ru ? 'ru_RU' : 'en_US'} />
+    <meta property="og:locale:alternate" content={ru ? 'en_US' : 'ru_RU'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={headTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
+    <link rel="icon" href={asset('favicon.ico')} sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <style is:inline set:html={`@font-face{font-family:Golos;src:url(${asset('fonts/golos-latin.woff2')}) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Golos;src:url(${asset('fonts/golos-cyrillic.woff2')}) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}`} />
+    <script is:inline>
+      try {
+        const key = 'pxl-visit-start';
+        const start = Number(sessionStorage.getItem(key));
+        if (!Number.isFinite(start) || start <= 0) sessionStorage.setItem(key, String(Date.now()));
+      } catch { /* The clock can measure from the current page. */ }
+      try {
+        const choice = localStorage.getItem('pxl-theme');
+        if (choice === 'light' || choice === 'dark' || choice === 'system') document.documentElement.dataset.theme = choice;
+      } catch { /* Dark mode is the fallback. */ }
+    </script>
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a href="#main" class="skip" data-error-en-text={errorEn('Skip to content')}>{ru ? 'К содержанию' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={page(lang)} aria-label={ru ? 'PXL, главная' : 'PXL, home'} data-error-en-label={errorEn('PXL, home')} data-error-en-href={errorEn(page('en'))}><Brand /></a>
+        <nav class="desktop-nav" aria-label={ru ? 'Основное меню' : 'Main navigation'} data-error-en-label={errorEn('Main navigation')}>
+          {nav.map(([url, russian, english]) => <a href={page(lang, url)} aria-current={route === url ? 'page' : undefined} class:list={[{ active: route.startsWith(`${url}/`) }]} data-error-en-text={errorEn(english)} data-error-en-href={errorEn(page('en', url))}>{ru ? russian : english}</a>)}
+        </nav>
+        <div class="header-tools">
+          <div class="languages" aria-label={ru ? 'Язык' : 'Language'} data-error-en-label={errorEn('Language')}>
+            <span class="language-indicator" aria-hidden="true"></span>
+            <a href={page('ru', route)} hreflang="ru" lang="ru" aria-current={ru ? 'true' : undefined} aria-label="RU — русский">RU</a>
+            <a href={page('en', route)} hreflang="en" lang="en" aria-current={!ru ? 'true' : undefined} aria-label="EN — English">EN</a>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="true" aria-label={ru ? 'Тёмная тема' : 'Dark theme'} title={ru ? 'Переключить тему' : 'Switch theme'} data-error-en-label={errorEn('Dark theme')}>
+            <span class="to-light"><Icon name="sun" /></span><span class="to-dark"><Icon name="moon" /></span>
+          </button>
+          <details class="mobile-nav" data-mobile-nav>
+            <summary aria-label={ru ? 'Меню' : 'Menu'} title={ru ? 'Меню' : 'Menu'} data-error-en-label={errorEn('Menu')}><Icon name="menu" /></summary>
+            <nav aria-label={ru ? 'Основное меню' : 'Main navigation'} data-error-en-label={errorEn('Main navigation')}>{nav.map(([url, russian, english]) => <a href={page(lang, url)} aria-current={route === url ? 'page' : undefined} data-error-en-text={errorEn(english)} data-error-en-href={errorEn(page('en', url))}>{ru ? russian : english}</a>)}</nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      {!route && <FooterWidgets {lang} />}
+      <div class="wrap footer-inner">
+        <div><a class="brand" href={page(lang)} aria-label={ru ? 'PXL, главная' : 'PXL, home'} data-error-en-label={errorEn('PXL, home')} data-error-en-href={errorEn(page('en'))}><Brand /></a><p data-error-en-text={errorEn('An independent project by kakixc')}>{ru ? 'Независимый проект kakixc' : 'An independent project by kakixc'}</p></div>
+        <nav aria-label={ru ? 'Ссылки в подвале' : 'Footer links'} data-error-en-label={errorEn('Footer links')}>
+          <a href={contacts.github}>GitHub <Icon name="external" /></a>
+          <a href={contacts.telegram}>Telegram <Icon name="external" /></a>
+          <a href={page(lang, 'support')} data-error-en-text={errorEn('Support')} data-error-en-href={errorEn(page('en', 'support'))}>{ru ? 'Поддержка' : 'Support'}</a>
+          <a href={page(lang, 'privacy')} data-error-en-text={errorEn('Privacy')} data-error-en-href={errorEn(page('en', 'privacy'))}>{ru ? 'Приватность' : 'Privacy'}</a>
+        </nav>
+      </div>
+      {!route && <PixelGame {lang} />}
+      <div class="wrap footer-credit"><span>PXL / kakixc</span><span lang="en">Site made with <strong>GPT-6.2 Sol</strong></span></div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const footerChoices = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+      const systemDark = matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = () => document.documentElement.dataset.theme || 'dark';
+      const isDark = (value: string) => value === 'dark' || (value === 'system' && systemDark.matches);
+      function reflectTheme(value: string) {
+        toggle?.setAttribute('aria-pressed', String(isDark(value)));
+        footerChoices.forEach(choice => { choice.setAttribute('aria-pressed', String(choice.dataset.setTheme === value)); });
+      }
+      function setTheme(value: string) {
+        document.documentElement.dataset.theme = value;
+        try { localStorage.setItem('pxl-theme', value); } catch { /* The current page still updates. */ }
+        reflectTheme(value);
+      }
+      reflectTheme(currentTheme());
+      toggle?.addEventListener('click', () => setTheme(isDark(currentTheme()) ? 'light' : 'dark'));
+      systemDark.addEventListener('change', () => reflectTheme(currentTheme()));
+      footerChoices.forEach(choice => choice.addEventListener('click', () => setTheme(choice.dataset.setTheme || 'system')));
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !menu?.open) return;
+        menu.open = false;
+        if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+      });
+      document.addEventListener('pointerdown', event => {
+        if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,203 @@
+---
+import Icon from './Icon.astro';
+import { type Locale } from '../data/products';
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+const columns = 13;
+const rows = 7;
+const pattern = ['11101010100', '10101010100', '11100100100', '10001010100', '10001010111'];
+---
+<section id="playground" class="playground" data-playground>
+  <h3>PXL Playground</h3>
+  <button class="playground-preview" type="button" data-playground-open aria-haspopup="dialog">
+    <svg viewBox={`0 0 ${columns * 10} ${rows * 10}`} aria-hidden="true">
+      {Array.from({ length: columns * rows }, (_, i) => <rect data-preview-pixel x={i % columns * 10 + 1} y={Math.floor(i / columns) * 10 + 1} width="8" height="8" rx="1.1" />)}
+    </svg>
+    <span><span data-preview-label data-edit={ru ? 'Редактировать рисунок' : 'Edit drawing'}>{ru ? 'Новый рисунок' : 'New drawing'}</span><Icon name="arrow" /></span>
+  </button>
+  <dialog class="pixel-game playground-dialog" aria-labelledby="playground-title" data-playground-dialog data-columns={columns} data-pattern={pattern.join('/')} data-earned={ru ? 'Получен значок «Пиксельная подпись»!' : 'Pixel Signature badge earned!'}>
+    <div class="pixel-game-inner">
+      <form method="dialog" class="dialog-close"><button aria-label={ru ? 'Закрыть редактор' : 'Close drawing pad'}><Icon name="close" /></button></form>
+      <h2 id="playground-title">PXL Playground</h2>
+      <p>{ru ? 'Нажимай или веди по клеткам. Напиши PXL, чтобы открыть значок «Пиксельная подпись».' : 'Tap or drag to draw. Write PXL to unlock the Pixel Signature badge.'}</p>
+      <div class="playground-grid" role="group" aria-label={ru ? 'Поле, 13 столбцов и 7 строк' : 'Drawing grid, 13 columns and 7 rows'} style={`--columns: ${columns}`}>
+        {Array.from({ length: columns * rows }, (_, i) => {
+          const row = Math.floor(i / columns);
+          const col = i % columns;
+          return <button type="button" data-draw={i} data-guide={pattern[row - 1]?.[col - 1] === '1' ? '' : undefined} tabindex={i === 0 ? 0 : -1} aria-pressed="false" aria-label={ru ? `Строка ${row + 1}, столбец ${col + 1}` : `Row ${row + 1}, column ${col + 1}`} />;
+        })}
+      </div>
+      <div class="playground-controls">
+        <button class="button secondary" type="button" data-draw-guide aria-pressed="false">{ru ? 'Контур PXL' : 'PXL outline'}</button>
+        <button class="button secondary" type="button" data-draw-clear disabled>{ru ? 'Очистить' : 'Clear'}</button>
+        <button class="button primary" type="button" data-draw-save disabled>{ru ? 'Скачать PNG' : 'Save PNG'} <Icon name="download" /></button>
+      </div>
+      <p class="playground-earned" role="status" data-draw-status></p>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-playground]')) {
+    const open = root.querySelector<HTMLButtonElement>('[data-playground-open]');
+    const dialog = root.querySelector<HTMLDialogElement>('[data-playground-dialog]');
+    const grid = dialog?.querySelector<HTMLElement>('.playground-grid');
+    const cells = [...(grid?.querySelectorAll<HTMLButtonElement>('[data-draw]') ?? [])];
+    const guide = dialog?.querySelector<HTMLButtonElement>('[data-draw-guide]');
+    const clear = dialog?.querySelector<HTMLButtonElement>('[data-draw-clear]');
+    const save = dialog?.querySelector<HTMLButtonElement>('[data-draw-save]');
+    const status = dialog?.querySelector<HTMLElement>('[data-draw-status]');
+    const previewLabel = open?.querySelector<HTMLElement>('[data-preview-label]');
+    const previewPixels = [...(open?.querySelectorAll<SVGRectElement>('[data-preview-pixel]') ?? [])];
+    if (!open || !dialog || !grid || !guide || !clear || !save || !status || !previewLabel) continue;
+
+    const columns = Number(dialog.dataset.columns);
+    const pattern = dialog.dataset.pattern?.split('/') ?? [];
+    const ink = new Set<number>();
+    const signature = pattern.flatMap((row, y) => [...row].flatMap((pixel, x) => pixel === '1' ? [y * columns + x] : []));
+    let earned = false;
+    let stroke: { pointer: number; value: boolean } | undefined;
+    const emptyLabel = previewLabel.textContent ?? '';
+    const drawingKey = 'pxl-playground-drawing';
+    try {
+      earned = localStorage.getItem('pxl-pixel-signature') === 'earned';
+      const stored: unknown = JSON.parse(localStorage.getItem(drawingKey) ?? '[]');
+      if (Array.isArray(stored)) {
+        for (const i of stored) if (Number.isInteger(i) && i >= 0 && i < cells.length) ink.add(i);
+      }
+    } catch { /* The drawing remains usable in this tab. */ }
+
+    const updatePreview = () => {
+      previewLabel.textContent = ink.size ? previewLabel.dataset.edit ?? emptyLabel : emptyLabel;
+      clear.disabled = save.disabled = ink.size === 0;
+    };
+    for (const index of ink) {
+      cells[index].setAttribute('aria-pressed', 'true');
+      previewPixels[index].setAttribute('data-ink', '');
+    }
+    updatePreview();
+
+    function matchesSignature() {
+      if (ink.size !== signature.length) return false;
+      const left = Math.min(...[...ink].map(i => i % columns));
+      const top = Math.min(...[...ink].map(i => Math.floor(i / columns)));
+      return left + pattern[0].length <= columns && signature.every(i => ink.has(i + top * columns + left));
+    }
+
+    function renderCell(index: number, value: boolean) {
+      cells[index].setAttribute('aria-pressed', String(value));
+      previewPixels[index].toggleAttribute('data-ink', value);
+    }
+
+    const setCell = (index: number, value: boolean) => {
+      if (ink.has(index) === value) return;
+      if (value) ink.add(index);
+      else ink.delete(index);
+      renderCell(index, value);
+      updatePreview();
+      try {
+        if (ink.size) localStorage.setItem(drawingKey, JSON.stringify([...ink]));
+        else localStorage.removeItem(drawingKey);
+      } catch { /* The preview still updates in this tab. */ }
+      if (earned || !matchesSignature()) return;
+      earned = true;
+      status.textContent = dialog.dataset.earned ?? '';
+      try { localStorage.setItem('pxl-pixel-signature', 'earned'); } catch { /* The badge still works in this tab. */ }
+      document.dispatchEvent(new Event('pxl:pixel-signature'));
+    };
+
+    function focusCell(index: number) {
+      for (const cell of cells) cell.tabIndex = -1;
+      cells[index].tabIndex = 0;
+      cells[index].focus({ preventScroll: true });
+    }
+
+    function cellIndex(target: EventTarget | null) {
+      return target instanceof HTMLElement && target.matches('[data-draw]') ? Number(target.dataset.draw) : -1;
+    }
+
+    open.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => { stroke = undefined; open.focus(); });
+    grid.addEventListener('pointerdown', event => {
+      const index = cellIndex(event.target);
+      if (index < 0 || event.button !== 0 || stroke) return;
+      stroke = { pointer: event.pointerId, value: !ink.has(index) };
+      grid.setPointerCapture(event.pointerId);
+      focusCell(index);
+      setCell(index, stroke.value);
+    });
+    grid.addEventListener('pointermove', event => {
+      if (!stroke || event.pointerId !== stroke.pointer) return;
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      const index = grid.contains(target) ? cellIndex(target) : -1;
+      if (index >= 0) setCell(index, stroke.value);
+    });
+    grid.addEventListener('lostpointercapture', event => {
+      if (stroke?.pointer === event.pointerId) stroke = undefined;
+    });
+    grid.addEventListener('click', event => {
+      const index = cellIndex(event.target);
+      if (event.detail === 0 && index >= 0) setCell(index, !ink.has(index));
+    });
+    grid.addEventListener('keydown', event => {
+      const index = cellIndex(event.target);
+      if (index < 0) return;
+      const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+      if (move === undefined) return;
+      event.preventDefault();
+      if (move === -1 && index % columns === 0 || move === 1 && index % columns === columns - 1) return;
+      if (cells[index + move]) focusCell(index + move);
+    });
+    guide.addEventListener('click', () => guide.setAttribute('aria-pressed', String(grid.toggleAttribute('data-outline'))));
+    clear.addEventListener('click', () => {
+      for (const index of ink) renderCell(index, false);
+      ink.clear();
+      updatePreview();
+      try { localStorage.removeItem(drawingKey); } catch { /* This tab still clears the drawing. */ }
+      focusCell(0);
+    });
+    save.addEventListener('click', () => {
+      const size = 24;
+      const canvas = document.createElement('canvas');
+      canvas.width = columns * size;
+      canvas.height = cells.length / columns * size;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      context.fillStyle = '#8878f4';
+      for (const index of ink) context.fillRect(index % columns * size, Math.floor(index / columns) * size, size, size);
+      const download = document.createElement('a');
+      download.href = canvas.toDataURL('image/png');
+      download.download = 'pxl-playground.png';
+      download.click();
+    });
+  }
+</script>
+
+<style>
+  .playground { min-width: 0; display: grid; grid-template-rows: auto 1fr; position: relative; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .playground:has(.playground-preview:is(:hover, :focus-visible)) { border-color: var(--accent); }
+  .playground h3 { padding: .85rem 1rem; font-size: 1rem; font-weight: 650; letter-spacing: -.02em; }
+  .playground-preview { display: grid; grid-template-rows: 1fr auto; width: 100%; padding: 0; border: 0; border-radius: 0 0 17px 17px; text-align: start; color: var(--accent); background: transparent; font: 650 .82rem Golos, system-ui, sans-serif; cursor: pointer; }
+  .playground-preview::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+  .playground-preview > svg { width: 100%; height: auto; align-self: center; display: block; background: var(--bg); fill: var(--surface); }
+  .playground-preview rect { stroke: var(--line); stroke-width: .22px; }
+  .playground-preview rect[data-ink] { fill: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .playground-preview > span svg { transition: translate var(--ease); }
+    .playground-preview:is(:hover, :focus-visible) > span svg { translate: 3px 0; }
+  }
+  .playground-preview > span { display: flex; justify-content: space-between; align-items: center; padding: .72rem 1rem; }
+  .playground-dialog { width: min(620px, calc(100% - 14px)); }
+  .playground-dialog .pixel-game-inner { padding-inline: clamp(9px, 3vw, 23px); }
+  .playground-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: clamp(2px, .65vw, 5px); margin-block: 1rem; touch-action: none; }
+  .playground-grid button { padding: 0; border: 1px solid var(--line); border-radius: clamp(2px, .65vw, 6px); aspect-ratio: 1; background: var(--surface); cursor: crosshair; }
+  .playground-grid button:focus-visible { position: relative; z-index: 1; outline-offset: 1px; }
+  .playground-grid[data-outline] button[data-guide][aria-pressed='false'] { border: 1px dashed var(--accent); }
+  .playground-grid button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); }
+  .playground-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .playground-controls button { cursor: pointer; color: var(--text); background: var(--surface); }
+  .playground-controls button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+  .playground-controls button:disabled { opacity: .53; cursor: default; }
+  .playground-controls .primary:not(:disabled) { background: var(--text); color: var(--bg); }
+  .playground-dialog .playground-earned { min-height: 1.5em; color: var(--accent); font-weight: 650; }
+</style>

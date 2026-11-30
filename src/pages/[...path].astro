@@ -1,0 +1,19 @@
+---
+import SectionPage from '../components/SectionPage.astro';
+import Product from '../components/Product.astro';
+import { locales, productIds, type Locale, type ProductId } from '../data/products';
+import { sections } from '../data/site';
+
+export function getStaticPaths() {
+  return locales.flatMap(lang => {
+    const prefix = lang === 'en' ? 'en/' : '';
+    return [
+      ...sections.map(route => ({ params: { path: `${prefix}${route}` }, props: { lang, route } })),
+      ...productIds.map(id => ({ params: { path: `${prefix}products/${id}` }, props: { lang, id } })),
+    ];
+  });
+}
+
+const { lang, route, id } = Astro.props as { lang: Locale; route?: (typeof sections)[number]; id?: ProductId };
+---
+{id ? <Product {lang} {id} /> : route && <SectionPage {lang} {route} />}

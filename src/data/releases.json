@@ -1,0 +1,365 @@
+{
+  "updatedAt": "2026-11-29T11:52:46.629Z",
+  "products": {
+    "connect": [
+      {
+        "tag": "v0.7.0",
+        "date": "2026-11-27T13:42:07Z",
+        "channel": "stable",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.7.0",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.7.0-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.7.0/PXLNET-Connect-0.7.0-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.7.0-armeabi-v7a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.7.0/PXLNET-Connect-0.7.0-armeabi-v7a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.7.0-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.7.0/PXLNET-Connect-0.7.0-universal.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.7.0-x86.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.7.0/PXLNET-Connect-0.7.0-x86.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.7.0-x86_64.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.7.0/PXLNET-Connect-0.7.0-x86_64.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.9-beta",
+        "date": "2026-10-06T01:21:57Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.9-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.9-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.9-beta/PXLNET-Connect-0.6.9-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.9-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.9-beta/PXLNET-Connect-0.6.9-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.5-beta",
+        "date": "2026-10-04T13:03:28Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.5-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.5-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.5-beta/PXLNET-Connect-0.6.5-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.5-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.5-beta/PXLNET-Connect-0.6.5-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.3-beta",
+        "date": "2026-08-06T11:20:15Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.3-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.3-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.3-beta/PXLNET-Connect-0.6.3-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.3-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.3-beta/PXLNET-Connect-0.6.3-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.2-beta",
+        "date": "2026-08-06T11:01:10Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.2-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.2-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.2-beta/PXLNET-Connect-0.6.2-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.2-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.2-beta/PXLNET-Connect-0.6.2-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.1-beta",
+        "date": "2026-08-06T04:48:39Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.1-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.1-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.1-beta/PXLNET-Connect-0.6.1-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.1-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.1-beta/PXLNET-Connect-0.6.1-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.6.0-beta",
+        "date": "2026-08-06T04:35:07Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.6.0-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.6.0-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.0-beta/PXLNET-Connect-0.6.0-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.6.0-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.6.0-beta/PXLNET-Connect-0.6.0-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.5.2-beta",
+        "date": "2026-08-06T03:58:16Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.5.2-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.5.2-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.2-beta/PXLNET-Connect-0.5.2-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.5.2-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.2-beta/PXLNET-Connect-0.5.2-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.5.1-beta",
+        "date": "2026-08-06T03:41:05Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.5.1-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.5.1-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.1-beta/PXLNET-Connect-0.5.1-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.5.1-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.1-beta/PXLNET-Connect-0.5.1-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.5.0-beta",
+        "date": "2026-08-06T03:22:56Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.5.0-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.5.0-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.0-beta/PXLNET-Connect-0.5.0-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.5.0-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.5.0-beta/PXLNET-Connect-0.5.0-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.4.1-beta",
+        "date": "2026-08-05T18:44:50Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.4.1-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.4.1-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.4.1-beta/PXLNET-Connect-0.4.1-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.4.1-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.4.1-beta/PXLNET-Connect-0.4.1-beta-universal.apk"
+          }
+        ]
+      },
+      {
+        "tag": "v0.4.0-beta",
+        "date": "2026-08-05T18:19:21Z",
+        "channel": "beta",
+        "url": "https://github.com/kakixc/PXLNET-Connect/releases/tag/v0.4.0-beta",
+        "assets": [
+          {
+            "name": "PXLNET-Connect-0.4.0-beta-arm64-v8a.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.4.0-beta/PXLNET-Connect-0.4.0-beta-arm64-v8a.apk"
+          },
+          {
+            "name": "PXLNET-Connect-0.4.0-beta-universal.apk",
+            "url": "https://github.com/kakixc/PXLNET-Connect/releases/download/v0.4.0-beta/PXLNET-Connect-0.4.0-beta-universal.apk"
+          }
+        ]
+      }
+    ],
+    "cone": [
+      {
+        "tag": "v0.1.0-alpha.1",
+        "date": "2026-11-01T16:21:53Z",
+        "channel": "alpha",
+        "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.1",
+        "assets": [
+          {
+            "name": "PXL-Cone-Linux-x86_64-0.1.0-alpha.1.AppImage",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.1/PXL-Cone-Linux-x86_64-0.1.0-alpha.1.AppImage"
+          },
+          {
+            "name": "PXL-Cone-Windows-x64-Portable-0.1.0-alpha.1.zip",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.1/PXL-Cone-Windows-x64-Portable-0.1.0-alpha.1.zip"
+          },
+          {
+            "name": "PXL-Cone-Windows-x64-Setup-0.1.0-alpha.1.exe",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.1/PXL-Cone-Windows-x64-Setup-0.1.0-alpha.1.exe"
+          }
+        ]
+      }
+    ],
+    "presence": [
+      {
+        "tag": "v0.1.2-preview",
+        "date": "2026-11-29T06:26:27Z",
+        "channel": "preview",
+        "url": "https://github.com/kakixc/PXLPresence/releases/tag/v0.1.2-preview",
+        "assets": [
+          {
+            "name": "PXL-Presence-Windows.zip",
+            "url": "https://github.com/kakixc/PXLPresence/releases/download/v0.1.2-preview/PXL-Presence-Windows.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v0.1.1-preview",
+        "date": "2026-11-29T06:03:50Z",
+        "channel": "preview",
+        "url": "https://github.com/kakixc/PXLPresence/releases/tag/v0.1.1-preview",
+        "assets": [
+          {
+            "name": "PXL-Presence-Windows.zip",
+            "url": "https://github.com/kakixc/PXLPresence/releases/download/v0.1.1-preview/PXL-Presence-Windows.zip"
+          }
+        ]
+      },
+      {
+        "tag": "v0.1.0-preview",
+        "date": "2026-11-28T18:01:51Z",
+        "channel": "preview",
+        "url": "https://github.com/kakixc/PXLPresence/releases/tag/v0.1.0-preview",
+        "assets": [
+          {
+            "name": "PXL-Presence-Windows.zip",
+            "url": "https://github.com/kakixc/PXLPresence/releases/download/v0.1.0-preview/PXL-Presence-Windows.zip"
+          }
+        ]
+      }
+    ],
+    "meshastick": [
+      {
+        "tag": "v2.7.26.54e0d8d-PXL.2",
+        "date": "2026-08-23T09:17:40Z",
+        "channel": "stable",
+        "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/tag/v2.7.26.54e0d8d-PXL.2",
+        "assets": [
+          {
+            "name": "meshtastic-heltec-mesh-node-t096-v2.7.26.54e0d8d-PXL.2-update.uf2",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-mesh-node-t096-v2.7.26.54e0d8d-PXL.2-update.uf2"
+          },
+          {
+            "name": "meshtastic-heltec-mesh-node-t114-v2.7.26.54e0d8d-PXL.2-update.uf2",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-mesh-node-t114-v2.7.26.54e0d8d-PXL.2-update.uf2"
+          },
+          {
+            "name": "meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.2-factory.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.2-factory.bin"
+          },
+          {
+            "name": "meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.2-update.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.2-update.bin"
+          },
+          {
+            "name": "meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.2-factory.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.2-factory.bin"
+          },
+          {
+            "name": "meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.2-update.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.2-update.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.2-factory.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.2-factory.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.2-update.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.2-update.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.2-factory.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.2-factory.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.2-update.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.2-update.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.2-factory.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.2-factory.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.2-update.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.2/meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.2-update.bin"
+          }
+        ]
+      },
+      {
+        "tag": "v2.7.26.54e0d8d-PXL.1",
+        "date": "2026-08-23T07:38:20Z",
+        "channel": "stable",
+        "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/tag/v2.7.26.54e0d8d-PXL.1",
+        "assets": [
+          {
+            "name": "meshtastic-heltec-mesh-node-t096-v2.7.26.54e0d8d-PXL.1.uf2",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-heltec-mesh-node-t096-v2.7.26.54e0d8d-PXL.1.uf2"
+          },
+          {
+            "name": "meshtastic-heltec-mesh-node-t114-v2.7.26.54e0d8d-PXL.1.uf2",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-heltec-mesh-node-t114-v2.7.26.54e0d8d-PXL.1.uf2"
+          },
+          {
+            "name": "meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.1.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-heltec-v3-v2.7.26.54e0d8d-PXL.1.bin"
+          },
+          {
+            "name": "meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.1.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-heltec-v4-v2.7.26.54e0d8d-PXL.1.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.1.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-tlora-t3s3-epaper-inkhud-v2.7.26.54e0d8d-PXL.1.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.1.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-tlora-t3s3-epaper-v2.7.26.54e0d8d-PXL.1.bin"
+          },
+          {
+            "name": "meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.1.bin",
+            "url": "https://github.com/kakixc/pxl-meshtastic-firmware/releases/download/v2.7.26.54e0d8d-PXL.1/meshtastic-tlora-t3s3-v1-v2.7.26.54e0d8d-PXL.1.bin"
+          }
+        ]
+      }
+    ]
+  }
+}

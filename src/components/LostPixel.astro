@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import { type Locale } from '../data/products';
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+const board = ['.....', '####.', '...#.', '.#...', '...#.'];
+const directions = [
+  { key: 'ArrowUp', label: ru ? 'Вверх' : 'Up', icon: 'up' },
+  { key: 'ArrowLeft', label: ru ? 'Влево' : 'Left', icon: 'back' },
+  { key: 'ArrowDown', label: ru ? 'Вниз' : 'Down', icon: 'down' },
+  { key: 'ArrowRight', label: ru ? 'Вправо' : 'Right', icon: 'arrow' },
+] as const;
+---
+<div class="error-code" data-lost-pixel>
+  <span class="error-number" aria-hidden="true">404</span><button class="lost-pixel-open" type="button" aria-label={ru ? 'Потерянный пиксель' : 'Lost pixel'} aria-haspopup="dialog" data-lost-open></button>
+  <dialog class="pixel-game lost-game" aria-labelledby={`lost-title-${lang}`} data-lost-game
+    data-position={ru ? 'Позиция: {row}, {column}.' : 'Position: row {row}, column {column}.'}
+    data-won={ru ? 'Пиксель выбрался!' : 'The pixel escaped!'}>
+    <div class="pixel-game-inner">
+      <form method="dialog" class="dialog-close"><button aria-label={ru ? 'Закрыть игру' : 'Close game'}><Icon name="close" /></button></form>
+      <h2 id={`lost-title-${lang}`}>{ru ? 'Потерянный пиксель' : 'Lost Pixel'}</h2>
+      <p>{ru ? 'Доведите пиксель до выхода стрелками на клавиатуре или кнопками.' : 'Guide the pixel to the exit with the arrow keys or the on-screen buttons.'}</p>
+      <div class="lost-board" aria-hidden="true">
+        {board.join('').split('').map((cell, i) => <span data-room={i} data-wall={cell === '#' ? '' : undefined} data-goal={i === 20 ? '' : undefined} data-player={i === 0 ? '' : undefined} />)}
+      </div>
+      <div class="lost-controls">
+        <div class="lost-directions" role="group" aria-label={ru ? 'Управление' : 'Movement'}>
+          {directions.map(({ key, label, icon }) => <button type="button" data-move={key} aria-label={label}><Icon name={icon} /></button>)}
+        </div>
+        <button type="button" class="button secondary" data-lost-reset disabled>{ru ? 'Начать заново' : 'Start over'}</button>
+      </div>
+      <p class="lost-status" role="status" data-lost-status></p>
+    </div>
+  </dialog>
+</div>
+<script>
+  const moves = { ArrowUp: [-1, 0], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowRight: [0, 1] } as const;
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lost-pixel]')) {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-lost-open]');
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lost-game]');
+    const status = dialog?.querySelector<HTMLElement>('[data-lost-status]');
+    const rooms = [...(dialog?.querySelectorAll<HTMLElement>('[data-room]') ?? [])];
+    const controls = [...(dialog?.querySelectorAll<HTMLButtonElement>('[data-move]') ?? [])];
+    const reset = dialog?.querySelector<HTMLButtonElement>('[data-lost-reset]');
+    if (!trigger || !dialog || !status || !reset) continue;
+    let position = 0;
+    const nextRoom = (key: string) => {
+      if (!Object.hasOwn(moves, key)) return;
+      const [dy, dx] = moves[key as keyof typeof moves];
+      const y = Math.floor(position / 5) + dy;
+      const x = position % 5 + dx;
+      if (y < 0 || x < 0 || y >= 5 || x >= 5) return;
+      const next = y * 5 + x;
+      if (!rooms[next].hasAttribute('data-wall')) return next;
+    };
+    const render = () => {
+      const won = rooms[position].hasAttribute('data-goal');
+      rooms.forEach((room, i) => room.toggleAttribute('data-player', i === position));
+      controls.forEach(button => button.setAttribute('aria-disabled', String(won || nextRoom(button.dataset.move ?? '') === undefined)));
+      reset.disabled = position === 0;
+      status.textContent = won ? dialog.dataset.won ?? '' : (dialog.dataset.position ?? '').replace('{row}', String(Math.floor(position / 5) + 1)).replace('{column}', String(position % 5 + 1));
+      dialog.toggleAttribute('data-lost-won', won);
+    };
+    const step = (key: string) => {
+      if (dialog.hasAttribute('data-lost-won')) return;
+      const next = nextRoom(key);
+      if (next === undefined) return;
+      position = next;
+      render();
+    };
+    trigger.addEventListener('click', () => { dialog.showModal(); render(); });
+    controls.forEach(button => button.addEventListener('click', () => step(button.dataset.move ?? '')));
+    dialog.addEventListener('keydown', event => {
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      step(event.key);
+    });
+    reset.addEventListener('click', () => { position = 0; render(); controls[0]?.focus(); });
+  }
+</script>
+<style>
+  .error-number { color: var(--text); }
+  .lost-pixel-open { border: 0; padding: 0; background: transparent; width: .58em; height: .72em; min-width: 28px; min-height: 28px; cursor: pointer; position: relative; border-radius: 6px; }
+  .lost-pixel-open::before { content: ''; width: .15em; min-width: 7px; aspect-ratio: 1; border-radius: 25%; background: var(--accent); position: absolute; bottom: .04em; left: 25%; }
+  .lost-pixel-open:hover::before { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .lost-game { font: 400 1rem/1.5 Golos, system-ui, sans-serif; letter-spacing: normal; }
+  .lost-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: min(100%, 235px); margin: 1rem auto; }
+  .lost-board span { aspect-ratio: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .lost-board [data-wall] { background: var(--line); }
+  .lost-board [data-goal] { border: 2px dashed var(--accent); }
+  .lost-board [data-player] { background: var(--accent); }
+  .lost-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+  .lost-directions { display: grid; grid-template-columns: repeat(3, 42px); gap: .25rem; }
+  .lost-directions [data-move="ArrowUp"] { grid-column: 2; grid-row: 1; }
+  .lost-directions [data-move="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+  .lost-directions [data-move="ArrowDown"] { grid-column: 2; grid-row: 2; }
+  .lost-directions [data-move="ArrowRight"] { grid-column: 3; grid-row: 2; }
+  .lost-directions button { display: grid; place-items: center; width: 42px; height: 42px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .lost-directions [aria-disabled="true"] { color: var(--muted); opacity: .55; cursor: default; }
+  [data-lost-reset]:disabled { cursor: default; opacity: .55; }
+  .lost-status { min-height: 1.5em; }
+</style>

@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { type Locale } from '../data/products';
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+const scenarios = [
+  { status: ru ? 'Вы за компьютером' : 'You are at your PC', label: ru ? 'Работаю' : 'Working', channel: ru ? 'Чат Codex' : 'Codex chat', detail: ru ? 'Вопрос появится в чате.' : 'The question appears in chat.' },
+  { status: ru ? 'Вы играете' : 'You are gaming', label: ru ? 'Играю' : 'Gaming', channel: ru ? 'Текст через AgentRing' : 'Text via AgentRing', detail: ru ? 'Придёт сообщение на телефон.' : 'A text goes to your phone.' },
+  { status: ru ? 'Вы отошли' : 'You stepped away', label: ru ? 'Отошёл' : 'Away', channel: ru ? 'Сообщение на телефон' : 'Message to your phone', detail: ru ? 'Если важный вопрос останется без ответа, возможен один звонок.' : 'If an important question goes unanswered, a call may follow once.' },
+];
+const steps = [
+  { label: ru ? 'Узнаёт состояние' : 'Checks your status', icon: 'device', field: 'status' },
+  { label: ru ? 'Выбирает канал' : 'Chooses a channel', icon: 'layers', field: 'channel' },
+  { label: ru ? 'Отправляет вопрос' : 'Sends the question', icon: 'send', field: 'detail' },
+] as const;
+---
+<section class="presence-demo" aria-labelledby="presence-demo-title" data-presence-demo>
+  <div class="demo-inputs">
+    <h2 id="presence-demo-title">{ru ? 'Как Presence связывается с вами' : 'How Presence reaches you'}</h2>
+    <p>{ru ? 'У агента вопрос. Выберите, чем вы заняты.' : 'The agent has a question. Choose what you’re doing.'}</p>
+    <fieldset>
+      <legend class="sr-only">{ru ? 'Статус присутствия' : 'Presence status'}</legend>
+      {scenarios.map((scenario, i) => <label><input class="sr-only" type="radio" name="presence-scenario" checked={i === 0} data-status={scenario.status} data-channel={scenario.channel} data-detail={scenario.detail} /><span>{scenario.label}</span></label>)}
+    </fieldset>
+  </div>
+  <ol class="demo-flow">
+    {steps.map((step, i) => <li><span class="step-icon"><Icon name={step.icon} /></span><h3>{step.label}</h3><p data-demo-field={step.field}>{scenarios[0][step.field]}</p>{i < steps.length - 1 && <span class="step-arrow"><Icon name="arrow" /></span>}</li>)}
+  </ol>
+  <p class="sr-only" role="status" data-demo-announcement></p>
+  <small>{ru ? 'В примере AgentRing настроен. Сообщения и звонки здесь не отправляются.' : 'This example assumes AgentRing is set up. It sends no messages or calls.'}</small>
+</section>
+<script>
+  const demo = document.querySelector('[data-presence-demo]');
+  const fields = demo?.querySelectorAll<HTMLElement>('[data-demo-field]');
+  const announcement = demo?.querySelector('[data-demo-announcement]');
+  for (const choice of demo?.querySelectorAll<HTMLInputElement>('input') ?? []) {
+    const render = (animate: boolean) => {
+      if (!choice.checked || !fields || !announcement) return;
+      fields.forEach((field, index) => {
+        const key = field.dataset.demoField;
+        if (key) field.textContent = choice.dataset[key] ?? '';
+        if (animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          const step = field.closest('li');
+          step?.getAnimations().forEach(animation => animation.cancel());
+          step?.animate([{ opacity: .62, translate: '0 3px' }, { opacity: 1, translate: '0 0' }], { duration: 210, delay: index * 95, easing: 'ease-out', fill: 'backwards' });
+        }
+      });
+      if (animate) announcement.textContent = [...fields].map(field => field.textContent).join('. ');
+    };
+    choice.addEventListener('change', () => render(true));
+    render(false);
+  }
+</script>
+<style>
+  .presence-demo { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.1rem, 3vw, 2.15rem); }
+  .demo-inputs > p { margin-top: .7rem; max-width: 40ch; }
+  fieldset { border: 0; padding: 0; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  label span { display: inline-flex; align-items: center; min-height: 43px; padding: .35rem .85rem; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+  input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
+  input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  label:hover span { border-color: var(--accent); }
+  .demo-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  .demo-flow li { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); padding: .85rem; }
+  .demo-flow h3 { font-size: 1rem; margin: .5rem 0 .3rem; }
+  .step-icon { color: var(--accent); display: inline-flex; }
+  .step-arrow { position: absolute; top: calc(50% - 10px); left: calc(100% + .2rem); color: var(--muted); }
+  .presence-demo small { color: var(--muted); }
+  @media (max-width: 650px) {
+    .demo-flow { grid-template-columns: 1fr; }
+    .step-arrow { top: calc(100% + .2rem); left: calc(50% - 10px); rotate: 90deg; }
+  }
+</style>

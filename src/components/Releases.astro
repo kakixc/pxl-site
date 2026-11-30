@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { products, type Locale, type ProductId } from '../data/products';
+import { channelLabel, formatDate, page, releases, releasesByProduct, version } from '../data/site';
+
+interface Props { lang: Locale; product?: ProductId }
+const { lang, product } = Astro.props;
+const items = product ? releasesByProduct[product].slice(0, 4).map(release => ({ ...release, id: product })) : releases;
+const ru = lang === 'ru';
+const notes: Record<string, Record<Locale, string>> = {
+  'connect/v0.7.0': { ru: 'Вход по почте, Expressive DNS, VLESS XHTTP и новые варианты главного экрана.', en: 'Email sign-in, Expressive DNS, VLESS XHTTP and new home layouts.' },
+  'cone/v0.1.0-alpha.1': { ru: 'Первая публичная альфа с библиотекой сборок, каталогом дополнений и экспортом.', en: 'The first public alpha with an instance library, content browsing and pack export.' },
+  'meshastick/v2.7.26.54e0d8d-PXL.2': { ru: 'Экран PXL STATUS, загрузочная анимация и кириллица на совместимых OLED.', en: 'PXL STATUS, a boot animation and Cyrillic rendering on compatible OLED screens.' },
+};
+---
+<ol class="timeline">
+  {items.map(item => <li class="timeline-row">
+    <time datetime={item.date}>{formatDate(item.date, lang)}</time>
+    <div class="timeline-copy">
+      {!product && <a class="timeline-product" href={page(lang, `products/${item.id}`)}>{products[item.id].name}</a>}
+      <h3><a href={item.url}>{version(item)} <Icon name="external" /></a></h3>
+      {notes[`${item.id}/${item.tag}`] && <p>{notes[`${item.id}/${item.tag}`][lang]}</p>}
+    </div>
+    <span class={`channel ${item.channel}`}>{channelLabel(item.channel, lang)}</span>
+  </li>)}
+</ol>
+{!product && <p class="snapshot-note">{ru ? 'Опубликованные выпуски GitHub, включая предварительные.' : 'Published GitHub releases, including prereleases.'}</p>}

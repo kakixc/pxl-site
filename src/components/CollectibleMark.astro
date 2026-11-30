@@ -1,0 +1,7 @@
+---
+const { kind } = Astro.props as { kind: 'first' | 'signature' };
+---
+<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+  <rect class="collectible-tile" x="2" y="2" width="60" height="60" rx="14"/>
+  {kind === 'first' ? <path class="collectible-pixels" d="M14 14h11v11H14zm25 0h11v11H39zM26.5 26.5h11v11h-11zM14 39h11v11H14zm25 0h11v11H39z"/> : <><text class="collectible-pixels" x="32" y="38" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20">PXL</text><rect class="collectible-pixels" x="47" y="39" width="4" height="4" rx="1"/></>}
+</svg>

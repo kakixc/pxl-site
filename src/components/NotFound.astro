@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+import LostPixel from './LostPixel.astro';
+import { type Locale } from '../data/products';
+import { page } from '../data/site';
+
+const { lang, automatic } = Astro.props as { lang: Locale; automatic?: boolean };
+const copy = {
+  ru: { title: 'Страница не найдена', text: 'Проверьте адрес или перейдите к каталогу продуктов.', link: 'К продуктам' },
+  en: { title: 'Page not found', text: 'Check the address or head to the product catalog.', link: 'Browse products' },
+};
+---
+<Site {lang} route="404" title={copy[lang].title} description={copy[lang].text} noindex>
+  {(automatic ? (['ru', 'en'] as const) : [lang]).map(language => <section class="wrap not-found" data-error-lang={language} hidden={language !== lang}>
+    <LostPixel lang={language} /><h1>{copy[language].title}</h1><p>{copy[language].text}</p><a class="button primary" href={page(language, 'products')}>{copy[language].link} <Icon name="arrow" /></a>
+  </section>)}
+  {automatic && <script is:inline define:vars={{ englishPrefix: page('en') }}>
+    if (location.pathname.startsWith(englishPrefix)) document.addEventListener('DOMContentLoaded', () => {
+      const english = document.querySelector('[data-error-lang="en"]');
+      const russian = document.querySelector('[data-error-lang="ru"]');
+      if (english && russian) {
+        english.hidden = false;
+        russian.hidden = true;
+        document.documentElement.lang = 'en';
+        document.title = `${english.querySelector('h1').textContent} · PXL`;
+        document.querySelectorAll('[data-error-en-text]').forEach(node => { node.textContent = node.dataset.errorEnText; });
+        document.querySelectorAll('[data-error-en-href]').forEach(node => { node.href = node.dataset.errorEnHref; });
+        document.querySelectorAll('[data-error-en-label]').forEach(node => {
+          node.setAttribute('aria-label', node.dataset.errorEnLabel);
+          if (node.hasAttribute('title')) node.title = node.dataset.errorEnLabel;
+        });
+        document.querySelector('.languages [hreflang="ru"]')?.removeAttribute('aria-current');
+        document.querySelector('.languages [hreflang="en"]')?.setAttribute('aria-current', 'true');
+      }
+    }, { once: true });
+  </script>}
+</Site>

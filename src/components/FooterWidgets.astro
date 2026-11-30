@@ -1,0 +1,122 @@
+---
+import Icon from './Icon.astro';
+import CollectibleMark from './CollectibleMark.astro';
+import Playground from './Playground.astro';
+import { catalog, productIds, products, service, type Locale } from '../data/products';
+import { asset, channelLabel, formatDate, page, releases, releasesByProduct, version } from '../data/site';
+
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+const newest = releases[0];
+const newestProduct = products[newest.id];
+const scale = Math.min(16, Math.max(...productIds.map(id => releasesByProduct[id].length)));
+const themes = [['system', ru ? 'Авто' : 'Auto'], ['light', ru ? 'Светлая' : 'Light'], ['dark', ru ? 'Тёмная' : 'Dark']];
+const projectIndex = [
+  ...productIds.map(id => ({ name: products[id].name, category: products[id].platform, terms: products[id].summary[lang], url: page(lang, `products/${id}`) })),
+  { name: service.name, category: ru ? 'Сервис' : 'Service', terms: service.description[lang], url: `${page(lang, 'products')}#published-title` },
+  ...catalog.flatMap(group => group.items.map(item => ({ name: item.name, category: item.status?.[lang] ?? group.name[lang], terms: item.description[lang], url: `${page(lang, 'products')}#${group.id}` }))),
+];
+---
+<div class="wrap footer-widgets">
+  <section class="footer-widget footer-release">
+    <h2><Icon name="history" />{ru ? 'Последний выпуск' : 'Latest release'}</h2>
+    {newestProduct.icon && <img class="footer-release-art" src={asset(`media/${newestProduct.icon}`)} width="96" height="96" alt="" loading="lazy" decoding="async" />}
+    <div class="footer-version">{version(newest).replace(/-(alpha|beta|preview|rc)(?:[.\-]|$).*$/i, '')}</div>
+    <p class="footer-release-name">{newestProduct.name} <span>{channelLabel(newest.channel, lang)}</span></p>
+    <div class="footer-widget-bottom"><time datetime={newest.date}>{formatDate(newest.date, lang)}</time><a href={newest.url}>{ru ? 'Что нового' : 'Release notes'} <Icon name="external" /></a></div>
+  </section>
+  <section class="footer-widget footer-history">
+    <h2><Icon name="layers" />{ru ? 'Выпуски по проектам' : 'Releases by project'}</h2>
+    <div class="release-matrix" style={`--release-scale: ${scale}`}>
+      {productIds.map(id => {
+        const product = products[id];
+        const items = releasesByProduct[id];
+        return <a class={`matrix-row ${id}`} href={page(lang, `products/${id}`)}>
+          {product.icon ? <img src={asset(`media/${product.icon}`)} width="18" height="18" alt="" /> : <Icon name="device" />}
+          <span>{product.name}</span>
+          <span class="matrix-marks" aria-hidden="true">{items.slice(0, scale).map((_, index) => <i style={`--mark-index: ${index}`}></i>)}</span>
+          <strong aria-label={ru ? `${items.length}, число выпусков` : `${items.length} releases`}>{items.length}</strong>
+        </a>;
+      })}
+    </div>
+  </section>
+  <section class="footer-widget footer-local" data-local-widget hidden>
+    <h2><Icon name="clock" />{ru ? 'Ваше время' : 'Your local time'}</h2>
+    <time class="local-time" data-local-time></time>
+    <div class="visit-duration"><span>{ru ? 'Время на сайте' : 'Time on site'}</span><time data-visit-duration></time></div>
+    <div class="footer-widget-bottom"><span class="footer-theme-label"><Icon name="theme" />{ru ? 'Тема сайта' : 'Site theme'}</span><div class="footer-theme" role="group" aria-label={ru ? 'Тема сайта' : 'Site theme'}><span class="theme-indicator" aria-hidden="true"></span>{themes.map(([value, label]) => <button type="button" data-set-theme={value} aria-pressed={value === 'dark'}>{label}</button>)}</div></div>
+  </section>
+  <section class="footer-widget footer-search" data-project-search>
+    <div class="widget-heading"><h2><Icon name="search" />{ru ? 'Быстрый поиск' : 'Quick search'}</h2><a href={page(lang, 'products')}>{ru ? 'Весь каталог' : 'Full catalog'} <Icon name="arrow" /></a></div>
+    <label class="sr-only" for="project-search">{ru ? 'Название проекта или платформа' : 'Project name or platform'}</label>
+    <input id="project-search" type="search" placeholder={ru ? 'Название или платформа' : 'Name or platform'} autocomplete="off" />
+    <div class="project-search-results">
+      <p class="search-empty" data-search-empty role="status" hidden>{ru ? 'По этому запросу ничего не найдено.' : 'No projects match that search.'}</p>
+      <ul>{projectIndex.map((item, i) => <li data-project-terms={`${item.name} ${item.category} ${item.terms}`} hidden={i > 3}><a href={item.url}><span>{item.name}</span><small>{item.category}</small><Icon name="arrow" /></a></li>)}</ul>
+    </div>
+  </section>
+  <Playground {lang} />
+  <section class="footer-widget footer-collection" data-footer-collection>
+    <h2><Icon name="pixel" />{ru ? 'Коллекция PXL' : 'PXL Collectibles'}</h2>
+    <div class="collection-widget-badges">
+      {(['first', 'signature'] as const).map(kind => <div class="collection-widget-badge" data-badge-preview={kind}>
+        <CollectibleMark {kind} />
+        <strong>{kind === 'first' ? (ru ? 'Первый пиксель' : 'First Pixel') : (ru ? 'Пиксельная подпись' : 'Pixel Signature')}</strong>
+        <small class="badge-locked">{ru ? 'Закрыт' : 'Locked'}</small><small class="badge-owned">{ru ? 'Получен' : 'Earned'}</small>
+      </div>)}
+    </div>
+    <div class="footer-widget-bottom"><span data-collection-progress data-label={ru ? 'значков' : 'badges'}>{ru ? '0 / 2 значков' : '0 / 2 badges'}</span><button type="button" aria-haspopup="dialog" data-collectibles-trigger>{ru ? 'Открыть' : 'Open'} <Icon name="arrow" /></button></div>
+  </section>
+</div>
+<script>
+  const widget = document.querySelector<HTMLElement>('[data-local-widget]');
+  const clock = widget?.querySelector<HTMLTimeElement>('[data-local-time]');
+  const visit = widget?.querySelector<HTMLTimeElement>('[data-visit-duration]');
+  if (widget && clock && visit) {
+    const options = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } as const;
+    const format = new Intl.DateTimeFormat(document.documentElement.lang, options);
+    let visitStart = performance.timeOrigin;
+    try {
+      const stored = Number(sessionStorage.getItem('pxl-visit-start'));
+      if (Number.isFinite(stored) && stored > 0) visitStart = stored;
+    } catch { /* Measure from the current page. */ }
+    const pad = (value: number) => String(value).padStart(2, '0');
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = format.format(now);
+      clock.dateTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      window.setTimeout(tick, 60000 - (Date.now() % 60000));
+    };
+    const tickVisit = () => {
+      const elapsed = Math.max(0, Date.now() - visitStart);
+      const seconds = Math.floor(elapsed / 1000);
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor(seconds / 60) % 60;
+      visit.textContent = `${hours ? `${hours}:` : ''}${pad(minutes)}:${pad(seconds % 60)}`;
+      visit.dateTime = `PT${seconds}S`;
+      window.setTimeout(tickVisit, 1000 - (elapsed % 1000));
+    };
+    tick();
+    tickVisit();
+    widget.hidden = false;
+  }
+  const search = document.querySelector<HTMLElement>('[data-project-search]');
+  const input = search?.querySelector<HTMLInputElement>('input');
+  const results = search?.querySelectorAll<HTMLElement>('[data-project-terms]');
+  const empty = search?.querySelector<HTMLElement>('[data-search-empty]');
+  if (input && results && empty) {
+    const language = document.documentElement.lang;
+    input.addEventListener('input', () => {
+      const query = input.value.toLocaleLowerCase(language).trim();
+      const words = query.split(/\s+/);
+      let visible = 0;
+      results.forEach((row, i) => {
+        const searchable = row.dataset.projectTerms?.toLocaleLowerCase(language) || '';
+        const matches = query ? words.every(word => searchable.includes(word)) : i < 4;
+        row.hidden = !matches;
+        if (matches) visible++;
+      });
+      empty.hidden = visible !== 0;
+    });
+  }
+</script>

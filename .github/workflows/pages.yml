@@ -1,0 +1,46 @@
+name: Publish PXL to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PXL_SITE_ORIGIN: ${{ vars.PXL_SITE_ORIGIN }}
+      PXL_SITE_BASE: ${{ vars.PXL_SITE_ORIGIN != '' && '/' || '/pxl-site' }}
+      PXL_GOOGLE_VERIFICATION: ${{ vars.PXL_GOOGLE_VERIFICATION }}
+      PXL_YANDEX_VERIFICATION: ${{ vars.PXL_YANDEX_VERIFICATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run verify
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
