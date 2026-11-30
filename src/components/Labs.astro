@@ -1,0 +1,159 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+import ImageViewer from './ImageViewer.astro';
+import ReleaseStamp from './ReleaseStamp.astro';
+import ScreenshotTilt from './ScreenshotTilt.astro';
+import { labIds, labReleases, labRoute, labs, type LabId } from '../data/labs';
+import type { Locale } from '../data/products';
+import { asset, formatDate, page } from '../data/site';
+
+const { lang, id } = Astro.props as { lang: Locale; id?: LabId };
+const ru = lang === 'ru';
+const project = id ? labs[id] : undefined;
+const releases = id ? labReleases(id) : [];
+const latest = releases[0];
+const cover = project?.screenshots[0];
+const hasBuilds = releases.some(release => release.downloads.length > 0);
+const primaryDownload = latest?.downloads.length === 1 ? latest.downloads[0] : undefined;
+const isLocalDownload = (url: string) => !url.startsWith('https://');
+const downloadHref = (url: string) => isLocalDownload(url) ? asset(url) : url;
+const pending = ru ? 'Сборки пока нет' : 'No build yet';
+const unavailable = ru ? 'Публичная сборка пока недоступна.' : 'A public build isn’t available yet.';
+const pageTitle = project ? `${project.name} — ${ru ? 'эксперимент' : 'experiment'}` : `PXL Labs — ${ru ? 'эксперименты' : 'experiments'}`;
+const intro = ru
+  ? 'Здесь я пробую новые идеи. Когда сборка готова к тестированию, её можно скачать со страницы проекта.'
+  : 'This is where I try new ideas. When a build is ready to test, it’ll be available on the project page.';
+const projectDescription = project ? project.description?.[lang] ?? (
+  ru ? `${project.name} — экспериментальный проект PXL.` : `${project.name} is an experimental project from PXL.`
+) : intro;
+---
+
+<Site {lang} route={id ? labRoute(id) : 'labs'} title={pageTitle} description={projectDescription}>
+  <header class="page-intro labs-intro" data-spotlight>
+    <div class="wrap">
+      {project ? <ReleaseStamp channel="experimental" /> : <span class="sticker" aria-hidden="true">Experimental</span>}
+      <div class:list={[{ 'lab-hero-grid': cover }]}>
+        <div>
+          {project && <a class="back-link" href={page(lang, 'labs')}><Icon name="back" /> PXL Labs</a>}
+          <h1>{project?.name ?? 'PXL Labs'}</h1>
+          <p>{projectDescription}</p>
+          {project && <div class="lab-meta">
+            {project.icon ? <img src={asset(project.icon)} alt="" width="40" height="40" /> : <Icon name={id === 'coding' ? 'pixel' : 'layers'} />}
+            <span>{[ru ? 'Эксперимент' : 'Experimental', ...project.platforms, latest?.version].filter(Boolean).join(' · ')}</span>
+          </div>}
+          {hasBuilds && <div class="actions">
+            {primaryDownload ? <a class="button primary" href={downloadHref(primaryDownload.url)} download={isLocalDownload(primaryDownload.url) || undefined}>
+              {primaryDownload.label[lang]} <Icon name="download" />
+            </a> : <a class="button primary" href="#builds">{ru ? 'Доступные сборки' : 'Available builds'} <Icon name="down" /></a>}
+          </div>}
+        </div>
+        {cover && <div class:list={['lab-cover', { portrait: project?.portraitScreens }]} data-screenshot-tilt>
+          <img src={asset(cover.file)} width={cover.width} height={cover.height} alt={cover.caption[lang]} fetchpriority="high" data-tilt-surface />
+        </div>}
+      </div>
+    </div>
+  </header>
+  {project ? (
+    <div class="wrap content-stack">
+      {project.features && <section aria-labelledby="lab-features-title">
+        <h2 id="lab-features-title">{ru ? 'Что уже работает' : 'What works today'}</h2>
+        {project.quickStart && <p class="lab-details">{project.quickStart[lang]}</p>}
+        <div class="feature-grid lab-features">
+          {project.features.map(feature => <article><h3>{feature.title[lang]}</h3><p>{feature.text[lang]}</p></article>)}
+        </div>
+      </section>}
+      <section aria-labelledby="lab-screens-title">
+        <h2 id="lab-screens-title">{ru ? 'Скриншоты' : 'Screenshots'}</h2>
+        {project.screenshots.length > 0 ? <div class:list={['screens-grid', { portrait: project.portraitScreens, 'lab-screens-pair': project.screenshots.length === 2 }]}>
+          {project.screenshots.map(screen => <figure>
+            <a href={asset(screen.file)} data-image-link><img src={asset(screen.file)} width={screen.width} height={screen.height} alt={screen.caption[lang]} loading="lazy" decoding="async" /></a>
+            <figcaption>{screen.caption[lang]}</figcaption>
+          </figure>)}
+        </div> : <p class="lab-empty">{ru ? 'Скриншотов пока нет.' : 'No screenshots yet.'}</p>}
+      </section>
+      <section id="builds" aria-labelledby="lab-builds-title">
+        <h2 id="lab-builds-title">{ru ? 'Сборки и обновления' : 'Builds and updates'}</h2>
+        {!hasBuilds && <p class="lab-empty">{latest ? unavailable : `${pending}.`}</p>}
+        {latest ? <ol class="lab-history">
+          {releases.map(release => <li class="timeline-row">
+            <time datetime={release.date}>{formatDate(release.date, lang)}</time>
+            <div>
+              <h3>{release.version}</h3>
+              {release.changes.length > 0 && <ul class="lab-changes">{release.changes.map(change => <li>{change[lang]}</li>)}</ul>}
+              {release.downloads.length > 0 && <div class="actions">
+                {release.downloads.map(file => <a class="button secondary" href={downloadHref(file.url)} download={isLocalDownload(file.url) || undefined}><Icon name="download" /> <span>{file.label[lang]}</span></a>)}
+              </div>}
+            </div>
+          </li>)}
+        </ol> : null}
+      </section>
+      {project.development && <section aria-labelledby="lab-development-title">
+        <h2 id="lab-development-title">{ru ? 'Ход разработки' : 'Development history'}</h2>
+        <ol class="lab-history">
+          {project.development.map(entry => <li class="timeline-row">
+            <time datetime={entry.date}>{formatDate(entry.date, lang)}</time>
+            <p>{entry.text[lang]}</p>
+          </li>)}
+        </ol>
+      </section>}
+      {project.requirements && <section aria-labelledby="lab-requirements-title">
+        <h2 id="lab-requirements-title">{ru ? 'Требования и установка' : 'Requirements and installation'}</h2>
+        <p class="lab-details">{project.requirements[lang]}</p>
+        {project.installation && <p class="lab-details">{project.installation[lang]}</p>}
+        {project.limitations && <p class="lab-details">{project.limitations[lang]}</p>}
+      </section>}
+    </div>
+  ) : (
+    <section class="wrap content-stack" aria-labelledby="lab-projects-title">
+      <h2 id="lab-projects-title">{ru ? 'Проекты в лаборатории' : 'In the lab'}</h2>
+      <div class="lab-grid">
+        {labIds.map(labId => {
+          const item = labs[labId];
+          const release = labReleases(labId)[0];
+          const summary = item.summary ?? item.description;
+          return <a class="tile lab-card" href={page(lang, labRoute(labId))}>
+            <span class="lab-mark">
+              {item.icon ? <img src={asset(item.icon)} alt="" width="36" height="36" /> : <Icon name={labId === 'coding' ? 'pixel' : 'layers'} />}
+            </span>
+            <div class="lab-card-info">
+              <h3>{item.name}</h3>
+              {summary && <p>{summary[lang]}</p>}
+              <small>{[...item.platforms, release?.version ?? pending].join(' · ')}</small>
+            </div>
+            <Icon name="arrow" />
+          </a>;
+        })}
+      </div>
+    </section>
+  )}
+  {cover && <><ImageViewer {lang} cycle /><ScreenshotTilt /></>}
+</Site>
+
+<style>
+  .labs-intro h1 { max-width: none; }
+  .labs-intro .back-link { display: inline-flex; margin-bottom: 1rem; }
+  .lab-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); align-items: center; gap: clamp(1.25rem, 4vw, 4rem); }
+  .lab-cover { display: block; justify-self: center; width: min(100%, 32rem); }
+  .lab-cover.portrait { width: min(100%, 14.5rem); }
+  .lab-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+  .lab-meta { display: flex; align-items: center; gap: .65rem; margin-top: 1rem; color: var(--muted); }
+  .lab-meta img, .lab-mark img { object-fit: contain; }
+  .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 1rem; }
+  .lab-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; }
+  .lab-card:focus-visible { outline-offset: -5px; }
+  .lab-card:hover h3, .lab-card:focus-visible h3, .lab-mark { color: var(--accent); }
+  .lab-mark { display: grid; place-items: center; width: 36px; height: 36px; }
+  .lab-card-info { display: grid; gap: .2rem; }
+  .lab-card small, .lab-empty { color: var(--muted); }
+  .lab-empty, .lab-history, .screens-grid { margin-top: 1rem; }
+  .lab-screens-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
+  .lab-details { margin-top: .85rem; max-width: 66ch; }
+  .lab-history { list-style: none; }
+  .lab-changes { padding-inline-start: 1.25em; margin-top: .45rem; color: var(--muted); }
+  .lab-history .button span { overflow-wrap: anywhere; }
+  #builds { scroll-margin-top: 5rem; }
+  @media (min-width: 860px) { .lab-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 740px) { .lab-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .lab-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

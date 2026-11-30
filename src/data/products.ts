@@ -18,7 +18,7 @@ type Product = {
   documentation: Record<Locale, string>;
   credits: Localized;
   attribution?: string;
-  links?: { label: Localized; url: string; kind?: 'site' }[];
+  links?: { label: Localized; url: string; kind?: 'site'; summary?: Localized }[];
 };
 
 const feature = (ru: string, en: string, textRu: string, textEn: string) => ({ title: tr(ru, en), text: tr(textRu, textEn) });
@@ -29,7 +29,7 @@ export const featured = ['connect', 'cone', 'presence'] as const satisfies reado
 export const productIds = Object.keys(repositories) as ProductId[];
 export const products: Record<ProductId, Product> = {
   connect: {
-    name: 'PXLNET Connect', platform: 'Android', icon: 'connect-icon.webp',
+    name: 'PXLNET Connect', platform: 'Android', icon: 'connect-logo.svg',
     summary: tr('Android-клиент для VPN-подключений и управления DNS.', 'An Android client for VPN connections and DNS management.'),
     description: tr('Подключайтесь к VPN-серверам через приложение с интерфейсом Material 3 Expressive. Войдите через PXL ID, чтобы загрузить подписку PXLNET, или импортируйте ссылку без аккаунта.', 'Connect to VPN servers in a Material 3 Expressive app. Sign in with PXL ID to load your PXLNET subscription, or import a link without an account.'),
     requirements: tr('Android 7.0 или новее для опубликованных APK. Для подключения нужен доступ к VPN-серверу или подписка. Соблюдайте правила использования VPN, действующие в вашем регионе.', 'The published APKs require Android 7.0 or later. Connecting requires access to a VPN server or a subscription. Follow the rules on VPN use that apply in your region.'),
@@ -44,7 +44,7 @@ export const products: Record<ProductId, Product> = {
     credits: tr('На базе sing-box for Android. Лицензия GPLv3 или новее. PXLNET Connect — приложение, а PXLNET — отдельный сервис подписки.', 'Based on sing-box for Android and licensed under GPLv3 or later. PXLNET Connect is the app, while PXLNET is a separate subscription service.'),
     attribution: `${repoUrl('connect')}/blob/main/THIRD_PARTY_NOTICES.md`,
     links: [
-      { label: tr('Сайт Connect', 'Connect website'), url: 'https://kakixc.github.io/PXLNET-Connect/', kind: 'site' },
+      { label: tr('Официальный сайт Connect', 'Official Connect website'), url: 'https://kakixc.github.io/PXLNET-Connect/', kind: 'site', summary: tr('Обзор клиента и история версий', 'An overview of the client and its releases') },
       { label: tr('Appteka · сторонний каталог', 'Appteka · third-party listing'), url: 'https://appteka.store/app/f52r343981' },
       { label: tr('Сервис PXLNET', 'PXLNET service'), url: 'https://t.me/pxlnet_bot' },
     ],
@@ -64,7 +64,7 @@ export const products: Record<ProductId, Product> = {
     documentation: { ru: `${repoUrl('cone')}/blob/develop/README_RU.md`, en: `${repoUrl('cone')}/blob/develop/README.md` },
     credits: tr('Основан на PineconeMC и Prism Launcher. Применяются лицензия GPL-3.0 и уведомления об авторстве исходных проектов. Minecraft принадлежит соответствующим правообладателям.', 'Based on PineconeMC and Prism Launcher, with GPL-3.0 licensing and upstream copyright notices. Minecraft belongs to its respective rights holders.'),
     attribution: `${repoUrl('cone')}/blob/develop/LICENSE`,
-    links: [{ label: tr('Сайт Cone Launcher', 'Cone Launcher website'), url: 'https://kakixc.github.io/PXL-Cone-Launcher/' }],
+    links: [{ label: tr('Официальный сайт Cone Launcher', 'Official Cone Launcher website'), url: 'https://kakixc.github.io/PXL-Cone-Launcher/', kind: 'site', summary: tr('Обзор лаунчера и загрузки', 'Launcher overview and downloads') }],
   },
   presence: {
     name: 'PXL Presence', platform: 'Windows', icon: 'presence-logo.webp',
@@ -82,7 +82,7 @@ export const products: Record<ProductId, Product> = {
     attribution: `${repoUrl('presence')}/blob/main/LICENSE`,
   },
   meshastick: {
-    name: 'PXL MESHASTICK', platform: 'Meshtastic',
+    name: 'PXL MESHASTICK', platform: 'Meshtastic', icon: 'meshtastic-powered.svg',
     summary: tr('Неофициальные сборки Meshtastic с изменениями интерфейса PXL.', 'Unofficial Meshtastic builds with PXL interface changes.'),
     description: tr('Прошивки для совместимых устройств Meshtastic. PXL добавляет экран загрузки и отдельный экран состояния устройства, сохраняя совместимость с обычной сетью Meshtastic.', 'Firmware for compatible Meshtastic devices. PXL adds a boot screen and a dedicated device status view while retaining compatibility with the standard Meshtastic mesh.'),
     requirements: tr('В релизе есть файлы для Heltec V3/V4, Heltec Mesh Node T096/T114 и вариантов LilyGo T3S3. Выбирайте файл по точной модели платы. Основное тестовое устройство — Heltec V3.', 'Release files cover Heltec V3/V4, Heltec Mesh Node T096/T114 and LilyGo T3S3 variants. Choose the file for your exact board. Heltec V3 is the primary test device.'),
@@ -95,6 +95,7 @@ export const products: Record<ProductId, Product> = {
     documentation: { ru: repoUrl('meshastick'), en: repoUrl('meshastick') },
     credits: tr('Самостоятельный неофициальный проект на основе Meshtastic firmware.', 'An independent, unofficial project based on Meshtastic firmware.'),
     attribution: 'https://github.com/meshtastic/firmware',
+    links: [{ label: tr('Знак совместимости Meshtastic', 'Meshtastic compatibility mark'), url: 'https://github.com/meshtastic/design/tree/master/Meshtastic%20Powered%20Logo' }],
   },
 };
 
@@ -103,25 +104,22 @@ export const contacts = {
   pxlnetChannel: 'https://t.me/pxlnet', pxlnetBot: 'https://t.me/pxlnet_bot',
 };
 
-type CatalogItem = { name: string; description: Localized; status?: Localized; links?: { label: Localized; url: string }[] };
-export const service: CatalogItem = { name: 'PXLNET', description: tr('VPN-сервис с подключением по подписке и автоматизацией.', 'A subscription VPN service focused on straightforward setup and automation.'), links: [{ label: tr('Канал PXLNET', 'PXLNET channel'), url: contacts.pxlnetChannel }, { label: tr('Бот PXLNET', 'PXLNET bot'), url: contacts.pxlnetBot }] };
+type CatalogItem = { name: string; icon?: string; description: Localized; status?: Localized; links?: { label: Localized; url: string }[] };
+export const service: CatalogItem = { name: 'PXLNET', icon: 'pxlnet-icon.webp', description: tr('VPN-сервис с подключением по подписке и автоматизацией.', 'A subscription VPN service focused on straightforward setup and automation.'), links: [{ label: tr('Канал PXLNET', 'PXLNET channel'), url: contacts.pxlnetChannel }, { label: tr('Бот PXLNET', 'PXLNET bot'), url: contacts.pxlnetBot }] };
 
 export const catalog: { id: string; name: Localized; items: CatalogItem[] }[] = [
-  { id: 'closed-testing', name: tr('Закрытое тестирование', 'Closed testing'), items: [
+  { id: 'closed-testing', name: tr('Закрытая бета', 'Closed beta'), items: [
     { name: 'PXLNET LITE', status: tr('Закрытая бета', 'Closed beta'), description: tr('Бесплатный прокси-плагин для extera и ayuGram.', 'A free proxy plugin for extera and ayuGram.') },
   ] },
-  { id: 'in-development', name: tr('В разработке', 'In development'), items: [
+  { id: 'in-development', name: tr('В работе', 'In progress'), items: [
     { name: 'PXL Store', description: tr('Проект каталога Android-приложений. Публичная сборка не объявлена.', 'An Android app catalog project. A public build has yet to be announced.') },
     { name: 'CodexFlow', description: tr('Локальная утилита для мониторинга лимитов Codex и ведения очереди задач.', 'A local utility for monitoring Codex limits and managing a task queue.') },
     { name: 'PXL City', description: tr('Проект в разработке. Публичного описания пока нет.', 'A project in development. A public description is yet to be announced.') },
   ] },
-  { id: 'concepts', name: tr('Концепции и планы', 'Concepts and plans'), items: [
+  { id: 'concepts', name: tr('В планах', 'Planned'), items: [
     { name: 'PXLNET Connect Desktop', status: tr('В планах', 'Planned'), description: tr('Настольная версия PXLNET Connect.', 'A desktop version of PXLNET Connect.') },
     { name: 'PXLGRAM', status: tr('В планах', 'Planned'), description: tr('Концепция клиента Telegram.', 'A Telegram client concept.') },
     { name: 'PXLTIK', status: tr('В планах', 'Planned'), description: tr('Концепция модифицированного клиента TikTok.', 'A modified TikTok client concept.') },
     { name: 'PXLNot AI', status: tr('Отложено', 'Deferred'), description: tr('Концепция ИИ-сервиса.', 'An AI service concept.') },
-  ] },
-  { id: 'experiments', name: tr('Эксперименты', 'Experiments'), items: [
-    { name: 'PXL Coding', description: tr('Экспериментальный проект PXL.', 'An experimental PXL project.') },
   ] },
 ];

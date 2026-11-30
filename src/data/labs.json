@@ -1,0 +1,141 @@
+{
+  "coding": {
+    "name": "PXL Coding",
+    "description": {
+      "ru": "Открой папку проекта на Android и работай с ИИ прямо в ней. Агент может изучить файлы, предложить или внести правки и показать, что изменилось. Подходит для учёбы и быстрых прототипов с телефона.",
+      "en": "Open a project folder on Android and work with AI right inside it. The agent can read files, suggest or apply edits, and show you what changed. Use it to learn or prototype from your phone."
+    },
+    "summary": { "ru": "ИИ-агент, файлы проекта и предпросмотр HTML на Android.", "en": "An AI agent, project files, and HTML preview on Android." },
+    "icon": "media/labs/coding/icon.png",
+    "platforms": ["Android 7.0+"],
+    "quickStart": {
+      "ru": "Открой папку проекта, попроси агента сделать небольшую HTML-страницу и запусти предпросмотр на телефоне. Затем открой сводку, чтобы увидеть, какие файлы изменились.",
+      "en": "Open a project folder, ask the agent to make a small HTML page, and preview it on your phone. Then open the change summary to see which files changed."
+    },
+    "features": [
+      {
+        "title": { "ru": "Файлы и правки", "en": "Files and edits" },
+        "text": { "ru": "Выбирай, может ли агент только читать файлы или ещё и менять их. Проверяй правки в сводке, а HTML — в предпросмотре.", "en": "Choose whether the agent can read or also edit files. Review edits in the change summary and check HTML in the preview." }
+      },
+      {
+        "title": { "ru": "Чаты по проектам", "en": "Project chats" },
+        "text": { "ru": "У каждого проекта свои чаты и история. Чаты можно убрать в архив и восстановить позже.", "en": "Each project has its own chats and history. Archive chats and restore them later." }
+      },
+      {
+        "title": { "ru": "Работа с изображениями", "en": "Image tools" },
+        "text": { "ru": "Создавай и редактируй изображения через подключённую модель, если провайдер поддерживает эти возможности.", "en": "Generate and edit images with your connected model if your provider supports those features." }
+      }
+    ],
+    "requirements": {
+      "ru": "Нужен Android 7.0 или новее. Для работы с моделью нужны интернет и настроенный провайдер. Динамические цвета Monet и размытие обоев доступны с Android 12.",
+      "en": "Requires Android 7.0 or later. Model requests need an internet connection and a configured provider. Monet dynamic colors and wallpaper blur require Android 12 or later."
+    },
+    "installation": {
+      "ru": "Когда сборка станет доступна, открой скачанный APK на телефоне. Если Android запросит разрешение, разреши установку браузеру или файловому менеджеру, из которого открыт APK. После запуска подключи модель в разделе «Настройки → Модели».",
+      "en": "Once a build is available, open the downloaded APK on your phone. If Android prompts you, allow installs for the browser or file manager you opened it from. Then connect a model under Settings → Models."
+    },
+    "limitations": {
+      "ru": "Среда Alpine ставится отдельно и работает на ARM64. Полный сценарий с Alpine ещё предстоит проверить на физическом устройстве.",
+      "en": "The Alpine environment is a separate install and runs on ARM64. The full Alpine workflow still needs testing on a physical device."
+    },
+    "portraitScreens": true,
+    "screenshots": [
+      {
+        "file": "media/labs/coding/chat.webp", "width": 952, "height": 1920,
+        "caption": { "ru": "Создание страницы Hello, World! и сводка изменённых файлов.", "en": "Creating a Hello, World! page and reviewing the changed files." }
+      },
+      {
+        "file": "media/labs/coding/appearance.webp", "width": 959, "height": 1920,
+        "caption": { "ru": "Оформление — предпросмотр чата, цвета Monet и настройки обоев.", "en": "Appearance — chat preview, Monet colors, and wallpaper settings." }
+      }
+    ],
+    "releases": [
+      {
+        "version": "1.8.5", "date": "2026-11-30",
+        "changes": [{ "ru": "Обновлены проекты и подсказки. Предпросмотр теперь выглядит как чат, а Monet включён по умолчанию.", "en": "Updated projects and suggestions. Preview now matches the chat, and Monet is on by default." }],
+        "downloads": []
+      },
+      {
+        "version": "1.8.4", "date": "2026-11-30",
+        "changes": [{ "ru": "Добавлены детали ответа, предпросмотр оформления и настройки обоев.", "en": "Added response details, appearance preview, and wallpaper settings." }],
+        "downloads": []
+      },
+      {
+        "version": "1.8.2–1.8.3", "date": "2026-11-30",
+        "changes": [{ "ru": "Обновлены шапка, иконки и карточки файлов.", "en": "Updated the header, icons, and file cards." }],
+        "downloads": []
+      },
+      {
+        "version": "1.8–1.8.1", "date": "2026-11-29",
+        "changes": [{ "ru": "Переработаны навигация, поле ввода и выбор уровня доступа.", "en": "Reworked navigation, the input field, and access controls." }],
+        "downloads": []
+      }
+    ]
+  },
+  "task": {
+    "name": "PXL Tasks",
+    "description": {
+      "ru": "Задачи, заметки, проекты и голосовые записи в одном Android-приложении. Записывай дела на ходу, закрепляй важное и собирай материалы проекта вместе.",
+      "en": "Tasks, notes, projects, and voice recordings in one Android app. Capture things on the go, pin what matters, and keep each project’s materials together."
+    },
+    "summary": { "ru": "Задачи, заметки, проекты и голосовые записи на Android.", "en": "Tasks, notes, projects, and voice recordings on Android." },
+    "icon": "media/labs/tasks/icon.png",
+    "platforms": ["Android 8.0+"],
+    "quickStart": {
+      "ru": "Нажми «+», добавь задачу и поставь напоминание. Памятку можно закрепить в блоке «На виду», а для большого дела выделить проект с задачами, заметками и фото.",
+      "en": "Tap + to add a task and set a reminder. Pin a memo in the at-a-glance section, or start a project for a bigger job and keep its tasks, notes, and photos together."
+    },
+    "features": [
+      {
+        "title": { "ru": "Задачи и «На виду»", "en": "Tasks at a glance" },
+        "text": { "ru": "Веди списки, разбивай дела на подзадачи, задавай сроки и повторы. Важные памятки можно закрепить.", "en": "Keep lists, break things into subtasks, set due dates and repeats, and pin important memos." }
+      },
+      {
+        "title": { "ru": "Заметки и проекты", "en": "Notes and projects" },
+        "text": { "ru": "Пиши заметки в Markdown, добавляй таблицы и фото и связывай записи с задачами проекта.", "en": "Write in Markdown, add tables and photos, and link notes to project tasks." }
+      },
+      {
+        "title": { "ru": "Записи и ИИ", "en": "Recordings and AI" },
+        "text": { "ru": "Записывай звук в фоне. С подключённым провайдером можно расшифровать запись, привести текст в порядок, сделать конспект и обсудить материал.", "en": "Record audio in the background. With a configured provider, you can transcribe the audio, clean up the text, summarize it, and discuss it." }
+      }
+    ],
+    "requirements": {
+      "ru": "Нужен Android 8.0 или новее. Задачи, заметки и запись работают локально. Для ИИ нужны интернет и свой ключ провайдера. Для записи и напоминаний понадобятся разрешения на микрофон и уведомления.",
+      "en": "Requires Android 8.0 or later. Tasks, notes, and recording work locally. AI needs an internet connection and your own provider API key. Recording and reminders require microphone and notification permissions."
+    },
+    "installation": {
+      "ru": "Открой скачанный APK на телефоне. Если Android запросит разрешение, разреши установку браузеру или файловому менеджеру, из которого открыт APK. Подпись отличается от отладочной сборки. Перед переходом с неё сохрани свои данные.",
+      "en": "Open the downloaded APK on your phone. If Android prompts you, allow installs for the browser or file manager you opened it from. The release uses a different signature from the debug build. Save your data before switching from it."
+    },
+    "limitations": {
+      "ru": "Расшифровка принимает файлы до 25 МБ. Импорт напоминаний, сроков и повторов из Google Tasks зависит от архива, а сложные повторы поддерживаются частично. Совместимость провайдеров ИИ ещё проверяется. Облачная синхронизация и блокировка заметок пока недоступны.",
+      "en": "Transcription supports files up to 25 MB. Importing reminders, due dates, and repeats from Google Tasks depends on the archive, and complex repeats are only partly supported. AI provider compatibility is still being tested. Cloud sync and note locking are not available yet."
+    },
+    "portraitScreens": true,
+    "screenshots": [
+      {
+        "file": "media/labs/tasks/tasks.webp", "width": 960, "height": 1905,
+        "caption": { "ru": "Список задач и закреплённая задача в блоке «На виду».", "en": "The task list and a pinned task in the at-a-glance section." }
+      },
+      {
+        "file": "media/labs/tasks/ai-chat.webp", "width": 946, "height": 1920,
+        "caption": { "ru": "ИИ-чат с подсказками для планирования и прикреплением задач.", "en": "AI chat with planning prompts and an option to attach tasks." }
+      }
+    ],
+    "releases": [
+      {
+        "version": "0.1", "date": "2026-11-30",
+        "changes": [{ "ru": "Первая подписанная тестовая сборка.", "en": "First signed test build." }],
+        "downloads": [{
+          "label": { "ru": "Скачать APK · 9,3 МБ", "en": "Download APK · 9.3 MB" },
+          "url": "downloads/labs/PXL-Tasks-0.1-release.apk"
+        }]
+      }
+    ],
+    "development": [
+      { "date": "2026-11-12", "text": { "ru": "Добавлены проекты, форматирование заметок и корзина. Исправлен импорт.", "en": "Added projects, note formatting, and trash. Fixed import issues." } },
+      { "date": "2026-11-11", "text": { "ru": "Появились заметки, ИИ-чат, импорт и напоминания. Обновлена навигация.", "en": "Added notes, AI chat, import, and reminders. Updated navigation." } },
+      { "date": "2026-11-10", "text": { "ru": "Первые задачи, списки, закрепление, диктовка и аудиозапись.", "en": "First tasks, lists, pinning, dictation, and audio recording." } }
+    ]
+  }
+}

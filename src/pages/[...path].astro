@@ -1,6 +1,8 @@
 ---
 import SectionPage from '../components/SectionPage.astro';
+import Labs from '../components/Labs.astro';
 import Product from '../components/Product.astro';
+import { labIds, labRoute, type LabId } from '../data/labs';
 import { locales, productIds, type Locale, type ProductId } from '../data/products';
 import { sections } from '../data/site';
 
@@ -10,10 +12,14 @@ export function getStaticPaths() {
     return [
       ...sections.map(route => ({ params: { path: `${prefix}${route}` }, props: { lang, route } })),
       ...productIds.map(id => ({ params: { path: `${prefix}products/${id}` }, props: { lang, id } })),
+      { params: { path: `${prefix}labs` }, props: { lang, isLabs: true } },
+      ...labIds.map(labId => ({ params: { path: `${prefix}${labRoute(labId)}` }, props: { lang, isLabs: true, labId } })),
     ];
   });
 }
 
-const { lang, route, id } = Astro.props as { lang: Locale; route?: (typeof sections)[number]; id?: ProductId };
+type Props = { lang: Locale } & ({ isLabs: true; labId?: LabId } | { route: (typeof sections)[number] } | { id: ProductId });
+const props = Astro.props as Props;
+const { lang } = props;
 ---
-{id ? <Product {lang} {id} /> : route && <SectionPage {lang} {route} />}
+{'isLabs' in props ? <Labs {lang} id={props.labId} /> : 'id' in props ? <Product {lang} id={props.id} /> : <SectionPage {lang} route={props.route} />}

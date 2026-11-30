@@ -1,7 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
-import Brand from './Brand.astro';
+import PixelBand from './PixelBand.astro';
+import Bento from './Bento.astro';
 import { contacts, featured, products, type Locale } from '../data/products';
 import telegram from '../data/telegram.json';
 import { asset, channelLabel, formatDate, latest, page, version } from '../data/site';
@@ -14,19 +15,16 @@ const platform = { connect: 'Android', cone: 'Minecraft', presence: 'Windows' } 
 const updates = featured.map(id => ({ id, ...latest(id) })).sort((a, b) => b.date.localeCompare(a.date));
 const subscribers = telegram.subscribers;
 const subscriberLabel = ru ? ({ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчиков' })[new Intl.PluralRules('ru').select(subscribers) as 'one' | 'few' | 'many' | 'other'] : subscribers === 1 ? 'subscriber' : 'subscribers';
-const newsTitle = telegram.post.id === 9 ? 'PXLNET Connect 0.7.0' : ru ? 'Последняя публикация' : 'Latest post';
+const newsTitle = telegram.post.title || (ru ? 'Последняя публикация' : 'Latest post');
 ---
 <Site {lang} {title} {description}>
   <section class="home-hero">
+    <div class="wrap"><PixelBand /></div>
     <div class="wrap home-grid">
       <div class="hero-copy">
-        <div class="hero-brand"><Brand /></div>
-        <h1>{title}</h1>
-        <p class="hero-intro">{ru ? 'Делаю приложения и инструменты для задач, которые хочется упростить.' : 'I make apps and tools for everyday tasks that could be simpler.'}</p>
-        <div class="actions"><a class="button primary" href={page(lang, 'products')}>{ru ? 'Все проекты' : 'All projects'} <Icon name="arrow" /></a><a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a><a class="button secondary" href={contacts.telegram}><Icon name="send" /> Telegram</a></div>
-        <div class="hero-dial" aria-label={ru ? 'Интерфейсы в витрине' : 'Interfaces in the showcase'}>
-          {featured.map(id => <a class={`dial-link ${id}`} href={page(lang, `products/${id}`)} data-preview={id} aria-label={ru ? `Посмотреть интерфейс ${products[id].name}` : `Preview the ${products[id].name} interface`}><img src={asset(`media/${products[id].icon}`)} width="16" height="16" alt="" />{id === 'connect' ? 'Connect' : id === 'cone' ? 'Cone' : 'Presence'}</a>)}
-        </div>
+        <h1>{ru ? 'Делаю приложения. Иногда даже заканчиваю.' : 'I make apps. Sometimes I even finish them.'}</h1>
+        <p class="hero-intro">{ru ? 'Про VPN, Minecraft и ИИ-агентов, которым надо знать, когда я за компом. Тащи окна, тыкай в пиксели — тут можно.' : 'VPNs, Minecraft and AI agents that need to know when I’m at my desk. Drag the windows, poke the pixels — it’s allowed.'}</p>
+        <div class="actions"><a class="button primary" href={page(lang, 'products')}>{ru ? 'Что я наделал' : 'See everything'} <Icon name="arrow" /></a><a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a><a class="button secondary" href={contacts.telegram}><Icon name="send" /> Telegram</a></div>
       </div>
       <div class="hero-stage" aria-label={ru ? 'Интерфейсы трёх приложений PXL' : 'Three PXL app interfaces'}>
         <div class="stage-grid" aria-hidden="true"></div>
@@ -47,20 +45,21 @@ const newsTitle = telegram.post.id === 9 ? 'PXLNET Connect 0.7.0' : ru ? 'Пос
       {featured.map(id => <a href={page(lang, `products/${id}`)} data-product={id} class={`index-link ${id}`}><span class="index-icon"><img src={asset(`media/${products[id].icon}`)} width="31" height="31" alt="" /></span><span class="index-copy"><span class="index-name">{products[id].name}</span><span class="index-platform">{platform[id]}</span></span><Icon name="arrow" /></a>)}
     </div>
   </section>
+  <Bento {lang} />
   <section class="wrap home-content" aria-labelledby="current-title">
-    <div class="section-head"><h2 id="current-title">{ru ? 'Сейчас в PXL' : 'What’s new at PXL'}</h2><a class="text-link" href={page(lang, 'releases')}>{ru ? 'Все обновления' : 'All releases'} <Icon name="arrow" /></a></div>
+    <div class="section-head"><h2 id="current-title">{ru ? 'Свежие релизы' : 'Latest releases'}</h2><a class="text-link" href={page(lang, 'releases')}>{ru ? 'Все релизы' : 'All releases'} <Icon name="arrow" /></a></div>
     <div class="home-modules">
       <div class="recent-panel">
         <ul class="update-list">
           {updates.map(item => <li><a href={item.url}><span><strong>{products[item.id].name}</strong><small>{version(item)} · {channelLabel(item.channel, lang)}</small></span><span class="update-meta"><time datetime={item.date}>{formatDate(item.date, lang)}</time><span class="update-target">GitHub <Icon name="external" /></span></span></a></li>)}
         </ul>
       </div>
-      <aside class="catalog-module"><h3>{ru ? 'Связь с PXL' : 'Find PXL'}</h3><div class="home-contacts">
+      <aside class="catalog-module"><h3>{ru ? 'Где меня найти' : 'Find me'}</h3><div class="home-contacts">
         <a href={contacts.github}><Icon name="github" /><span><strong>GitHub</strong><small>@kakixc</small></span><Icon name="external" /></a>
         <a href={page(lang, 'support')}><span><strong>{ru ? 'Поддержка' : 'Support'}</strong><small>{ru ? 'Связь и ошибки' : 'Contact and issues'}</small></span><Icon name="arrow" /></a>
       </div><div class="channel-card">
         <div><span class="channel-symbol"><Icon name="send" /></span><span><strong>Telegram PXL</strong><small>@pxl_serv</small></span><span class="channel-count">{subscribers} {subscriberLabel}<small>{ru ? 'на' : 'as of'} {formatDate(telegram.checkedAt, lang)}</small></span></div>
-        <a class="channel-news" href={`${contacts.telegram}/${telegram.post.id}`}><span><strong>{newsTitle}</strong><small><time datetime={telegram.post.date}>{formatDate(telegram.post.date, lang)}</time></small></span><Icon name="external" /></a>
+        <a class="channel-news" href={`${contacts.telegram}/${telegram.post.id}`}><span><small class="channel-post-label">{ru ? 'Последний пост' : 'Latest post'} · <time datetime={telegram.post.date}>{formatDate(telegram.post.date, lang)}</time></small><strong lang="ru">{newsTitle}</strong>{telegram.post.excerpt && <span class="channel-excerpt" lang="ru">{telegram.post.excerpt}</span>}</span><Icon name="external" /></a>
         <nav aria-label={ru ? 'Официальные страницы в Telegram' : 'Official Telegram links'}>
           <a href={contacts.telegram}>{ru ? 'Канал и публикации' : 'Channel and posts'} <Icon name="external" /></a>
           <a href={contacts.pxlnetBot}>{ru ? 'Бот PXLNET' : 'PXLNET bot'} <Icon name="external" /></a>
@@ -93,5 +92,32 @@ const newsTitle = telegram.post.id === 9 ? 'PXLNET Connect 0.7.0' : ru ? 'Пос
         dialog.showModal();
       });
     }
+    const stage = document.querySelector<HTMLElement>('.hero-stage');
+    let top = 10;
+    stage?.querySelectorAll<HTMLElement>('.stage-work').forEach(el => {
+      const pos = { x: 0, y: 0 };
+      let id = -1, sx = 0, sy = 0, bx = 0, by = 0, moved = false;
+      el.draggable = false;
+      el.querySelector('img')?.setAttribute('draggable', 'false');
+      el.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        id = event.pointerId; sx = event.clientX; sy = event.clientY; bx = pos.x; by = pos.y; moved = false;
+        el.style.zIndex = String(++top);
+        el.setPointerCapture(id);
+      });
+      el.addEventListener('pointermove', event => {
+        if (event.pointerId !== id) return;
+        const dx = event.clientX - sx, dy = event.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        moved = true; el.classList.add('dragging');
+        const box = stage.getBoundingClientRect();
+        pos.x = Math.max(-box.width * .5, Math.min(box.width * .5, bx + dx));
+        pos.y = Math.max(-box.height * .5, Math.min(box.height * .5, by + dy));
+        el.style.translate = `${pos.x}px ${pos.y}px`;
+      });
+      const end = (event: PointerEvent) => { if (event.pointerId === id) { id = -1; el.classList.remove('dragging'); } };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      el.addEventListener('click', event => { if (moved && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); moved = false; } }, true);
+    });
   </script>
 </Site>

@@ -1,8 +1,9 @@
 import snapshot from './releases.json';
+import { labIds, labRoute } from './labs';
 import { productIds, type Locale, type ProductId } from './products';
 
 export const sections = ['products', 'releases', 'about', 'support', 'privacy'] as const;
-export const contentRoutes = ['', ...sections, ...productIds.map(id => `products/${id}`)];
+export const contentRoutes = ['', ...sections, ...productIds.map(id => `products/${id}`), 'labs', ...labIds.map(labRoute)];
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const asset = (path: string) => `${base}/${path}`;
 export function page(locale: Locale, route = '') {
@@ -13,6 +14,7 @@ export function page(locale: Locale, route = '') {
 export type Channel = 'stable' | 'beta' | 'alpha' | 'preview' | 'rc';
 export type Release = { tag: string; date: string; url: string; channel: Channel; assets: { name: string; url: string }[] };
 export const releasesByProduct = snapshot.products as Record<ProductId, Release[]>;
+export const githubStats = snapshot.stats;
 export const releases = productIds.flatMap(id => releasesByProduct[id].map(release => ({ ...release, id })))
   .sort((a, b) => b.date.localeCompare(a.date));
 export const latest = (id: ProductId) => releasesByProduct[id][0];

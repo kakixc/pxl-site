@@ -1,0 +1,33 @@
+---
+import type { Channel } from '../data/site';
+
+const { channel } = Astro.props as { channel: Channel | 'experimental' };
+const labels = {
+  alpha: 'Alpha',
+  beta: 'Beta',
+  preview: 'Preview',
+  rc: 'RC',
+  stable: 'Stable',
+  experimental: 'Experimental',
+};
+---
+
+<span class="sticker release-stamp" data-channel={channel} lang="en">{labels[channel]}</span>
+
+<style>
+  .sticker.release-stamp {
+    rotate: 11deg;
+    padding: .42rem .85rem;
+    background: var(--stamp-color);
+    color: #211b26;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: none;
+  }
+  [data-channel='alpha'] { --stamp-color: light-dark(#eab4b9, #e3a0a8); }
+  [data-channel='beta'] { --stamp-color: light-dark(#ebd39e, #dfc38e); }
+  [data-channel='preview'] { --stamp-color: light-dark(#bdccee, #aebfe4); }
+  [data-channel='rc'] { --stamp-color: light-dark(#b4d8d5, #a3c9c6); }
+  [data-channel='stable'] { --stamp-color: light-dark(#bdd8bd, #adc9ae); }
+  [data-channel='experimental'] { --stamp-color: light-dark(#cfc0ed, #bdb0e5); }
+</style>

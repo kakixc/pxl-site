@@ -1,0 +1,116 @@
+<div class="pixel-band" data-pixel-band>
+  <canvas aria-hidden="true"></canvas>
+  <span class="px-probe px-on"></span><span class="px-probe px-off"></span><span class="px-probe px-ink"></span>
+</div>
+<script>
+  const band = document.querySelector<HTMLElement>('[data-pixel-band]');
+  const canvas = band?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+  if (band && canvas && ctx) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealStart = performance.now();
+    const revealGrow = 260;
+    const revealScatter = 160;
+    let revealSweep = 0;
+    let revealDelays = new Float32Array(0);
+    const G = [
+      ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+      ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
+      ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
+    ];
+    const bitmap = Array.from({ length: 7 }, (_, r) => G.map(g => g[r]).join('0'));
+    const probe = (cls: string) => band.querySelector<HTMLElement>(cls)!;
+    let cOn = '', cOff = '', cInk = '';
+    let w = 0, cols = 0, rows = 0, cell = 0, x0 = 0, dpr = 1;
+    let on = new Uint8Array(0), heat = new Float32Array(0), px = new Float32Array(0), py = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
+    let mx = -9999, my = -9999, activeUntil = 0, raf = 0;
+    const ripples: { x: number; y: number; t: number }[] = [];
+
+    const colors = () => {
+      cOn = getComputedStyle(probe('.px-on')).color;
+      cOff = getComputedStyle(probe('.px-off')).color;
+      cInk = getComputedStyle(probe('.px-ink')).color;
+    };
+    const layout = () => {
+      w = canvas.clientWidth;
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cell = Math.max(12, Math.min(13, Math.floor(w / 46)));
+      cols = Math.floor(w / cell);
+      const scale = cols >= 38 ? 2 : 1;
+      const gw = 17 * scale, gh = 7 * scale;
+      rows = gh + 4;
+      x0 = (w - cols * cell) / 2;
+      const h = rows * cell;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = cols * rows;
+      // Keep the archive's sweep timing while using the compact pixel grid.
+      const originalCell = Math.max(12, Math.min(19, Math.floor(w / 46)));
+      revealSweep = Math.max(0, Math.floor(w / originalCell) - 1) * 26;
+      revealDelays = Float32Array.from({ length: n }, (_, i) =>
+        (i % cols) * revealSweep / Math.max(1, cols - 1) + Math.random() * revealScatter);
+      on = new Uint8Array(n); heat = new Float32Array(n); px = new Float32Array(n); py = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+      const ox = Math.floor((cols - gw) / 2), oy = Math.floor((rows - gh) / 2);
+      for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) {
+        if (bitmap[Math.floor(r / scale)][Math.floor(c / scale)] === '1') on[(oy + r) * cols + ox + c] = 1;
+      }
+      colors(); draw(performance.now());
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, rows * cell);
+      const R = cell * 5;
+      const elapsed = still ? Infinity : t - revealStart;
+      for (let k = ripples.length - 1; k >= 0; k--) if (t - ripples[k].t > 1100) ripples.splice(k, 1);
+      for (let i = 0; i < on.length; i++) {
+        const cx = x0 + (i % cols) * cell + cell / 2, cy = Math.floor(i / cols) * cell + cell / 2;
+        const ddx = cx - mx, ddy = cy - my, d = Math.hypot(ddx, ddy) || 1;
+        const near = Math.max(0, 1 - d / R);
+        let target = near;
+        for (const rp of ripples) {
+          const age = t - rp.t, ring = age * 0.5, dr = Math.hypot(cx - rp.x, cy - rp.y);
+          target = Math.max(target, Math.exp(-(((dr - ring) / (cell * 1.7)) ** 2)) * (1 - age / 1100));
+        }
+        if (on[i]) {
+          vx[i] += ((ddx / d) * near * cell * 1.5 - px[i]) * 0.14; vy[i] += ((ddy / d) * near * cell * 1.5 - py[i]) * 0.14;
+          vx[i] *= 0.74; vy[i] *= 0.74; px[i] += vx[i]; py[i] += vy[i];
+        }
+        heat[i] += (target - heat[i]) * 0.2;
+        const h = heat[i];
+        const reveal = Math.max(0, Math.min(1, (elapsed - revealDelays[i]) / revealGrow));
+        const size = cell * 0.8 * (on[i] ? 1 : 0.55 + 0.45 * Math.min(1, h * 1.6)) * reveal;
+        const x = cx - size / 2 + px[i], y = cy - size / 2 + py[i];
+        if (on[i]) {
+          ctx.globalAlpha = 1; ctx.fillStyle = cOn; ctx.fillRect(x, y, size, size);
+          if (h > 0.03) { ctx.globalAlpha = Math.min(0.7, h * 0.8); ctx.fillStyle = cInk; ctx.fillRect(x, y, size, size); }
+        } else {
+          ctx.globalAlpha = 1; ctx.fillStyle = cOff; ctx.fillRect(x, y, size, size);
+          if (h > 0.03) { ctx.globalAlpha = Math.min(0.95, h); ctx.fillStyle = cOn; ctx.fillRect(x, y, size, size); }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    const frame = (t: number) => {
+      draw(t);
+      raf = t < activeUntil ? requestAnimationFrame(frame) : 0;
+    };
+    const repaint = (duration: number) => {
+      activeUntil = Math.max(activeUntil, performance.now() + duration);
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    layout();
+    new ResizeObserver(() => { if (canvas.clientWidth !== w) layout(); }).observe(band);
+    const recolor = () => { colors(); draw(performance.now()); };
+    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+    if (!still) {
+      repaint(revealSweep + revealScatter + revealGrow);
+      const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      band.addEventListener('pointermove', e => { [mx, my] = local(e); repaint(300); });
+      band.addEventListener('pointerleave', () => { mx = my = -9999; repaint(350); });
+      band.addEventListener('pointerdown', e => { const [x, y] = local(e); ripples.push({ x, y, t: performance.now() }); [mx, my] = e.pointerType === 'touch' ? [-9999, -9999] : [x, y]; repaint(1300); });
+    }
+  }
+</script>

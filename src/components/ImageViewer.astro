@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import type { Locale } from '../data/products';
+
+const { lang, cycle = false } = Astro.props as { lang: Locale; cycle?: boolean };
+---
+
+<dialog class="showcase-dialog gallery-viewer" aria-labelledby="gallery-caption" data-gallery-viewer data-cycle={cycle ? '' : undefined}>
+  <div class="dialog-inner">
+    <form method="dialog" class="dialog-close"><button aria-label={lang === 'ru' ? 'Закрыть изображение' : 'Close image'}><Icon name="close" /></button></form>
+    <img alt="" data-gallery-image />
+    <p id="gallery-caption"></p>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('[data-gallery-viewer]');
+  const image = viewer?.querySelector<HTMLImageElement>('[data-gallery-image]');
+  const caption = viewer?.querySelector('#gallery-caption');
+  if (viewer && image && caption && typeof viewer.showModal === 'function') {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-image-link]')];
+    const frames = [...new Map(links.map(link => [link.href, link])).values()];
+    let current = 0;
+    const show = (link: HTMLAnchorElement) => {
+      const alt = link.querySelector('img')?.alt ?? '';
+      image.src = link.href;
+      image.alt = alt;
+      caption.textContent = alt;
+    };
+    for (const link of links) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!link.querySelector('img')) return;
+        event.preventDefault();
+        current = frames.findIndex(frame => frame.href === link.href);
+        show(link);
+        viewer.showModal();
+      });
+    }
+    if (viewer.hasAttribute('data-cycle') && frames.length > 1) {
+      viewer.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        current = (current + (event.key === 'ArrowRight' ? 1 : -1) + frames.length) % frames.length;
+        show(frames[current]);
+      });
+    }
+  }
+</script>
+
+<style>
+  .gallery-viewer { width: min(1000px, calc(100% - 24px)); }
+  .gallery-viewer .dialog-inner { display: grid; justify-items: center; gap: .65rem; padding: 1rem; }
+  .gallery-viewer img { max-height: 76dvh; max-width: 100%; object-fit: contain; border-radius: 10px; }
+  .gallery-viewer p { padding: 0 .5rem; text-align: center; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-viewer[open] { animation: gallery-open 220ms ease-out both; }
+    .gallery-viewer[open]::backdrop { animation: gallery-backdrop 180ms ease-out both; }
+    @keyframes gallery-open { from { opacity: 0; scale: .94; translate: 0 8px; } to { opacity: 1; scale: 1; translate: 0; } }
+    @keyframes gallery-backdrop { from { opacity: 0; } to { opacity: 1; } }
+  }
+</style>

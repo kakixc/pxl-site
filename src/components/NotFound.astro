@@ -7,8 +7,8 @@ import { page } from '../data/site';
 
 const { lang, automatic } = Astro.props as { lang: Locale; automatic?: boolean };
 const copy = {
-  ru: { title: 'Страница не найдена', text: 'Проверьте адрес или перейдите к каталогу продуктов.', link: 'К продуктам' },
-  en: { title: 'Page not found', text: 'Check the address or head to the product catalog.', link: 'Browse products' },
+  ru: { title: 'Тут пусто', text: 'Такой страницы нет — наверное, опечатка в адресе. Вернись к проектам, там интереснее.', link: 'К проектам' },
+  en: { title: 'Nothing here', text: 'No such page — maybe a typo in the address. Head back to the projects, it’s more fun there.', link: 'Back to projects' },
 };
 ---
 <Site {lang} route="404" title={copy[lang].title} description={copy[lang].text} noindex>

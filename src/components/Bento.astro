@@ -1,0 +1,66 @@
+---
+import { productIds, products, type Locale } from '../data/products';
+import { channelLabel, latest, page, releases, releasesByProduct, version } from '../data/site';
+
+const { lang } = Astro.props as { lang: Locale };
+const ru = lang === 'ru';
+const since = releases[releases.length - 1].date;
+const accents = [['violet', '#8177f5', ru ? 'сиреневый' : 'violet'], ['cyan', '#2fd3ee', ru ? 'голубой' : 'cyan'], ['coral', '#ff6584', ru ? 'коралловый' : 'coral'], ['lime', '#a8e03a', ru ? 'лаймовый' : 'lime'], ['amber', '#ffb52e', ru ? 'янтарный' : 'amber']];
+---
+<section class="wrap bento" aria-label={ru ? 'Коротко о PXL' : 'PXL at a glance'}>
+  <article class="tile tile-stack">
+    <h2>{ru ? 'Стек проектов' : 'Project stack'}</h2>
+    <ul>
+      {productIds.map(id => {
+        const release = latest(id);
+        return <li><a href={page(lang, `products/${id}`)}>
+          <strong>{products[id].name}</strong>
+          <span class="stack-ver">v{version(release).replace(/-.*$/, '')}</span>
+          <span class="stack-meta">{products[id].platform}</span>
+          <span class={`stack-channel ${release.channel}`}>{channelLabel(release.channel, lang)}</span>
+          <span class="stack-count">{releasesByProduct[id].length}</span>
+        </a></li>;
+      })}
+    </ul>
+  </article>
+  <article class="tile tile-days" data-since={since}>
+    <span class="big" data-days>—</span>
+    <p>{ru ? 'дней с первого релиза' : 'days since the first release'}</p>
+  </article>
+  <article class="tile tile-visit">
+    <span class="big" data-visit>—</span>
+    <p>{ru ? 'твой визит по счёту' : 'your visit number'}</p>
+  </article>
+  <article class="tile tile-accent">
+    <h2>{ru ? 'Цвет сайта' : 'Site colour'}</h2>
+    <p>{ru ? 'выбери — запомню' : 'pick one, it sticks'}</p>
+    <div class="swatches" role="group" aria-label={ru ? 'Цвет акцента' : 'Accent colour'}>
+      {accents.map(([id, color, label]) => <button type="button" data-accent-set={id} style={`--swatch:${color}`} aria-pressed={id === 'violet'} aria-label={label} title={label}></button>)}
+    </div>
+  </article>
+</section>
+<script>
+  const root = document.documentElement;
+  const since = Date.parse(document.querySelector<HTMLElement>('[data-since]')?.dataset.since ?? '');
+  const days = document.querySelector('[data-days]');
+  if (days && Number.isFinite(since)) days.textContent = String(Math.max(0, Math.floor((Date.now() - since) / 864e5)));
+  const visit = document.querySelector('[data-visit]');
+  if (visit) {
+    let n = 1;
+    try {
+      n = Number(localStorage.getItem('pxl-visits')) || 0;
+      if (!sessionStorage.getItem('pxl-counted')) { n += 1; localStorage.setItem('pxl-visits', String(n)); sessionStorage.setItem('pxl-counted', '1'); }
+      n = Math.max(1, n);
+    } catch { /* The counter just shows 1. */ }
+    visit.textContent = `#${n}`;
+  }
+  const swatches = document.querySelectorAll<HTMLButtonElement>('[data-accent-set]');
+  const reflect = () => swatches.forEach(b => b.setAttribute('aria-pressed', String((root.dataset.accent || 'violet') === b.dataset.accentSet)));
+  reflect();
+  swatches.forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.accentSet || 'violet';
+    if (id === 'violet') delete root.dataset.accent; else root.dataset.accent = id;
+    try { localStorage.setItem('pxl-accent', id); } catch { /* The choice still applies to this page. */ }
+    reflect();
+  }));
+</script>

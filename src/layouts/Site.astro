@@ -4,13 +4,14 @@ import Brand from '../components/Brand.astro';
 import FooterWidgets from '../components/FooterWidgets.astro';
 import PixelGame from '../components/PixelGame.astro';
 import Icon from '../components/Icon.astro';
+import Fun from '../components/Fun.astro';
 import { contacts, type Locale } from '../data/products';
 import { asset, page } from '../data/site';
 
 interface Props { lang: Locale; route?: string; title: string; description: string; social?: string; noindex?: boolean; schema?: object }
 const { lang, route = '', title, description, social = 'pxl', noindex, schema } = Astro.props;
 const ru = lang === 'ru';
-const nav = [['products', 'Продукты', 'Products'], ['releases', 'Обновления', 'Releases'], ['about', 'О PXL', 'About'], ['support', 'Поддержка', 'Support']];
+const nav = [['products', 'Проекты', 'Projects'], ['labs', 'PXL Labs', 'PXL Labs'], ['releases', 'Что нового', 'What’s new'], ['about', 'Кто я', 'Me'], ['support', 'Помощь', 'Help']];
 const errorEn = (value: string) => noindex && ru ? value : undefined;
 const absolute = (url: string) => new URL(url, Astro.site).href;
 const canonical = absolute(page(lang, route));
@@ -58,7 +59,10 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
     <link rel="icon" href={asset('favicon.ico')} sizes="16x16 32x32 48x48" />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="preload" href={asset('fonts/golos-latin.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+    {ru && <link rel="preload" href={asset('fonts/golos-cyrillic.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />}
     <style is:inline set:html={`@font-face{font-family:Golos;src:url(${asset('fonts/golos-latin.woff2')}) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Golos;src:url(${asset('fonts/golos-cyrillic.woff2')}) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}`} />
+    <style is:inline set:html={`@font-face{font-family:Atai;src:url(${asset('fonts/atai.woff2')}) format('woff2');font-weight:700;font-display:swap}`} />
     <script is:inline>
       try {
         const key = 'pxl-visit-start';
@@ -69,10 +73,15 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
         const choice = localStorage.getItem('pxl-theme');
         if (choice === 'light' || choice === 'dark' || choice === 'system') document.documentElement.dataset.theme = choice;
       } catch { /* Dark mode is the fallback. */ }
+      try {
+        const accent = localStorage.getItem('pxl-accent');
+        if (accent && /^(cyan|coral|lime|amber)$/.test(accent)) document.documentElement.dataset.accent = accent;
+      } catch { /* The default accent is the fallback. */ }
     </script>
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
+    <Fun />
     <a href="#main" class="skip" data-error-en-text={errorEn('Skip to content')}>{ru ? 'К содержанию' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap header-row">
@@ -91,7 +100,7 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
           </button>
           <details class="mobile-nav" data-mobile-nav>
             <summary aria-label={ru ? 'Меню' : 'Menu'} title={ru ? 'Меню' : 'Menu'} data-error-en-label={errorEn('Menu')}><Icon name="menu" /></summary>
-            <nav aria-label={ru ? 'Основное меню' : 'Main navigation'} data-error-en-label={errorEn('Main navigation')}>{nav.map(([url, russian, english]) => <a href={page(lang, url)} aria-current={route === url ? 'page' : undefined} data-error-en-text={errorEn(english)} data-error-en-href={errorEn(page('en', url))}>{ru ? russian : english}</a>)}</nav>
+            <nav aria-label={ru ? 'Основное меню' : 'Main navigation'} data-error-en-label={errorEn('Main navigation')}>{nav.map(([url, russian, english]) => <a href={page(lang, url)} aria-current={route === url ? 'page' : route.startsWith(`${url}/`) ? 'location' : undefined} data-error-en-text={errorEn(english)} data-error-en-href={errorEn(page('en', url))}>{ru ? russian : english}</a>)}</nav>
           </details>
         </div>
       </div>
@@ -109,9 +118,26 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
         </nav>
       </div>
       {!route && <PixelGame {lang} />}
-      <div class="wrap footer-credit"><span>PXL / kakixc</span><span lang="en">Site made with <strong>GPT-6.2 Sol</strong></span></div>
+      <div class="wrap footer-credit"><span>PXL / kakixc</span><span lang="en">made with <strong>GPT-6.2 Sol &amp; Sonnet 5.5</strong></span></div>
     </footer>
     <script>
+      const languages = document.querySelector<HTMLElement>('.languages');
+      const indicator = languages?.querySelector('.language-indicator');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let languageTimeout: ReturnType<typeof setTimeout> | undefined;
+      languages?.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[hreflang]') : null;
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        clearTimeout(languageTimeout);
+        if (reducedMotion.matches || link.hasAttribute('aria-current') || !indicator) return;
+        event.preventDefault();
+        languages.dataset.nextLanguage = link.hreflang;
+        // Start fetching the other alphabet while the indicator slides.
+        void document.fonts.load('400 16px Golos', link.hreflang === 'ru' ? 'А' : 'A').catch(() => {});
+        languageTimeout = setTimeout(() => location.assign(link.href), 180);
+      });
+      addEventListener('pageshow', () => languages?.removeAttribute('data-next-language'));
+
       const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
       const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const footerChoices = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
@@ -131,6 +157,11 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
       toggle?.addEventListener('click', () => setTheme(isDark(currentTheme()) ? 'light' : 'dark'));
       systemDark.addEventListener('change', () => reflectTheme(currentTheme()));
       footerChoices.forEach(choice => choice.addEventListener('click', () => setTheme(choice.dataset.setTheme || 'system')));
+      document.querySelectorAll<HTMLElement>('[data-spotlight], .product-intro').forEach(el => el.addEventListener('pointermove', event => {
+        const box = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${event.clientX - box.left}px`);
+        el.style.setProperty('--my', `${event.clientY - box.top}px`);
+      }));
       document.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || !menu?.open) return;
         menu.open = false;

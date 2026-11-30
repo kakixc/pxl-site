@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'arrow' | 'back' | 'up' | 'down' | 'globe' | 'external' | 'menu' | 'theme' | 'sun' | 'moon' | 'github' | 'download' | 'send' | 'close' | 'clock' | 'layers' | 'history' | 'device' | 'pixel' | 'search' }
+interface Props { name: 'arrow' | 'back' | 'up' | 'down' | 'globe' | 'external' | 'menu' | 'theme' | 'sun' | 'moon' | 'github' | 'download' | 'send' | 'close' | 'clock' | 'layers' | 'history' | 'device' | 'pixel' | 'search' | 'star' }
 const { name } = Astro.props;
 const icons = {
   arrow: 'M5 12h14m-7-7 7 7-7 7', back: 'M19 12H5m7 7-7-7 7-7', external: 'M7 17 17 7M7 7h10v10',
@@ -17,6 +17,7 @@ const icons = {
   device: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15h2',
   pixel: 'M4 4h3v3H4zm13 0h3v3h-3zm-6.5 6.5h3v3h-3zM4 17h3v3H4zm13 0h3v3h-3z',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4',
+  star: 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3L5.8 21 7 14.2 2 9.3l6.9-1Z',
 };
 ---
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={icons[name]} /></svg>

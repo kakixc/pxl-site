@@ -1,0 +1,31 @@
+<div class="pixel-progress" aria-hidden="true"></div>
+<script>
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = () => { const max = root.scrollHeight - innerHeight; root.style.setProperty('--p', String(max > 0 ? Math.min(1, scrollY / max) : 0)); };
+  addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
+  function burst(x: number, y: number) {
+    if (still) return;
+    for (let i = 0; i < 36; i++) {
+      const dot = document.createElement('i');
+      dot.className = 'burst-px'; dot.style.left = `${x}px`; dot.style.top = `${y}px`;
+      document.body.append(dot);
+      const angle = Math.random() * Math.PI * 2, speed = 80 + Math.random() * 220;
+      dot.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${Math.cos(angle) * speed}px, ${Math.sin(angle) * speed + 120}px)`, opacity: 0 }], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.1,.7,.3,1)' }).finished.then(() => dot.remove(), () => dot.remove());
+    }
+  }
+  let typed = '';
+  addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+    if (event.key.length !== 1 || event.isComposing) return;
+    const key = event.key.toLowerCase();
+    if (key === '/') {
+      const search = document.getElementById('project-search');
+      if (search) { event.preventDefault(); search.focus(); }
+    }
+    if (key === 't') document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.click();
+    typed = (typed + key).slice(-3);
+    if (typed === 'pxl') burst(innerWidth / 2, innerHeight / 2);
+  });
+</script>
