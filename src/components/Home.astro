@@ -10,7 +10,9 @@ import { asset, channelLabel, formatDate, latest, page, version } from '../data/
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
 const title = ru ? 'Простые цифровые сервисы' : 'Simple digital services';
-const description = ru ? 'Официальный сайт PXL (kakixc). Независимые приложения и инструменты: PXLNET Connect, PXL Cone Launcher, PXL Presence и другие проекты.' : 'The official home of PXL (kakixc), an independent ecosystem of apps and tools including PXLNET Connect, PXL Cone Launcher and PXL Presence.';
+const description = ru
+  ? 'PXL — независимые приложения для Android, Windows и Linux. Здесь можно скачать PXLNET Connect, PXL Cone Launcher, PXL Presence и тестовые сборки PXL Labs.'
+  : 'PXL makes independent apps for Android, Windows, and Linux. Download PXLNET Connect, PXL Cone Launcher, PXL Presence, and preview builds from PXL Labs.';
 const platform = { connect: 'Android', cone: 'Minecraft', presence: 'Windows' } as const;
 const updates = featured.map(id => ({ id, ...latest(id) })).sort((a, b) => b.date.localeCompare(a.date));
 const subscribers = telegram.subscribers;

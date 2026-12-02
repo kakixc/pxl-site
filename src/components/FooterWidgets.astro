@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import CollectibleMark from './CollectibleMark.astro';
 import Playground from './Playground.astro';
+import { labIds, labRoute, labs } from '../data/labs';
 import { catalog, productIds, products, service, type Locale } from '../data/products';
 import { asset, channelLabel, formatDate, page, releases, releasesByProduct, version } from '../data/site';
 
@@ -13,6 +14,12 @@ const scale = Math.min(16, Math.max(...productIds.map(id => releasesByProduct[id
 const themes = [['system', ru ? 'Авто' : 'Auto'], ['light', ru ? 'Светлая' : 'Light'], ['dark', ru ? 'Тёмная' : 'Dark']];
 const projectIndex = [
   ...productIds.map(id => ({ name: products[id].name, category: products[id].platform, terms: products[id].summary[lang], url: page(lang, `products/${id}`) })),
+  ...labIds.map(id => ({
+    name: labs[id].name,
+    category: 'PXL Labs',
+    terms: [...labs[id].platforms, labs[id].summary?.[lang] ?? labs[id].description?.[lang]].filter(Boolean).join(' '),
+    url: page(lang, labRoute(id)),
+  })),
   { name: service.name, category: ru ? 'Сервис' : 'Service', terms: service.description[lang], url: `${page(lang, 'products')}#published-title` },
   ...catalog.flatMap(group => group.items.map(item => ({ name: item.name, category: item.status?.[lang] ?? group.name[lang], terms: item.description[lang], url: `${page(lang, 'products')}#${group.id}` }))),
 ];
@@ -106,13 +113,13 @@ const projectIndex = [
   const empty = search?.querySelector<HTMLElement>('[data-search-empty]');
   if (input && results && empty) {
     const language = document.documentElement.lang;
+    const tokenize = (value: string) => value.toLocaleLowerCase(language).match(/[\p{L}\p{N}]+/gu) ?? [];
+    const index = [...results].map(row => ({ row, terms: tokenize(row.dataset.projectTerms ?? '') }));
     input.addEventListener('input', () => {
-      const query = input.value.toLocaleLowerCase(language).trim();
-      const words = query.split(/\s+/);
+      const words = tokenize(input.value);
       let visible = 0;
-      results.forEach((row, i) => {
-        const searchable = row.dataset.projectTerms?.toLocaleLowerCase(language) || '';
-        const matches = query ? words.every(word => searchable.includes(word)) : i < 4;
+      index.forEach(({ row, terms }, i) => {
+        const matches = words.length ? words.every(word => terms.some(term => term.startsWith(word))) : i < 4;
         row.hidden = !matches;
         if (matches) visible++;
       });

@@ -45,7 +45,7 @@ export const products: Record<ProductId, Product> = {
     attribution: `${repoUrl('connect')}/blob/main/THIRD_PARTY_NOTICES.md`,
     links: [
       { label: tr('Официальный сайт Connect', 'Official Connect website'), url: 'https://kakixc.github.io/PXLNET-Connect/', kind: 'site', summary: tr('Обзор клиента и история версий', 'An overview of the client and its releases') },
-      { label: tr('Appteka · сторонний каталог', 'Appteka · third-party listing'), url: 'https://appteka.store/app/f52r343981' },
+      { label: tr('Appteka · неофициальное распространение', 'Appteka · unofficial distribution'), url: 'https://appteka.store/app/f52r343981' },
       { label: tr('Сервис PXLNET', 'PXLNET service'), url: 'https://t.me/pxlnet_bot' },
     ],
   },

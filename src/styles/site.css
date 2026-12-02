@@ -111,10 +111,8 @@ summary::-webkit-details-marker { display: none; }
 .index-copy { display: grid; gap: 3px; }
 .index-name { font-size: clamp(.8rem, 1.25vw, 1rem); font-weight: 650; line-height: 1.22; }
 .index-platform { color: var(--muted); font-size: .74rem; line-height: 1.2; }
-.index-icon { display: grid; place-items: center; border-radius: 8px; width: 37px; height: 37px; background: light-dark(#e3deeb, #2b2836); }
-.index-icon img { width: 27px; height: 27px; object-fit: contain; }
-.index-link.cone .index-icon img { width: 31px; height: 31px; }
-.index-link:is(:hover, :focus-visible) .index-icon { background: color-mix(in srgb, var(--active-product) 19%, var(--surface)); }
+.index-icon { display: grid; place-items: center; width: 37px; height: 37px; }
+.index-icon img { width: 34px; height: 34px; object-fit: contain; }
 .home-content { padding-block: clamp(2.5rem, 5vw, 5rem); }
 .section-head { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; justify-content: space-between; margin-bottom: 1.4rem; }
 .section-head h2 { font-weight: 735; font-size: clamp(1.8rem, 4vw, 3.35rem); letter-spacing: -.06em; line-height: 1.05; }
