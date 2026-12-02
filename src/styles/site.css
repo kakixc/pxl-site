@@ -529,7 +529,7 @@ summary::-webkit-details-marker { display: none; }
 .timeline-row time { font: 600 .78rem/1.4 ui-monospace, monospace; }
 .timeline-copy h3 { font-family: ui-monospace, monospace; font-size: 1.05rem; letter-spacing: -.03em; }
 .channel { border-radius: 0; border: 0; padding: .25rem .6rem; font-weight: 650; }
-.channel.stable { background: var(--accent); color: var(--bg); }
+.channel.stable:not(.subdued) { background: var(--accent); color: var(--bg); }
 .not-found h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
 @media (max-width: 740px) { .sticker { position: static; display: inline-block; margin-bottom: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .sticker, .project-symbol, .timeline-row { transition: none; } }

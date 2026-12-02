@@ -21,7 +21,7 @@ const notes: Record<string, Record<Locale, string>> = {
       <h3><a href={item.url}>{version(item)} <Icon name="external" /></a></h3>
       {notes[`${item.id}/${item.tag}`] && <p>{notes[`${item.id}/${item.tag}`][lang]}</p>}
     </div>
-    <span class={`channel ${item.channel}`}>{channelLabel(item.channel, lang)}</span>
+    <span class:list={['channel', item.channel, { subdued: item.id === 'connect' && item.tag === 'v0.7.0' }]}>{channelLabel(item.channel, lang)}</span>
   </li>)}
 </ol>
 {!product && <p class="snapshot-note">{ru ? 'Опубликованные выпуски GitHub, включая предварительные.' : 'Published GitHub releases, including prereleases.'}</p>}
