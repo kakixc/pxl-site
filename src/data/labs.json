@@ -35,14 +35,14 @@
       "en": "Open the downloaded APK on your phone. If Android prompts you, allow installs for the browser or file manager you opened it from. Then connect a model under Settings → Models."
     },
     "limitations": {
-      "ru": "Среда Alpine ставится отдельно и работает на ARM64. Полный сценарий с Alpine ещё предстоит проверить на физическом устройстве.",
-      "en": "The Alpine environment is a separate install and runs on ARM64. The full Alpine workflow still needs testing on a physical device."
+      "ru": "Среда Alpine ставится отдельно и доступна только на ARM64. Запуск Linux и FFmpeg в 1.8.9 ещё предстоит проверить на физическом устройстве.",
+      "en": "The Alpine environment is a separate install and is available only on ARM64. Linux and FFmpeg in 1.8.9 still need testing on a physical device."
     },
     "portraitScreens": true,
     "screenshots": [
       {
-        "file": "media/labs/coding/chat.webp", "width": 952, "height": 1920,
-        "caption": { "ru": "Создание страницы Hello, World! и сводка изменённых файлов.", "en": "Creating a Hello, World! page and reviewing the changed files." }
+        "file": "media/labs/coding/chat.webp", "width": 960, "height": 1707,
+        "caption": { "ru": "Чат в 1.8.9 — ответ агента, файл index.html и сводка правок.", "en": "Chat in 1.8.9 showing the agent’s reply, the index.html file, and the change summary." }
       },
       {
         "file": "media/labs/coding/appearance.webp", "width": 959, "height": 1920,
@@ -50,6 +50,29 @@
       }
     ],
     "releases": [
+      {
+        "version": "1.8.9",
+        "date": "2026-12-03",
+        "buildDate": true,
+        "changes": [
+          { "ru": "Переписка прокручивается за верхней и нижней панелями. Верхнее затемнение плавнее переходит в фон чата.", "en": "Messages scroll behind the top and bottom panels. The top fade blends more smoothly into the chat background." },
+          { "ru": "Кнопки нового чата, навыков и настроек собраны в одну группу в шапке.", "en": "New chat, skills, and settings are grouped together in the header." },
+          { "ru": "Режим, модель и уровень доступа вынесены на отдельную панель над полем ввода.", "en": "Mode, model, and access level now sit in a separate panel above the message field." },
+          { "ru": "У сводки «Файлы» появился контур. Она показывает число изменённых файлов и, когда доступны данные, добавленные и удалённые строки.", "en": "The Files summary has a new outline. It shows the number of changed files and, when available, the lines added and removed." }
+        ],
+        "downloads": [
+          {
+            "label": { "ru": "Скачать APK 1.8.9", "en": "Download APK 1.8.9" },
+            "url": "downloads/labs/PXL-Coding-1.8.9.apk"
+          }
+        ],
+        "sourceLinks": [
+          { "label": { "ru": "Исходники PRoot 0.15", "en": "PRoot 0.15 source" }, "url": "https://github.com/green-green-avk/proot/tree/b40accf05dfddbaf44758aa666ade79c57255005" },
+          { "label": { "ru": "Скрипты сборки PRoot", "en": "PRoot build scripts" }, "url": "https://github.com/green-green-avk/build-proot-android/tree/01f83b8841358450c78333d1b33ab30d4943bec4" },
+          { "label": { "ru": "Исходники talloc 2.1.14", "en": "talloc 2.1.14 source" }, "url": "https://download.samba.org/pub/talloc/talloc-2.1.14.tar.gz" },
+          { "label": { "ru": "Лицензия GNU GPLv3", "en": "GNU GPLv3 license" }, "url": "https://opensource.org/license/gpl-3.0" }
+        ]
+      },
       {
     "version": "1.8.6",
     "date": "2026-11-30",

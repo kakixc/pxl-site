@@ -77,13 +77,16 @@ const projectDescription = project ? project.description?.[lang] ?? (
         {!hasBuilds && <p class="lab-empty">{latest ? unavailable : `${pending}.`}</p>}
         {latest ? <ol class="lab-history">
           {releases.map(release => <li class="timeline-row">
-            <time datetime={release.date}>{formatDate(release.date, lang)}</time>
+            <time datetime={release.date}>{release.buildDate && (ru ? 'Сборка от ' : 'Built on ')}{formatDate(release.date, lang)}</time>
             <div>
               <h3>{release.version}</h3>
               {release.changes.length > 0 && <ul class="lab-changes">{release.changes.map(change => <li>{change[lang]}</li>)}</ul>}
               {release.downloads.length > 0 && <div class="actions">
                 {release.downloads.map(file => <a class="button secondary" href={downloadHref(file.url)} download={isLocalDownload(file.url) || undefined}><Icon name="download" /> <span>{file.label[lang]}</span></a>)}
               </div>}
+              {release.sourceLinks && <ul class="lab-source-links">
+                {release.sourceLinks.map(link => <li><a href={link.url}>{link.label[lang]} <Icon name="external" /></a></li>)}
+              </ul>}
             </div>
           </li>)}
         </ol> : null}
@@ -151,6 +154,10 @@ const projectDescription = project ? project.description?.[lang] ?? (
   .lab-details { margin-top: .85rem; max-width: 66ch; }
   .lab-history { list-style: none; }
   .lab-changes { padding-inline-start: 1.25em; margin-top: .45rem; color: var(--muted); }
+  .lab-source-links { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-top: .7rem; list-style: none; font-size: .82rem; }
+  .lab-source-links a { display: inline-flex; align-items: center; gap: .2rem; color: var(--accent); }
+  .lab-source-links a:hover { text-decoration: underline; }
+  .lab-source-links :global(svg) { width: .9rem; height: .9rem; }
   .lab-history .button span { overflow-wrap: anywhere; }
   #builds { scroll-margin-top: 5rem; }
   @media (min-width: 860px) { .lab-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

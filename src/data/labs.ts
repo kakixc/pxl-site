@@ -5,8 +5,10 @@ type Localized = Record<Locale, string>;
 type LabRelease = {
   version: string;
   date: string;
+  buildDate?: boolean;
   changes: Localized[];
   downloads: { label: Localized; url: string }[];
+  sourceLinks?: { label: Localized; url: string }[];
 };
 type LabProject = {
   name: string;
