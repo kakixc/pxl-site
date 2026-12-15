@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T16:51:46.964Z",
+  "updatedAt": "2026-12-15T08:53:16.523Z",
   "products": {
     "connect": [
       {
@@ -237,6 +237,26 @@
     ],
     "cone": [
       {
+        "tag": "v0.1.0-alpha.2",
+        "date": "2026-12-14T10:15:16Z",
+        "channel": "alpha",
+        "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.2",
+        "assets": [
+          {
+            "name": "PXL-Cone-Linux-x86_64-0.1.0-alpha.2.AppImage",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.2/PXL-Cone-Linux-x86_64-0.1.0-alpha.2.AppImage"
+          },
+          {
+            "name": "PXL-Cone-Windows-x64-Portable-0.1.0-alpha.2.zip",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.2/PXL-Cone-Windows-x64-Portable-0.1.0-alpha.2.zip"
+          },
+          {
+            "name": "PXL-Cone-Windows-x64-Setup-0.1.0-alpha.2.exe",
+            "url": "https://github.com/kakixc/PXL-Cone-Launcher/releases/download/v0.1.0-alpha.2/PXL-Cone-Windows-x64-Setup-0.1.0-alpha.2.exe"
+          }
+        ]
+      },
+      {
         "tag": "v0.1.0-alpha.1",
         "date": "2026-11-01T16:21:53Z",
         "channel": "alpha",
@@ -397,7 +417,7 @@
     },
     "cone": {
       "stars": 2,
-      "downloads": 28
+      "downloads": 39
     },
     "presence": {
       "stars": 0,

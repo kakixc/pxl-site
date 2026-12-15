@@ -72,6 +72,14 @@ const projectDescription = project ? project.description?.[lang] ?? (
           </figure>)}
         </div> : <p class="lab-empty">{ru ? 'Скриншотов пока нет.' : 'No screenshots yet.'}</p>}
       </section>
+      {project.video && <section aria-labelledby="lab-video-title">
+        <h2 id="lab-video-title">{ru ? 'Видео' : 'Video'}</h2>
+        <video class="lab-video" controls playsinline preload="none" width={project.video.width} height={project.video.height}
+          poster={cover ? asset(cover.file) : undefined} aria-labelledby="lab-video-title">
+          <source src={asset(project.video.file)} type="video/mp4" />
+          <a href={asset(project.video.file)}>{ru ? 'Открыть видео' : 'Open video'}</a>
+        </video>
+      </section>}
       <section id="builds" aria-labelledby="lab-builds-title">
         <h2 id="lab-builds-title">{ru ? 'Сборки и обновления' : 'Builds and updates'}</h2>
         {!hasBuilds && <p class="lab-empty">{latest ? unavailable : `${pending}.`}</p>}
@@ -103,6 +111,9 @@ const projectDescription = project ? project.description?.[lang] ?? (
       {project.requirements && <section aria-labelledby="lab-requirements-title">
         <h2 id="lab-requirements-title">{ru ? 'Требования и установка' : 'Requirements and installation'}</h2>
         <p class="lab-details">{project.requirements[lang]}</p>
+        {project.dataSource && <p class="lab-details"><a class="text-link" href={project.dataSource.url}>
+          {ru ? 'Данные прогноза от' : 'Forecast data from'} {project.dataSource.name} <Icon name="external" />
+        </a></p>}
         {project.installation && <p class="lab-details">{project.installation[lang]}</p>}
         {project.limitations && <p class="lab-details">{project.limitations[lang]}</p>}
       </section>}
@@ -150,6 +161,7 @@ const projectDescription = project ? project.description?.[lang] ?? (
   .lab-card-info { display: grid; gap: .2rem; }
   .lab-card small, .lab-empty { color: var(--muted); }
   .lab-empty, .lab-history, .screens-grid { margin-top: 1rem; }
+  .lab-video { display: block; width: min(100%, 22rem); height: auto; margin-top: 1rem; border-radius: 14px; background: var(--surface); }
   .lab-screens-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
   .lab-details { margin-top: .85rem; max-width: 66ch; }
   .lab-history { list-style: none; }

@@ -180,5 +180,69 @@
       { "date": "2026-11-11", "text": { "ru": "Появились заметки, ИИ-чат, импорт и напоминания. Обновлена навигация.", "en": "Added notes, AI chat, import, and reminders. Updated navigation." } },
       { "date": "2026-11-10", "text": { "ru": "Первые задачи, списки, закрепление, диктовка и аудиозапись.", "en": "First tasks, lists, pinning, dictation, and audio recording." } }
     ]
+  },
+  "weather": {
+    "name": "PXL Weather",
+    "description": {
+      "ru": "Погода для Android с точечным интерфейсом, живыми эффектами и настраиваемыми виджетами. Можно смотреть прогноз для нескольких городов и включить снег, который реагирует на наклон телефона.",
+      "en": "Weather for Android with a dot-matrix interface, live effects, and customizable widgets. Check the forecast for several cities and turn on snow that responds when you tilt your phone."
+    },
+    "summary": {
+      "ru": "Прогноз, погодные эффекты и виджеты на Android.",
+      "en": "Forecasts, weather effects, and widgets on Android."
+    },
+    "icon": "media/labs/weather/icon.svg",
+    "platforms": ["Android 8.0+"],
+    "features": [
+      {
+        "title": { "ru": "Прогноз по городам", "en": "Forecasts by city" },
+        "text": { "ru": "Выбирай города и смотри прогноз на 24 часа и 7 дней, время восхода и заката.", "en": "Choose your cities and see 24-hour and 7-day forecasts, sunrise, and sunset." }
+      },
+      {
+        "title": { "ru": "Погодные эффекты", "en": "Weather effects" },
+        "text": { "ru": "Включай дождь, листопад или снег поверх других приложений. Снежинки меняют направление при наклоне телефона.", "en": "Show rain, falling leaves, or snow over other apps. Snowflakes change direction as you tilt your phone." }
+      },
+      {
+        "title": { "ru": "Свои виджеты", "en": "Custom widgets" },
+        "text": { "ru": "Настраивай виджеты в стилях Glass, Nothing и Material You, сохраняй пресеты и делись ими.", "en": "Customize widgets in Glass, Nothing, or Material You styles, and import or export presets." }
+      }
+    ],
+    "requirements": {
+      "ru": "Android 8.0 и новее. Для обновления прогноза нужен интернет. Город можно выбрать вручную, доступ к геолокации не требуется. Есть русский и английский интерфейс.",
+      "en": "Android 8.0 or later. Refreshing forecasts requires an internet connection. You can choose a city manually without granting location access. The app is available in Russian and English."
+    },
+    "dataSource": { "name": "Open-Meteo", "url": "https://open-meteo.com/" },
+    "installation": {
+      "ru": "Открой скачанный APK. Если Android запросит разрешение, разреши установку для браузера или файлового менеджера, из которого открыл файл.",
+      "en": "Open the downloaded APK. If Android prompts you, allow installs for the browser or file manager you opened it from."
+    },
+    "portraitScreens": true,
+    "video": { "file": "media/labs/weather/pxl-weather-2.6.mp4", "width": 1080, "height": 1920 },
+    "screenshots": [
+      {
+        "file": "media/labs/weather/01-forecast.webp", "width": 960, "height": 1707,
+        "caption": { "ru": "Главный экран с прогнозом.", "en": "The main forecast screen." }
+      },
+      {
+        "file": "media/labs/weather/02-snow.webp", "width": 960, "height": 1707,
+        "caption": { "ru": "Снег поверх приложений.", "en": "Snow falling over other apps." }
+      },
+      {
+        "file": "media/labs/weather/03-widget.webp", "width": 960, "height": 1707,
+        "caption": { "ru": "Виджет погоды в стиле Nothing.", "en": "A Nothing-style weather widget." }
+      }
+    ],
+    "releases": [
+      {
+        "version": "2.6",
+        "date": "2026-12-15",
+        "buildDate": true,
+        "changes": [],
+        "downloads": [{
+          "label": { "ru": "Скачать APK · 270 КБ", "en": "Download APK · 270 KB" },
+          "url": "downloads/labs/PXL-Weather-2.6.apk"
+        }]
+      }
+    ]
   }
 }

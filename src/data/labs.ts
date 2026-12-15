@@ -19,10 +19,12 @@ type LabProject = {
   quickStart?: Localized;
   features?: { title: Localized; text: Localized }[];
   requirements?: Localized;
+  dataSource?: { name: string; url: string };
   installation?: Localized;
   limitations?: Localized;
   portraitScreens?: boolean;
   screenshots: { file: string; width: number; height: number; caption: Localized }[];
+  video?: { file: string; width: number; height: number };
   releases: LabRelease[];
   development?: { date: string; text: Localized }[];
 };
