@@ -6,8 +6,9 @@ import ScreenshotTilt from './ScreenshotTilt.astro';
 import PresenceDemo from './PresenceDemo.astro';
 import ReleaseStamp from './ReleaseStamp.astro';
 import Releases from './Releases.astro';
+import { releaseDownloads } from '../data/downloads';
 import { products, repoUrl, type Locale, type ProductId } from '../data/products';
-import { asset, channelLabel, githubStats, latest, page, version } from '../data/site';
+import { asset, channelLabel, githubStats, latest, page, productVersion } from '../data/site';
 
 const { lang, id } = Astro.props as { lang: Locale; id: ProductId };
 const product = products[id];
@@ -19,6 +20,7 @@ const searchTitle = {
   cone: ru ? 'PXL Cone Launcher для Minecraft' : 'PXL Cone Launcher for Minecraft',
   presence: ru ? 'PXL Presence для Windows' : 'PXL Presence for Windows',
   meshastick: ru ? 'PXL MESHASTICK — прошивки Meshtastic' : 'PXL MESHASTICK firmware for Meshtastic',
+  weather: ru ? 'PXL Weather — погода для Android' : 'PXL Weather for Android',
 }[id];
 const release = latest(id);
 const stats = githubStats[id];
@@ -29,26 +31,20 @@ const downloadsLabel = ru ? { one: 'скачивание', few: 'скачива�
 const downloadsTitle = id === 'connect'
   ? (ru ? 'Скачивания APK всех выпусков на GitHub' : 'APK downloads across all GitHub releases')
   : (ru ? 'Скачивания файлов всех выпусков на GitHub' : 'File downloads across all GitHub releases');
-const displayVersion = id === 'meshastick' && release.tag.endsWith('PXL.2') ? 'PXL 0.2' : version(release);
-const selected = release.assets.flatMap<{ name: string; url: string; os: string; label: string; preferred?: boolean }>(file => {
-  if (id === 'connect' && /universal|arm64-v8a/.test(file.name)) return [{ ...file, os: 'Android', label: file.name.includes('universal') ? (ru ? 'Универсальный APK' : 'Universal APK') : 'APK · ARM64' }];
-  if (id === 'cone' && /\.exe$/i.test(file.name)) return [{ ...file, os: 'Windows', preferred: true, label: ru ? 'Windows · установщик' : 'Windows installer' }];
-  if (id === 'cone' && /\.zip$/i.test(file.name)) return [{ ...file, os: 'Windows', label: ru ? 'Windows · переносимая сборка' : 'Windows portable build' }];
-  if (id === 'cone' && /\.AppImage$/i.test(file.name)) return [{ ...file, os: 'Linux', preferred: true, label: ru ? 'Linux · экспериментальная AppImage' : 'Linux · experimental AppImage' }];
-  if (id === 'presence' && /\.zip$/i.test(file.name)) return [{ ...file, os: 'Windows', label: 'Windows x64 · ZIP' }];
-  return [];
-});
+const displayVersion = productVersion(id, release);
+const selected = releaseDownloads(id, release, lang);
+const singleDownload = selected.length === 1 ? selected[0].url : undefined;
 const multiPlatform = new Set(selected.map(file => file.os)).size > 1;
 const appSchema = id === 'meshastick' ? undefined : {
   '@type': 'SoftwareApplication', name: product.name, description: product.summary[lang],
   url: new URL(page(lang, route), Astro.site).href, operatingSystem: product.platform,
   applicationCategory: id === 'cone' ? 'GameApplication' : 'UtilitiesApplication',
-  softwareVersion: displayVersion, downloadUrl: release.url, inLanguage: ['ru', 'en'],
+  softwareVersion: displayVersion, downloadUrl: singleDownload ?? release.url, inLanguage: ['ru', 'en'],
   author: { '@id': `${new URL(page('ru'), Astro.site).href}#author` },
   ...(product.screens[0] ? { screenshot: new URL(asset(`media/${product.screens[0].file}`), Astro.site).href } : {}),
 };
 ---
-<Site {lang} {route} title={searchTitle} description={product.summary[lang]} social={id} schema={appSchema}>
+<Site {lang} {route} title={searchTitle} description={product.summary[lang]} social={id === 'weather' ? 'pxl' : id} schema={appSchema}>
   <header class={`product-intro product-${id}`}>
     <div class="wrap product-hero">
       <ReleaseStamp channel={release.channel} />
@@ -57,7 +53,7 @@ const appSchema = id === 'meshastick' ? undefined : {
         <div class="product-label">{product.icon ? <img src={asset(`media/${product.icon}`)} width="20" height="20" alt="" /> : <Icon name="device" />}{product.platform}<span>·</span>{channelLabel(release.channel, lang)}<span>·</span>{displayVersion}</div>
         <h1>{product.name}</h1>
         <p>{product.description[lang]}</p>
-        <div class="actions"><a class="button primary" href="#download"><span data-os-download={multiPlatform ? (ru ? 'Скачать для {os}' : 'Download for {os}') : undefined}>{ru ? 'Скачать' : 'Download'}</span> <Icon name="download" /></a><a class="button secondary" href={repoUrl(id)}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a></div>
+        <div class="actions"><a class="button primary" href={id === 'weather' ? singleDownload ?? release.url : '#download'}><span data-os-download={multiPlatform ? (ru ? 'Скачать для {os}' : 'Download for {os}') : undefined}>{ru ? 'Скачать' : 'Download'}</span> <Icon name="download" /></a><a class="button secondary" href={repoUrl(id)}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a></div>
         <div class="product-github-stats">
           <a href={`${repoUrl(id)}/stargazers`} title={ru ? 'Звёзды репозитория на GitHub' : 'Repository stars on GitHub'}>
             <Icon name="star" /> <span><strong>{numberFormat.format(stats.stars)}</strong> {starsLabel[plural.select(stats.stars) as keyof typeof starsLabel] ?? starsLabel.other}</span>
@@ -84,7 +80,15 @@ const appSchema = id === 'meshastick' ? undefined : {
     </div></section>
     {id === 'presence' && <PresenceDemo {lang} />}
     {product.screens.length > 0 && <section class="gallery-section"><h2>{ru ? 'Интерфейс' : 'Interface'}</h2>
-      <div class:list={['screens-grid', { portrait: id === 'connect' }]}>{product.screens.map(item => <figure><a href={asset(`media/${item.file}`)} aria-label={ru ? `Открыть изображение: ${item.caption[lang]}` : `Open image: ${item.caption[lang]}`} data-screenshot-tilt data-image-link><img src={asset(`media/${item.file}`)} width={item.width} height={item.height} alt={item.caption[lang]} loading="lazy" decoding="async" data-tilt-surface /></a><figcaption>{item.caption[lang]}</figcaption></figure>)}</div>
+      <div class:list={['screens-grid', { portrait: id === 'connect' || id === 'weather' }]}>{product.screens.map(item => <figure><a href={asset(`media/${item.file}`)} aria-label={ru ? `Открыть изображение: ${item.caption[lang]}` : `Open image: ${item.caption[lang]}`} data-screenshot-tilt data-image-link><img src={asset(`media/${item.file}`)} width={item.width} height={item.height} alt={item.caption[lang]} loading="lazy" decoding="async" data-tilt-surface /></a><figcaption>{item.caption[lang]}</figcaption></figure>)}</div>
+    </section>}
+    {product.video && <section aria-labelledby="product-video-title">
+      <h2 id="product-video-title">{ru ? 'Видео' : 'Video'}</h2>
+      <video class="product-video" controls playsinline preload="none" width={product.video.width} height={product.video.height}
+        poster={product.screens[0] && asset(`media/${product.screens[0].file}`)} aria-labelledby="product-video-title">
+        <source src={asset(`media/${product.video.file}`)} type="video/mp4" />
+        <a href={asset(`media/${product.video.file}`)}>{ru ? 'Открыть видео' : 'Open video'}</a>
+      </video>
     </section>}
     <section id="download" class="download-section"><div><h2>{ru ? 'Скачать' : 'Download'}</h2><p>{product.requirements[lang]}</p></div>
       <ul class="download-list">
@@ -103,12 +107,11 @@ const appSchema = id === 'meshastick' ? undefined : {
 </Site>
 
 <script>
+  import { detectDesktopPlatform } from '../data/desktop-platform';
+
   const label = document.querySelector<HTMLElement>('[data-os-download]');
   if (label) {
-    const hints = navigator as Navigator & { userAgentData?: { platform?: string } };
-    const client = hints.userAgentData?.platform || navigator.userAgent;
-    const desktop = !/Android|CrOS|iPhone|iPad|Windows Phone/i.test(client);
-    const os = desktop && (/Windows/i.test(client) ? 'Windows' : /Linux/i.test(client) ? 'Linux' : '');
+    const os = detectDesktopPlatform();
     const choices = [...document.querySelectorAll<HTMLElement>('[data-download-os]')];
     const matches = choices.filter(item => item.dataset.downloadOs === os);
     const recommendation = matches.find(item => item.hasAttribute('data-os-preferred')) ?? matches[0];
@@ -126,6 +129,8 @@ const appSchema = id === 'meshastick' ? undefined : {
 </script>
 
 <style>
+  .product-weather .product-art { width: min(100%, 12rem); justify-self: center; }
+  .product-video { display: block; width: min(100%, 22rem); height: auto; margin-top: 1rem; border-radius: 14px; background: var(--surface); }
   .product-github-stats { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .5rem; color: var(--muted); font-size: .86rem; }
   .product-github-stats a { display: inline-flex; min-height: 28px; align-items: center; gap: .35rem; }
   .product-github-stats a:hover { color: var(--text); text-decoration: underline; }

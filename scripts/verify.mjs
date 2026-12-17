@@ -24,8 +24,9 @@ function localFile(path) {
   return target;
 }
 
-for (const [id, entries] of Object.entries(snapshot.products)) {
-  assert(entries.length, `Missing release data for ${id}`);
+for (const id of Object.keys(repositories)) {
+  const entries = snapshot.products[id];
+  assert(entries?.length, `Missing release data for ${id}`);
   for (const release of entries) {
     assert(release.url.startsWith(`https://github.com/${repositories[id]}/releases/tag/`), `Invalid release URL: ${release.url}`);
     assert(['stable','beta','alpha','preview','rc'].includes(release.channel), `Invalid release channel: ${release.tag}`);
@@ -33,6 +34,9 @@ for (const [id, entries] of Object.entries(snapshot.products)) {
 }
 
 for (const lang of ['ru', 'en']) {
+  const legacyWeather = await readFile(localFile(routePath(lang, 'labs/weather')), 'utf8');
+  assert.match(legacyWeather, /http-equiv="refresh"/i);
+  assert(legacyWeather.includes(routePath(lang, 'products/weather')), 'Weather redirect must preserve the locale');
   for (const route of routes) {
     const path = routePath(lang, route);
     const url = new URL(path, origin);

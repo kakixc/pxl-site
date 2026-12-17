@@ -2,6 +2,8 @@ name: Publish PXL to GitHub Pages
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
 
 concurrency:
   group: github-pages
@@ -25,6 +27,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Refresh GitHub releases
+        run: npm run content:update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run check
       - run: npm run build
       - run: npm run verify

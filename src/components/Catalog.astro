@@ -1,33 +1,65 @@
 ---
 import Icon from './Icon.astro';
+import { preferredDownload, releaseDownloads } from '../data/downloads';
 import { catalog, productIds, products, service, type Locale } from '../data/products';
-import { asset, channelLabel, latest, page, version } from '../data/site';
+import { asset, channelLabel, latest, page, productVersion } from '../data/site';
 
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
+const platforms = ['Android', 'Windows', 'Linux', 'Meshtastic'];
+const downloadLabel = ru ? 'Скачать' : 'Download';
 ---
-<div class="wrap content-stack catalog">
-  <section class="catalog-group" aria-labelledby="published-title">
+<div class="wrap content-stack catalog" data-catalog>
+  <div class="catalog-group" data-catalog-controls hidden>
+    <label for="project-search">{ru ? 'Поиск по проектам' : 'Search projects'}</label>
+    <div class="catalog-controls">
+      <input id="project-search" type="search" placeholder={ru ? 'Название или описание' : 'Name or description'} />
+      <div class="catalog-platforms" role="group" aria-label={ru ? 'Платформа' : 'Platform'}>
+        {['', ...platforms].map(platform => <button type="button" data-platform={platform} aria-pressed={!platform}>
+          {platform || (ru ? 'Все платформы' : 'All platforms')}
+        </button>)}
+      </div>
+    </div>
+  </div>
+  <p class="catalog-empty" data-catalog-empty role="status" hidden>{ru ? 'Проекты не найдены.' : 'No projects found.'}</p>
+  <section class="catalog-group" aria-labelledby="published-title" data-catalog-group>
     <h2 id="published-title">{ru ? 'Доступно' : 'Available'}</h2>
     <div class="project-list">
       {productIds.map(id => {
         const product = products[id];
         const release = latest(id);
-        return <article class={`project-row project-${id}`}>
+        const supported = product.platform.split(' / ');
+        const files = releaseDownloads(id, release, lang);
+        const downloads = supported.flatMap(platform => {
+          const file = preferredDownload(files, platform);
+          return file ? [{ ...file, platform }] : [];
+        });
+        return <article class={`project-row project-${id}`} data-project={`${product.name} ${product.summary[lang]} ${product.platform}`} data-project-platforms={supported.join(',')}>
           <div class="project-symbol" aria-hidden="true">{product.icon ? <img src={asset(`media/${product.icon}`)} width="46" height="46" alt="" /> : <span>PXL</span>}</div>
           <div><h3><a href={page(lang, `products/${id}`)}>{product.name}<Icon name="arrow" /></a></h3><p>{product.summary[lang]}</p></div>
-          <div class="project-meta"><span>{product.platform}</span><small>{id === 'meshastick' ? 'PXL 0.2' : version(release)} · {channelLabel(release.channel, lang)}</small></div>
+          <div class="project-meta">
+            <span>{product.platform}</span><small>{productVersion(id, release)} · {channelLabel(release.channel, lang)}</small>
+            <div class="row-links">
+              {downloads.map(file => <a href={file.url} data-download-platform={file.platform}
+                aria-label={`${downloadLabel} ${product.name} · ${file.platform}`} title={file.name}>
+                <Icon name="download" /> {supported.length > 1 ? file.platform : downloadLabel}
+              </a>)}
+              {!downloads.length && <a href={release.url}>{id === 'meshastick'
+                ? (ru ? 'Выбрать прошивку' : 'Choose firmware')
+                : (ru ? 'Файлы выпуска' : 'Release files')} <Icon name="external" /></a>}
+            </div>
+          </div>
         </article>;
       })}
-      <article class="project-row service-row">
+      <article class="project-row service-row" data-project={`${service.name} ${service.description[lang]}`}>
         <div class="project-symbol" aria-hidden="true">{service.icon && <img src={asset(`media/${service.icon}`)} width="46" height="46" alt="" />}</div>
         <div><h3>{service.name}</h3><p>{service.description[lang]}</p></div>
         <div class="row-links">{service.links?.map(link => <a href={link.url}>{link.label[lang]} <Icon name="external" /></a>)}</div>
       </article>
     </div>
   </section>
-  {catalog.map(group => <section class="catalog-group" id={group.id}><h2>{group.name[lang]}</h2><div class="project-list">
-    {group.items.map(item => <article class="project-row simple"><div><h3>{item.name}</h3><p>{item.description[lang]}</p></div>{item.status && <span class="project-meta">{item.status[lang]}</span>}</article>)}
+  {catalog.map(group => <section class="catalog-group" id={group.id} data-catalog-group><h2>{group.name[lang]}</h2><div class="project-list">
+    {group.items.map(item => <article class="project-row simple" data-project={`${item.name} ${item.description[lang]}`}><div><h3>{item.name}</h3><p>{item.description[lang]}</p></div>{item.status && <span class="project-meta">{item.status[lang]}</span>}</article>)}
   </div></section>)}
   <section class="catalog-group" id="experiments">
     <h2>PXL Labs</h2>
@@ -41,3 +73,76 @@ const ru = lang === 'ru';
     </div>
   </section>
 </div>
+
+<script>
+  import { detectDesktopPlatform } from '../data/desktop-platform';
+
+  const catalog = document.querySelector<HTMLElement>('[data-catalog]');
+  const controls = catalog?.querySelector<HTMLElement>('[data-catalog-controls]');
+  const search = catalog?.querySelector<HTMLInputElement>('#project-search');
+  const empty = catalog?.querySelector<HTMLElement>('[data-catalog-empty]');
+  if (catalog && controls && search && empty) {
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-platform]')];
+    const words = (value: string) => value.toLocaleLowerCase().replaceAll('ё', 'е').match(/[\p{L}\p{N}]+/gu) ?? [];
+    const groups = [...catalog.querySelectorAll<HTMLElement>('[data-catalog-group]')].map(group => ({
+      group,
+      rows: [...group.querySelectorAll<HTMLElement>('[data-project]')].map(row => ({
+        row,
+        terms: words(row.dataset.project ?? ''),
+        platforms: row.dataset.projectPlatforms?.split(',') ?? [],
+        downloads: [...row.querySelectorAll<HTMLAnchorElement>('[data-download-platform]')],
+      })),
+    }));
+    const desktop = detectDesktopPlatform();
+    if (desktop) {
+      for (const { rows } of groups) {
+        for (const { downloads } of rows) {
+          if (downloads.length < 2) continue;
+          const preferred = downloads.find(link => link.dataset.downloadPlatform === desktop);
+          if (preferred) preferred.parentElement?.prepend(preferred);
+        }
+      }
+    }
+    let platform = '';
+    function filter(query: string) {
+      const terms = words(query);
+      let found = false;
+      for (const { group, rows } of groups) {
+        let visible = false;
+        for (const project of rows) {
+          const matches = (!platform || project.platforms.includes(platform))
+            && terms.every(term => project.terms.some(word => word.startsWith(term)));
+          project.row.hidden = !matches;
+          visible ||= matches;
+          for (const link of project.downloads) link.hidden = Boolean(platform && link.dataset.downloadPlatform !== platform);
+        }
+        group.hidden = !visible;
+        found ||= visible;
+      }
+      if (empty) empty.hidden = found;
+    }
+
+    controls.hidden = false;
+    search.addEventListener('input', () => filter(search.value));
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        platform = button.dataset.platform ?? '';
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        filter(search.value);
+      });
+    }
+    filter(search.value);
+  }
+</script>
+
+<style>
+  .catalog [hidden] { display: none; }
+  [data-catalog-controls] label { font-weight: 680; padding-top: .65rem; }
+  .catalog-controls, .catalog-platforms { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .catalog-controls input { width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+  .catalog-controls input::placeholder { color: var(--muted); }
+  .catalog-platforms button { min-height: 40px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+  .catalog-platforms button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .catalog-empty { color: var(--muted); }
+  .project-meta .row-links a { min-height: 34px; }
+</style>

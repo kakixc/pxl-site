@@ -14,6 +14,7 @@ type Product = {
   requirements: Localized;
   features: { title: Localized; text: Localized }[];
   screens: Screen[];
+  video?: { file: string; width: number; height: number };
   icon?: string;
   documentation: Record<Locale, string>;
   credits: Localized;
@@ -96,6 +97,26 @@ export const products: Record<ProductId, Product> = {
     credits: tr('Самостоятельный неофициальный проект на основе Meshtastic firmware.', 'An independent, unofficial project based on Meshtastic firmware.'),
     attribution: 'https://github.com/meshtastic/firmware',
     links: [{ label: tr('Знак совместимости Meshtastic', 'Meshtastic compatibility mark'), url: 'https://github.com/meshtastic/design/tree/master/Meshtastic%20Powered%20Logo' }],
+  },
+  weather: {
+    name: 'PXL Weather', platform: 'Android', icon: "labs/weather/icon.svg",
+    summary: tr("Прогноз, погодные эффекты и виджеты на Android.", "Forecasts, weather effects, and widgets on Android."),
+    description: tr("Погода для Android с точечным интерфейсом, живыми эффектами и настраиваемыми виджетами. Можно смотреть прогноз для нескольких городов и включить снег, который реагирует на наклон телефона.", "Weather for Android with a dot-matrix interface, live effects, and customizable widgets. Check the forecast for several cities and turn on snow that responds when you tilt your phone."),
+    requirements: tr("Android 8.0 и новее. Для обновления прогноза нужен интернет. Город можно выбрать вручную, доступ к геолокации не требуется. Есть русский и английский интерфейс.", "Android 8.0 or later. Refreshing forecasts requires an internet connection. You can choose a city manually without granting location access. The app is available in Russian and English."),
+    features: [
+      { title: tr("Прогноз по городам", "Forecasts by city"), text: tr("Выбирай города и смотри прогноз на 24 часа и 7 дней, время восхода и заката.", "Choose your cities and see 24-hour and 7-day forecasts, sunrise, and sunset.") },
+      { title: tr("Погодные эффекты", "Weather effects"), text: tr("Включай дождь, листопад или снег поверх других приложений. Снежинки меняют направление при наклоне телефона.", "Show rain, falling leaves, or snow over other apps. Snowflakes change direction as you tilt your phone.") },
+      { title: tr("Свои виджеты", "Custom widgets"), text: tr("Настраивай виджеты в стилях Glass, Nothing и Material You, сохраняй пресеты и делись ими.", "Customize widgets in Glass, Nothing, or Material You styles, and import or export presets.") },
+    ],
+    screens: [
+      screen("labs/weather/01-forecast.webp", 960, 1707, "Главный экран с прогнозом.", "The main forecast screen."),
+      screen("labs/weather/02-snow.webp", 960, 1707, "Снег поверх приложений.", "Snow falling over other apps."),
+      screen("labs/weather/03-widget.webp", 960, 1707, "Виджет погоды в стиле Nothing.", "A Nothing-style weather widget."),
+    ],
+    video: { file: "labs/weather/pxl-weather-2.6.mp4", width: 1080, height: 1920 },
+    documentation: { ru: repoUrl('weather'), en: repoUrl('weather') },
+    credits: tr('Прогноз погоды предоставляется Open-Meteo.', 'Weather forecasts are provided by Open-Meteo.'),
+    links: [{ label: tr('Данные Open-Meteo', 'Open-Meteo data'), url: 'https://open-meteo.com/' }],
   },
 };
 

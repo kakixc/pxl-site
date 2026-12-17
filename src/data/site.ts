@@ -19,6 +19,10 @@ export const releases = productIds.flatMap(id => releasesByProduct[id].map(relea
   .sort((a, b) => b.date.localeCompare(a.date));
 export const latest = (id: ProductId) => releasesByProduct[id][0];
 export const version = (release: Release) => release.tag.replace(/^v(?=\d)/, '');
+export const productVersion = (id: ProductId, release: Release) => {
+  const revision = id === 'meshastick' && release.tag.match(/-PXL\.(\d+)$/i);
+  return revision ? `PXL 0.${revision[1]}` : version(release);
+};
 export const channelLabel = (channel: Channel, locale: Locale) => ({
   stable: locale === 'ru' ? 'Стабильная' : 'Stable', beta: 'Beta', alpha: 'Alpha', preview: 'Preview', rc: 'RC',
 })[channel];

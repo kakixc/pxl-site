@@ -4,7 +4,7 @@ import Labs from '../components/Labs.astro';
 import Product from '../components/Product.astro';
 import { labIds, labRoute, type LabId } from '../data/labs';
 import { locales, productIds, type Locale, type ProductId } from '../data/products';
-import { sections } from '../data/site';
+import { page, sections } from '../data/site';
 
 export function getStaticPaths() {
   return locales.flatMap(lang => {
@@ -14,12 +14,14 @@ export function getStaticPaths() {
       ...productIds.map(id => ({ params: { path: `${prefix}products/${id}` }, props: { lang, id } })),
       { params: { path: `${prefix}labs` }, props: { lang, isLabs: true } },
       ...labIds.map(labId => ({ params: { path: `${prefix}${labRoute(labId)}` }, props: { lang, isLabs: true, labId } })),
+      { params: { path: `${prefix}labs/weather` }, props: { lang, redirect: 'products/weather' } },
     ];
   });
 }
 
-type Props = { lang: Locale } & ({ isLabs: true; labId?: LabId } | { route: (typeof sections)[number] } | { id: ProductId });
+type Props = { lang: Locale } & ({ isLabs: true; labId?: LabId } | { route: (typeof sections)[number] } | { id: ProductId } | { redirect: string });
 const props = Astro.props as Props;
 const { lang } = props;
+if ('redirect' in props) return Astro.redirect(page(lang, props.redirect), 301);
 ---
 {'isLabs' in props ? <Labs {lang} id={props.labId} /> : 'id' in props ? <Product {lang} id={props.id} /> : <SectionPage {lang} route={props.route} />}

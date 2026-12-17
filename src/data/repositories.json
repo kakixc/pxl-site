@@ -2,5 +2,6 @@
   "connect": "kakixc/PXLNET-Connect",
   "cone": "kakixc/PXL-Cone-Launcher",
   "presence": "kakixc/PXLPresence",
-  "meshastick": "kakixc/pxl-meshtastic-firmware"
+  "meshastick": "kakixc/pxl-meshtastic-firmware",
+  "weather": "kakixc/PXL-Weather"
 }
