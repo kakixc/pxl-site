@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { storeProjects, type Locale } from '../data/products';
+import { asset, page } from '../data/site';
+const { product, lang } = Astro.props as { product: (typeof storeProjects)[number]; lang: Locale };
+const ru = lang === 'ru';
+---
+<article class="project-row" data-project={`${product.name} ${product.description[lang]} ${product.platform}`} data-project-platforms={product.platform}>
+        <div class="project-symbol" aria-hidden="true"><img src={asset(`media/${product.icon}`)} width="46" height="46" alt="" /></div>
+        <div><h3><a href={page(lang, `products/${product.id}`)}>{product.name}<Icon name="arrow" /></a></h3><p>{product.description[lang]}</p></div>
+        <div class="project-meta"><span>{product.platform}</span><small>{product.status[lang]}</small>
+          <div class="project-downloads"><a href={product.url}><Icon name="external" />{product.action[lang]}</a></div>
+          {product.source && <div class="row-links"><a href={product.source}>GitHub <Icon name="external" /></a><a href={product.releases}>{ru ? 'Релизы' : 'Releases'} <Icon name="external" /></a></div>}
+        </div>
+      </article>
