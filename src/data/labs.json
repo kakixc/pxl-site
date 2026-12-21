@@ -183,7 +183,6 @@
   },
   "neongram": {
     "name": "NeonGram",
-    "version": "0.4.3",
     "description": {
       "ru": "Нативный Telegram-клиент для Windows на Rust, основанный на Oxigram. Настраиваемый интерфейс, темы форумов и поиск по чатам.",
       "en": "A native Telegram client for Windows written in Rust and based on Oxigram, with customizable interface, forum topics and chat search."
@@ -204,7 +203,22 @@
         "caption": { "ru": "О программе и версия клиента", "en": "About the app and client version" }
       }
     ],
-    "releases": []
+    "requirements": {
+      "ru": "Windows x64. Распакуйте ZIP в доступную для записи папку и запустите PXL Neongram.exe.",
+      "en": "Windows x64. Extract the ZIP to a writable folder and run PXL Neongram.exe."
+    },
+    "releases": [
+      {
+        "version": "0.4.3",
+        "date": "2026-12-16",
+        "buildDate": true,
+        "changes": [],
+        "downloads": [{
+          "label": { "ru": "Скачать ZIP · 10,2 МБ", "en": "Download ZIP · 10.2 MB" },
+          "url": "downloads/labs/PXL-Neongram-Portable-x64-5.zip"
+        }]
+      }
+    ]
   },
   "neontok": {
     "name": "NeonTok",

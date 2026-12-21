@@ -68,7 +68,7 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
     </div>
   </section>
   {catalog.map(group => <section class="catalog-group" id={group.id} data-catalog-group><h2>{group.name[lang]}</h2><div class="project-list">
-    {group.items.map(item => <article class="project-row simple" data-project={`${item.name} ${item.description[lang]}`}><div><h3>{item.name}</h3><p>{item.description[lang]}</p></div>{item.status && <span class="project-meta">{item.status[lang]}</span>}</article>)}
+    {group.items.map(item => <article class="project-row simple" data-project={`${item.name} ${item.description[lang]}`} data-project-platforms={item.platform}><div><h3>{item.route ? <a href={page(lang, item.route)}>{item.name}<Icon name="arrow" /></a> : item.name}</h3><p>{item.description[lang]}</p></div>{item.status && <span class="project-meta">{item.status[lang]}</span>}</article>)}
   </div></section>)}
   <section class="catalog-group" id="experiments">
     <h2>PXL Labs</h2>

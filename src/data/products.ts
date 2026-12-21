@@ -125,7 +125,7 @@ export const contacts = {
   pxlnetChannel: 'https://t.me/pxlnet', pxlnetBot: 'https://t.me/pxlnet_bot',
 };
 
-type CatalogItem = { name: string; icon?: string; description: Localized; status?: Localized; links?: { label: Localized; url: string }[] };
+type CatalogItem = { name: string; icon?: string; description: Localized; status?: Localized; route?: string; platform?: string; links?: { label: Localized; url: string }[] };
 export const service: CatalogItem = { name: 'PXLNET', icon: 'pxlnet-icon.webp', description: tr('VPN-сервис с подключением по подписке и автоматизацией.', 'A subscription VPN service focused on straightforward setup and automation.'), links: [{ label: tr('Канал PXLNET', 'PXLNET channel'), url: contacts.pxlnetChannel }, { label: tr('Бот PXLNET', 'PXLNET bot'), url: contacts.pxlnetBot }] };
 
 export const storeProjects = [
@@ -165,11 +165,11 @@ export const catalog: { id: string; name: Localized; items: CatalogItem[] }[] = 
   { id: 'in-development', name: tr('В работе', 'In progress'), items: [
     { name: 'CodexFlow', description: tr('Локальная утилита для мониторинга лимитов Codex и ведения очереди задач.', 'A local utility for monitoring Codex limits and managing a task queue.') },
     { name: 'PXL City', description: tr('Проект в разработке. Публичного описания пока нет.', 'A project in development. A public description is yet to be announced.') },
+    { name: 'NeonTok', status: tr('В разработке', 'In development'), description: tr('Экспериментальный модифицированный клиент TikTok для Android.', 'An experimental modified TikTok client for Android.'), route: 'labs/neontok', platform: 'Android' },
   ] },
   { id: 'concepts', name: tr('В планах', 'Planned'), items: [
     { name: 'PXLNET Connect Desktop', status: tr('В планах', 'Planned'), description: tr('Настольная версия PXLNET Connect.', 'A desktop version of PXLNET Connect.') },
     { name: 'PXLGRAM', status: tr('В планах', 'Planned'), description: tr('Концепция клиента Telegram.', 'A Telegram client concept.') },
-    { name: 'PXLTIK', status: tr('В планах', 'Planned'), description: tr('Концепция модифицированного клиента TikTok.', 'A modified TikTok client concept.') },
     { name: 'PXLNot AI', status: tr('Отложено', 'Deferred'), description: tr('Концепция ИИ-сервиса.', 'An AI service concept.') },
   ] },
 ];

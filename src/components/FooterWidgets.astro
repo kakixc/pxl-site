@@ -22,7 +22,7 @@ const projectIndex = [
     url: page(lang, labRoute(id)),
   })),
   { name: service.name, category: ru ? 'Сервис' : 'Service', terms: service.description[lang], url: `${page(lang, 'products')}#published-title` },
-  ...catalog.flatMap(group => group.items.map(item => ({ name: item.name, category: item.status?.[lang] ?? group.name[lang], terms: item.description[lang], url: `${page(lang, 'products')}#${group.id}` }))),
+  ...catalog.flatMap(group => group.items.filter(item => !item.route).map(item => ({ name: item.name, category: item.status?.[lang] ?? group.name[lang], terms: item.description[lang], url: `${page(lang, 'products')}#${group.id}` }))),
 ];
 ---
 <div class="wrap footer-widgets">
