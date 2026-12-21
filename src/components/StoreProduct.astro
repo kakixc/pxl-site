@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+import { storeProjects, type Locale } from '../data/products';
+import { asset, page } from '../data/site';
+const { lang, id } = Astro.props as { lang: Locale; id: string };
+const product = storeProjects.find(item => item.id === id);
+if (!product) throw new Error(`Unknown store product ${id}`);
+const ru = lang === 'ru';
+---
+<Site {lang} route={`products/${id}`} title={id === 'store' ? (ru ? 'PXL Store — каталог приложений' : 'PXL Store — app catalog') : (ru ? 'PXL Music — музыкальный плеер' : 'PXL Music — music player')} description={product.description[lang]}>
+  <header class="product-intro">
+    <div class="wrap product-hero">
+      <div>
+        <a href={page(lang, 'products')} class="breadcrumb"><Icon name="back" />{ru ? 'Все продукты' : 'All products'}</a>
+        <div class="product-label"><img src={asset(`media/${product.icon}`)} width="20" height="20" alt="" />{product.platform}<span>·</span>{product.status[lang]}</div>
+        <h1>{product.name}</h1>
+        <p>{product.description[lang]}</p>
+        <div class="actions">
+          <a class="button primary" href={product.install ?? product.url}>{product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.install ? 'download' : 'external'} /></a>
+          {product.install && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
+          {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
+        </div>
+      </div>
+      <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />
+    </div>
+  </header>
+  <div class="wrap content-stack product-content">
+    <section class="feature-section">
+      <h2>{ru ? 'Возможности' : 'Features'}</h2>
+      <div class="feature-grid">{product.features.map(item => <article><h3>{item.title[lang]}</h3><p>{item.text[lang]}</p></article>)}</div>
+    </section>
+    {product.releases && <section class="download-section"><div><h2>{ru ? 'Установка и версии' : 'Installation and versions'}</h2>
+      <p>{ru ? 'Android 11 и новее. Актуальная сборка и история обновлений доступны в PXL Store.' : 'Android 11 or later. Find the current build and update history in PXL Store.'}</p></div>
+      <ul class="download-list"><li><a href={product.url}>{product.action[lang]} <Icon name="external" /></a></li><li><a href={product.releases}>{ru ? 'История релизов GitHub' : 'GitHub release history'} <Icon name="external" /></a></li></ul>
+    </section>}
+  </div>
+</Site>
+<style>
+  .store-art { justify-self: center; width: min(45vw, 240px); height: auto; }
+</style>

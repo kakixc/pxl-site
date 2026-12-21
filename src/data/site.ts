@@ -1,9 +1,9 @@
 import snapshot from './releases.json';
 import { labIds, labRoute } from './labs';
-import { productIds, type Locale, type ProductId } from './products';
+import { productIds, storeProjects, type Locale, type ProductId } from './products';
 
 export const sections = ['products', 'releases', 'about', 'support', 'privacy'] as const;
-export const contentRoutes = ['', ...sections, ...productIds.map(id => `products/${id}`), 'labs', ...labIds.map(labRoute)];
+export const contentRoutes = ['', ...sections, ...productIds.map(id => `products/${id}`), ...storeProjects.map(item => `products/${item.id}`), 'labs', ...labIds.map(labRoute)];
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const asset = (path: string) => `${base}/${path}`;
 export function page(locale: Locale, route = '') {

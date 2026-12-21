@@ -40,7 +40,7 @@ const projectDescription = project ? project.description?.[lang] ?? (
           <p>{projectDescription}</p>
           {project && <div class="lab-meta">
             {project.icon ? <img src={asset(project.icon)} alt="" width="40" height="40" /> : <Icon name={id === 'coding' ? 'pixel' : 'layers'} />}
-            <span>{[ru ? 'Эксперимент' : 'Experimental', ...project.platforms, latest?.version].filter(Boolean).join(' · ')}</span>
+            <span>{[project.status?.[lang] ?? (ru ? 'Эксперимент' : 'Experimental'), ...project.platforms, latest?.version ?? project.version].filter(Boolean).join(' · ')}</span>
           </div>}
           {hasBuilds && <div class="actions">
             {primaryDownload ? <a class="button primary" href={downloadHref(primaryDownload.url)} download={isLocalDownload(primaryDownload.url) || undefined}>
@@ -122,7 +122,7 @@ const projectDescription = project ? project.description?.[lang] ?? (
             <div class="lab-card-info">
               <h3>{item.name}</h3>
               {summary && <p>{summary[lang]}</p>}
-              <small>{[...item.platforms, release?.version ?? pending].join(' · ')}</small>
+              <small>{[...item.platforms, release?.version ?? item.version, item.status?.[lang] ?? (!release ? pending : undefined)].filter(Boolean).join(' · ')}</small>
             </div>
             <Icon name="arrow" />
           </a>;

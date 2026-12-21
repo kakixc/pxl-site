@@ -9,7 +9,7 @@ const repositories = JSON.parse(await readFile('src/data/repositories.json', 'ut
 const snapshot = JSON.parse(await readFile('src/data/releases.json', 'utf8'));
 const labs = JSON.parse(await readFile('src/data/labs.json', 'utf8'));
 const routes = ['', 'products', 'releases', 'about', 'support', 'privacy',
-  ...Object.keys(repositories).map(id => `products/${id}`), 'labs', ...Object.keys(labs).map(id => `labs/${id}`)];
+  ...Object.keys(repositories).map(id => `products/${id}`), 'products/store', 'products/music', 'labs', ...Object.keys(labs).map(id => `labs/${id}`)];
 const routePath = (lang, route) => `${base}/${[lang === 'en' ? 'en' : '', route].filter(Boolean).join('/')}${lang === 'en' || route ? '/' : ''}`;
 const htmlFiles = new Set((await readdir(output, { recursive: true })).filter(file => file.endsWith('.html')).map(file => file.replaceAll('\\', '/')));
 const titles = new Set();

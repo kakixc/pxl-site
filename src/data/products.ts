@@ -128,12 +128,41 @@ export const contacts = {
 type CatalogItem = { name: string; icon?: string; description: Localized; status?: Localized; links?: { label: Localized; url: string }[] };
 export const service: CatalogItem = { name: 'PXLNET', icon: 'pxlnet-icon.webp', description: tr('VPN-сервис с подключением по подписке и автоматизацией.', 'A subscription VPN service focused on straightforward setup and automation.'), links: [{ label: tr('Канал PXLNET', 'PXLNET channel'), url: contacts.pxlnetChannel }, { label: tr('Бот PXLNET', 'PXLNET bot'), url: contacts.pxlnetBot }] };
 
+export const storeProjects = [
+  {
+    id: 'store', name: 'PXL Store', icon: 'store-logo.svg', platform: 'Android',
+    description: tr('Каталог приложений и прошивок PXL для Android.', 'A catalog of PXL Android apps and firmware.'),
+    url: 'https://pxl-store.duckdns.org:8443/store',
+    action: tr('Открыть каталог', 'Open catalog'),
+    status: tr('0.5.11 · Каталог приложений', '0.5.11 · App catalog'),
+    install: 'https://pxl-store.duckdns.org:8443/install',
+    features: [
+      feature('Каталог приложений', 'App catalog', 'Находите приложения по названию или издателю.', 'Find apps by name or publisher.'),
+      feature('История версий', 'Release history', 'Просматривайте версии и список изменений перед загрузкой.', 'Browse versions and changelogs before downloading.'),
+      feature('Установка', 'Installation', 'Установите PXL Store для Android и открывайте карточки приложений в магазине.', 'Install PXL Store for Android and open app listings in the store.'),
+    ],
+  },
+  {
+    id: 'music', name: 'PXL Music', icon: 'music-logo.webp', platform: 'Android',
+    description: tr('Музыкальный плеер с локальной медиатекой, плейлистами, текстами песен и онлайн-поиском в YouTube Music и SoundCloud.', 'A music player with a local library, playlists, lyrics and online search across YouTube Music and SoundCloud.'),
+    url: 'https://pxl-store.duckdns.org:8443/app/3',
+    action: tr('Открыть в PXL Store', 'Open in PXL Store'),
+    status: tr('0.8.5 · Эксклюзив PXL Store', '0.8.5 · PXL Store exclusive'),
+    source: 'https://github.com/kakixc/pxl-music',
+    releases: 'https://github.com/kakixc/pxl-music/releases',
+    features: [
+      feature('Медиатека', 'Library', 'Локальные треки, плейлисты, избранное и история прослушивания.', 'Local tracks, playlists, favorites and listening history.'),
+      feature('Онлайн-музыка', 'Online music', 'Поиск в YouTube Music и SoundCloud.', 'Search YouTube Music and SoundCloud.'),
+      feature('Motion Blur и тексты', 'Motion Blur and lyrics', 'Настройка интенсивности Motion Blur, источников Your Mix и поиска текстов песен.', 'Adjust Motion Blur intensity, Your Mix sources and online lyrics search.'),
+    ],
+  },
+];
+
 export const catalog: { id: string; name: Localized; items: CatalogItem[] }[] = [
   { id: 'closed-testing', name: tr('Закрытая бета', 'Closed beta'), items: [
     { name: 'PXLNET LITE', status: tr('Закрытая бета', 'Closed beta'), description: tr('Бесплатный прокси-плагин для extera и ayuGram.', 'A free proxy plugin for extera and ayuGram.') },
   ] },
   { id: 'in-development', name: tr('В работе', 'In progress'), items: [
-    { name: 'PXL Store', description: tr('Проект каталога Android-приложений. Публичная сборка не объявлена.', 'An Android app catalog project. A public build has yet to be announced.') },
     { name: 'CodexFlow', description: tr('Локальная утилита для мониторинга лимитов Codex и ведения очереди задач.', 'A local utility for monitoring Codex limits and managing a task queue.') },
     { name: 'PXL City', description: tr('Проект в разработке. Публичного описания пока нет.', 'A project in development. A public description is yet to be announced.') },
   ] },

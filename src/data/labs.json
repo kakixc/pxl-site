@@ -180,5 +180,47 @@
       { "date": "2026-11-11", "text": { "ru": "Появились заметки, ИИ-чат, импорт и напоминания. Обновлена навигация.", "en": "Added notes, AI chat, import, and reminders. Updated navigation." } },
       { "date": "2026-11-10", "text": { "ru": "Первые задачи, списки, закрепление, диктовка и аудиозапись.", "en": "First tasks, lists, pinning, dictation, and audio recording." } }
     ]
+  },
+  "neongram": {
+    "name": "NeonGram",
+    "version": "0.4.3",
+    "description": {
+      "ru": "Нативный Telegram-клиент для Windows на Rust, основанный на Oxigram. Настраиваемый интерфейс, темы форумов и поиск по чатам.",
+      "en": "A native Telegram client for Windows written in Rust and based on Oxigram, with customizable interface, forum topics and chat search."
+    },
+    "icon": "media/labs/neongram/icon.png",
+    "platforms": [
+      "Windows"
+    ],
+    "status": {
+      "ru": "В разработке",
+      "en": "In development"
+    },
+    "screenshots": [
+      {
+        "file": "media/labs/neongram/about.webp",
+        "width": 960,
+        "height": 707,
+        "caption": { "ru": "О программе и версия клиента", "en": "About the app and client version" }
+      }
+    ],
+    "releases": []
+  },
+  "neontok": {
+    "name": "NeonTok",
+    "description": {
+      "ru": "Экспериментальный модифицированный клиент TikTok для Android с собственными настройками региона клиента.",
+      "en": "An experimental modified TikTok client for Android with its own client-region settings."
+    },
+    "icon": "media/labs/neontok/icon.webp",
+    "platforms": [
+      "Android"
+    ],
+    "status": {
+      "ru": "В разработке",
+      "en": "In development"
+    },
+    "screenshots": [],
+    "releases": []
   }
 }

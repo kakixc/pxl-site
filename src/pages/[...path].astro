@@ -2,8 +2,9 @@
 import SectionPage from '../components/SectionPage.astro';
 import Labs from '../components/Labs.astro';
 import Product from '../components/Product.astro';
+import StoreProduct from '../components/StoreProduct.astro';
 import { labIds, labRoute, type LabId } from '../data/labs';
-import { locales, productIds, type Locale, type ProductId } from '../data/products';
+import { locales, productIds, storeProjects, type Locale, type ProductId } from '../data/products';
 import { page, sections } from '../data/site';
 
 export function getStaticPaths() {
@@ -12,6 +13,7 @@ export function getStaticPaths() {
     return [
       ...sections.map(route => ({ params: { path: `${prefix}${route}` }, props: { lang, route } })),
       ...productIds.map(id => ({ params: { path: `${prefix}products/${id}` }, props: { lang, id } })),
+      ...storeProjects.map(item => ({ params: { path: `${prefix}products/${item.id}` }, props: { lang, storeId: item.id } })),
       { params: { path: `${prefix}labs` }, props: { lang, isLabs: true } },
       ...labIds.map(labId => ({ params: { path: `${prefix}${labRoute(labId)}` }, props: { lang, isLabs: true, labId } })),
       { params: { path: `${prefix}labs/weather` }, props: { lang, redirect: 'products/weather' } },
@@ -19,9 +21,9 @@ export function getStaticPaths() {
   });
 }
 
-type Props = { lang: Locale } & ({ isLabs: true; labId?: LabId } | { route: (typeof sections)[number] } | { id: ProductId } | { redirect: string });
+type Props = { lang: Locale } & ({ isLabs: true; labId?: LabId } | { route: (typeof sections)[number] } | { id: ProductId } | { storeId: string } | { redirect: string });
 const props = Astro.props as Props;
 const { lang } = props;
 if ('redirect' in props) return Astro.redirect(page(lang, props.redirect), 301);
 ---
-{'isLabs' in props ? <Labs {lang} id={props.labId} /> : 'id' in props ? <Product {lang} id={props.id} /> : <SectionPage {lang} route={props.route} />}
+{'isLabs' in props ? <Labs {lang} id={props.labId} /> : 'id' in props ? <Product {lang} id={props.id} /> : 'storeId' in props ? <StoreProduct {lang} id={props.storeId} /> : <SectionPage {lang} route={props.route} />}
