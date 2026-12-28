@@ -6,6 +6,7 @@ import ScreenshotTilt from './ScreenshotTilt.astro';
 import PresenceDemo from './PresenceDemo.astro';
 import ReleaseStamp from './ReleaseStamp.astro';
 import Releases from './Releases.astro';
+import { storeAppUrl } from '../data/store';
 import { releaseDownloads } from '../data/downloads';
 import { products, repoUrl, type Locale, type ProductId } from '../data/products';
 import { asset, channelLabel, githubStats, latest, page, productVersion } from '../data/site';
@@ -54,6 +55,11 @@ const appSchema = id === 'meshastick' ? undefined : {
         <h1>{product.name}</h1>
         <p>{product.description[lang]}</p>
         <div class="actions"><a class="button primary" href={id === 'weather' ? singleDownload ?? release.url : '#download'}><span data-os-download={multiPlatform ? (ru ? 'Скачать для {os}' : 'Download for {os}') : undefined}>{ru ? 'Скачать' : 'Download'}</span> <Icon name="download" /></a><a class="button secondary" href={repoUrl(id)}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a></div>
+        {product.storeApp && <a class="product-site-card" href={storeAppUrl(product.storeApp)}>
+          <span class="site-card-icon"><img src={asset('media/store-logo.svg')} width="24" height="24" alt="" /></span>
+          <span class="site-card-copy"><strong>{ru ? 'Открыть в PXL Store' : 'Open in PXL Store'}</strong></span>
+          <span class="site-card-arrow"><Icon name="external" /></span>
+        </a>}
         <div class="product-github-stats">
           <a href={`${repoUrl(id)}/stargazers`} title={ru ? 'Звёзды репозитория на GitHub' : 'Repository stars on GitHub'}>
             <Icon name="star" /> <span><strong>{numberFormat.format(stats.stars)}</strong> {starsLabel[plural.select(stats.stars) as keyof typeof starsLabel] ?? starsLabel.other}</span>

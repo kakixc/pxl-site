@@ -1,5 +1,6 @@
 {
   "coding": {
+    "storeApp": 5,
     "name": "PXL Coding",
     "description": {
       "ru": "Открой папку проекта на Android и работай с ИИ прямо в ней. Агент может изучить файлы, предложить или внести правки и показать, что изменилось. Подходит для учёбы и быстрых прототипов с телефона.",
@@ -116,6 +117,7 @@
     ]
   },
   "task": {
+    "storeApp": 4,
     "name": "PXL Tasks",
     "description": {
       "ru": "Задачи, заметки, проекты и голосовые записи в одном Android-приложении. Записывай дела на ходу, закрепляй важное и собирай материалы проекта вместе.",
@@ -222,19 +224,57 @@
   },
   "neontok": {
     "name": "NeonTok",
+    "storeApp": 13,
+    "version": "47.9.3",
     "description": {
-      "ru": "Экспериментальный модифицированный клиент TikTok для Android с собственными настройками региона клиента.",
-      "en": "An experimental modified TikTok client for Android with its own client-region settings."
+      "ru": "Неофициальная модификация TikTok 47.9.3 с темами Material 3 Expressive и Nothing, цветами Monet, редактором интерфейса и настройками региона.",
+      "en": "An unofficial TikTok 47.9.3 modification with Material 3 Expressive and Nothing themes, Monet colors, an interface editor and region settings."
     },
     "icon": "media/labs/neontok/icon.webp",
     "platforms": [
       "Android"
     ],
     "status": {
-      "ru": "В разработке",
-      "en": "In development"
+      "ru": "Публичная бета",
+      "en": "Public beta"
+    },
+    "requirements": {
+      "ru": "Для установки патча нужны PXL Store 0.6.0 или новее и оригинальный APK. В описании проекта собственная версия беты указана как 1.0.0-beta.3.",
+      "en": "Installing the patch requires PXL Store 0.6.0 or later and the original APK. The project description identifies its own beta build as 1.0.0-beta.3."
     },
     "screenshots": [],
+    "releases": []
+  },
+  "diary": {
+    "name": "PXL Дневник НСО",
+    "storeApp": 11,
+    "version": "1.2.6-beta",
+    "status": { "ru": "Бета", "en": "Beta" },
+    "description": {
+      "ru": "Неофициальный Android-клиент электронного дневника Новосибирской области. Расписание, домашние задания и оценки в интерфейсе Material 3 Expressive.",
+      "en": "An unofficial Android client for the Novosibirsk Region electronic school diary, with timetables, homework and grades in a Material 3 Expressive interface."
+    },
+    "icon": "media/labs/diary/icon.webp",
+    "platforms": ["Android"],
+    "portraitScreens": true,
+    "features": [
+      {
+        "title": { "ru": "Расписание и задания", "en": "Timetable and homework" },
+        "text": { "ru": "Подсветка текущего урока и отметки о выполнении домашних заданий. В версии 1.2.6-beta отображаются выходные и каникулы.", "en": "See the current lesson and mark homework complete. Version 1.2.6-beta shows weekends and school holidays." }
+      },
+      {
+        "title": { "ru": "Оценки и виджеты", "en": "Grades and widgets" },
+        "text": { "ru": "Графики успеваемости, калькулятор оценок, прогноз годовой отметки и виджеты рабочего стола.", "en": "Grade charts, a grade calculator, a year-end estimate and home-screen widgets." }
+      }
+    ],
+    "requirements": {
+      "ru": "Доступен демонстрационный режим. Условия подключения к данным школы описаны в карточке PXL Store.",
+      "en": "A demo mode is available. See the PXL Store listing for information on connecting to school data."
+    },
+    "screenshots": [
+      { "file": "media/labs/diary/appearance.webp", "width": 675, "height": 1200, "caption": { "ru": "Настройки оформления и уведомлений", "en": "Appearance and notification settings" } },
+      { "file": "media/labs/diary/forecast.webp", "width": 675, "height": 1200, "caption": { "ru": "Экран прогноза годовых оценок", "en": "Year-end grade estimate screen" } }
+    ],
     "releases": []
   }
 }

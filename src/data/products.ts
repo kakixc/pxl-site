@@ -1,4 +1,5 @@
 import repositories from './repositories.json';
+import { storeAppUrl, storeUrl, storeVersion } from './store';
 
 export const locales = ['ru', 'en'] as const;
 export type Locale = (typeof locales)[number];
@@ -16,6 +17,7 @@ type Product = {
   screens: Screen[];
   video?: { file: string; width: number; height: number };
   icon?: string;
+  storeApp?: number;
   documentation: Record<Locale, string>;
   credits: Localized;
   attribution?: string;
@@ -30,7 +32,7 @@ export const featured = ['connect', 'cone', 'presence'] as const satisfies reado
 export const productIds = Object.keys(repositories) as ProductId[];
 export const products: Record<ProductId, Product> = {
   connect: {
-    name: 'PXLNET Connect', platform: 'Android', icon: 'connect-logo.svg',
+    name: 'PXLNET Connect', storeApp: 2, platform: 'Android', icon: 'connect-logo.svg',
     summary: tr('Android-клиент для VPN-подключений и управления DNS.', 'An Android client for VPN connections and DNS management.'),
     description: tr('Подключайтесь к VPN-серверам через приложение с интерфейсом Material 3 Expressive. Войдите через PXL ID, чтобы загрузить подписку PXLNET, или импортируйте ссылку без аккаунта.', 'Connect to VPN servers in a Material 3 Expressive app. Sign in with PXL ID to load your PXLNET subscription, or import a link without an account.'),
     requirements: tr('Android 7.0 или новее для опубликованных APK. Для подключения нужен доступ к VPN-серверу или подписка. Соблюдайте правила использования VPN, действующие в вашем регионе.', 'The published APKs require Android 7.0 or later. Connecting requires access to a VPN server or a subscription. Follow the rules on VPN use that apply in your region.'),
@@ -99,7 +101,7 @@ export const products: Record<ProductId, Product> = {
     links: [{ label: tr('Знак совместимости Meshtastic', 'Meshtastic compatibility mark'), url: 'https://github.com/meshtastic/design/tree/master/Meshtastic%20Powered%20Logo' }],
   },
   weather: {
-    name: 'PXL Weather', platform: 'Android', icon: "labs/weather/icon.svg",
+    name: 'PXL Weather', storeApp: 1, platform: 'Android', icon: "labs/weather/icon.svg",
     summary: tr("Прогноз, погодные эффекты и виджеты на Android.", "Forecasts, weather effects, and widgets on Android."),
     description: tr("Погода для Android с точечным интерфейсом, живыми эффектами и настраиваемыми виджетами. Можно смотреть прогноз для нескольких городов и включить снег, который реагирует на наклон телефона.", "Weather for Android with a dot-matrix interface, live effects, and customizable widgets. Check the forecast for several cities and turn on snow that responds when you tilt your phone."),
     requirements: tr("Android 8.0 и новее. Для обновления прогноза нужен интернет. Город можно выбрать вручную, доступ к геолокации не требуется. Есть русский и английский интерфейс.", "Android 8.0 or later. Refreshing forecasts requires an internet connection. You can choose a city manually without granting location access. The app is available in Russian and English."),
@@ -131,21 +133,23 @@ export const service: CatalogItem = { name: 'PXLNET', icon: 'pxlnet-icon.webp', 
 export const storeProjects = [
   {
     id: 'store', name: 'PXL Store', icon: 'store-logo.svg', platform: 'Android',
-    description: tr('Каталог приложений и прошивок PXL для Android.', 'A catalog of PXL Android apps and firmware.'),
-    url: 'https://pxl-store.duckdns.org:8443/store',
+    description: tr('Каталог Android-приложений и прошивок PXL с веб-кабинетом издателя и API публикации.', 'A catalog of PXL Android apps and firmware with a web publisher dashboard and publishing API.'),
+    url: storeUrl('/store'),
     action: tr('Открыть каталог', 'Open catalog'),
-    status: tr('0.5.11 · Каталог приложений', '0.5.11 · App catalog'),
-    install: 'https://pxl-store.duckdns.org:8443/install',
+    status: tr(storeVersion + ' · Каталог приложений', storeVersion + ' · App catalog'),
+    install: storeUrl('/install'),
     features: [
       feature('Каталог приложений', 'App catalog', 'Находите приложения по названию или издателю.', 'Find apps by name or publisher.'),
       feature('История версий', 'Release history', 'Просматривайте версии и список изменений перед загрузкой.', 'Browse versions and changelogs before downloading.'),
-      feature('Установка', 'Installation', 'Установите PXL Store для Android и открывайте карточки приложений в магазине.', 'Install PXL Store for Android and open app listings in the store.'),
+      feature('Кабинет издателя на ПК', 'Desktop publisher dashboard', 'Войдите по QR-коду, управляйте карточками, черновиками релизов и API-ключами в браузере.', 'Sign in by QR code and manage listings, release drafts and API keys in your browser.'),
+      feature('REST API публикации', 'Publishing REST API', 'Загружайте подписанные APK и патчи частями, отправляйте выпуски на проверку и отслеживайте статус.', 'Upload signed APKs and patches in chunks, submit releases for review and track their status.'),
+      feature('AI-агенты и SKILL.md', 'AI agents and SKILL.md', 'Подключите AI-агента к процессу публикации по инструкции и файлу SKILL.md.', 'Connect an AI agent to the publishing workflow with the guide and SKILL.md.'),
     ],
   },
   {
     id: 'music', name: 'PXL Music', icon: 'music-logo.webp', platform: 'Android',
     description: tr('Музыкальный плеер с локальной медиатекой, плейлистами, текстами песен и онлайн-поиском в YouTube Music и SoundCloud.', 'A music player with a local library, playlists, lyrics and online search across YouTube Music and SoundCloud.'),
-    url: 'https://pxl-store.duckdns.org:8443/app/3',
+    url: storeAppUrl(3),
     action: tr('Открыть в PXL Store', 'Open in PXL Store'),
     status: tr('0.8.5 · Эксклюзив PXL Store', '0.8.5 · PXL Store exclusive'),
     source: 'https://github.com/kakixc/pxl-music',
@@ -165,11 +169,9 @@ export const catalog: { id: string; name: Localized; items: CatalogItem[] }[] = 
   { id: 'in-development', name: tr('В работе', 'In progress'), items: [
     { name: 'CodexFlow', description: tr('Локальная утилита для мониторинга лимитов Codex и ведения очереди задач.', 'A local utility for monitoring Codex limits and managing a task queue.') },
     { name: 'PXL City', description: tr('Проект в разработке. Публичного описания пока нет.', 'A project in development. A public description is yet to be announced.') },
-    { name: 'NeonTok', status: tr('В разработке', 'In development'), description: tr('Экспериментальный модифицированный клиент TikTok для Android.', 'An experimental modified TikTok client for Android.'), route: 'labs/neontok', platform: 'Android' },
   ] },
   { id: 'concepts', name: tr('В планах', 'Planned'), items: [
     { name: 'PXLNET Connect Desktop', status: tr('В планах', 'Planned'), description: tr('Настольная версия PXLNET Connect.', 'A desktop version of PXLNET Connect.') },
-    { name: 'PXLGRAM', status: tr('В планах', 'Planned'), description: tr('Концепция клиента Telegram.', 'A Telegram client concept.') },
     { name: 'PXLNot AI', status: tr('Отложено', 'Deferred'), description: tr('Концепция ИИ-сервиса.', 'An AI service concept.') },
   ] },
 ];

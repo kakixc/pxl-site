@@ -18,6 +18,7 @@ type LabProject = {
   platforms: string[];
   status?: Localized;
   version?: string;
+  storeApp?: number;
   quickStart?: Localized;
   features?: { title: Localized; text: Localized }[];
   requirements?: Localized;

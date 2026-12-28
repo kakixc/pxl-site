@@ -7,6 +7,7 @@ import ScreenshotTilt from './ScreenshotTilt.astro';
 import { labIds, labReleases, labRoute, labs, type LabId } from '../data/labs';
 import type { Locale } from '../data/products';
 import { asset, formatDate, page } from '../data/site';
+import { storeAppUrl } from '../data/store';
 
 const { lang, id } = Astro.props as { lang: Locale; id?: LabId };
 const ru = lang === 'ru';
@@ -42,10 +43,11 @@ const projectDescription = project ? project.description?.[lang] ?? (
             {project.icon ? <img src={asset(project.icon)} alt="" width="40" height="40" /> : <Icon name={id === 'coding' ? 'pixel' : 'layers'} />}
             <span>{[project.status?.[lang] ?? (ru ? 'Эксперимент' : 'Experimental'), ...project.platforms, latest?.version ?? project.version].filter(Boolean).join(' · ')}</span>
           </div>}
-          {hasBuilds && <div class="actions">
-            {primaryDownload ? <a class="button primary" href={downloadHref(primaryDownload.url)} download={isLocalDownload(primaryDownload.url) || undefined}>
+          {(hasBuilds || project?.storeApp) && <div class="actions">
+            {project?.storeApp && <a class="button primary" href={storeAppUrl(project.storeApp)}>{ru ? 'Открыть в PXL Store' : 'Open in PXL Store'} <Icon name="external" /></a>}
+            {primaryDownload ? <a class:list={['button', project?.storeApp ? 'secondary' : 'primary']} href={downloadHref(primaryDownload.url)} download={isLocalDownload(primaryDownload.url) || undefined}>
               {primaryDownload.label[lang]} <Icon name="download" />
-            </a> : <a class="button primary" href="#builds">{ru ? 'Доступные сборки' : 'Available builds'} <Icon name="down" /></a>}
+            </a> : hasBuilds && <a class="button secondary" href="#builds">{ru ? 'Доступные сборки' : 'Available builds'} <Icon name="down" /></a>}
           </div>}
         </div>
         {cover && <div class:list={['lab-cover', { portrait: project?.portraitScreens }]} data-screenshot-tilt>
@@ -74,7 +76,7 @@ const projectDescription = project ? project.description?.[lang] ?? (
       </section>
       <section id="builds" aria-labelledby="lab-builds-title">
         <h2 id="lab-builds-title">{ru ? 'Сборки и обновления' : 'Builds and updates'}</h2>
-        {!hasBuilds && <p class="lab-empty">{latest ? unavailable : `${pending}.`}</p>}
+        {!hasBuilds && <p class="lab-empty">{project.storeApp ? (ru ? 'Актуальная сборка и история версий доступны в PXL Store.' : 'The current build and release history are available in PXL Store.') : latest ? unavailable : `${pending}.`}</p>}
         {latest ? <ol class="lab-history">
           {releases.map(release => <li class="timeline-row">
             <time datetime={release.date}>{release.buildDate && (ru ? 'Сборка от ' : 'Built on ')}{formatDate(release.date, lang)}</time>

@@ -4,6 +4,7 @@ import StoreProjectRow from './StoreProjectRow.astro';
 import { preferredDownload, releaseDownloads } from '../data/downloads';
 import { catalog, productIds, products, service, storeProjects, type Locale } from '../data/products';
 import { asset, channelLabel, latest, page, productVersion } from '../data/site';
+import { storeAppUrl } from '../data/store';
 
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
@@ -51,6 +52,7 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
                 ? (ru ? 'Выбрать прошивку' : 'Choose firmware')
                 : (ru ? 'Файлы выпуска' : 'Release files')}</a>}
             </div>
+            {product.storeApp && <div class="row-links"><a href={storeAppUrl(product.storeApp)}>PXL Store <Icon name="external" /></a></div>}
           </div>
         </article>;
       })}

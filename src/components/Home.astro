@@ -6,15 +6,16 @@ import Bento from './Bento.astro';
 import { contacts, featured, products, type Locale } from '../data/products';
 import telegram from '../data/telegram.json';
 import { asset, channelLabel, formatDate, latest, page, version } from '../data/site';
+import { storeUrl, storeVersion } from '../data/store';
 
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
 const title = ru ? 'Простые цифровые сервисы' : 'Simple digital services';
 const description = ru
-  ? 'PXL — независимые приложения для Android, Windows и Linux. Здесь можно скачать PXLNET Connect, PXL Cone Launcher, PXL Presence и тестовые сборки PXL Labs.'
-  : 'PXL makes independent apps for Android, Windows, and Linux. Download PXLNET Connect, PXL Cone Launcher, PXL Presence, and preview builds from PXL Labs.';
+  ? 'PXL — независимые приложения для Android, Windows и Linux. Откройте каталог PXL Store, инструменты издателя и экспериментальные сборки PXL Labs.'
+  : 'PXL makes independent apps for Android, Windows, and Linux. Explore the PXL Store catalog, publisher tools, and preview builds from PXL Labs.';
 const platform = { connect: 'Android', cone: 'Minecraft', presence: 'Windows' } as const;
-const updates = featured.map(id => ({ id, ...latest(id) })).sort((a, b) => b.date.localeCompare(a.date));
+const updates = [...featured, 'weather' as const].map(id => ({ id, ...latest(id) })).sort((a, b) => b.date.localeCompare(a.date));
 const subscribers = telegram.subscribers;
 const subscriberLabel = ru ? ({ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчиков' })[new Intl.PluralRules('ru').select(subscribers) as 'one' | 'few' | 'many' | 'other'] : subscribers === 1 ? 'subscriber' : 'subscribers';
 const newsTitle = telegram.post.title || (ru ? 'Последняя публикация' : 'Latest post');
@@ -45,6 +46,20 @@ const newsTitle = telegram.post.title || (ru ? 'Последняя публик�
     </div>
     <div class="wrap hero-index">
       {featured.map(id => <a href={page(lang, `products/${id}`)} data-product={id} class={`index-link ${id}`}><span class="index-icon"><img src={asset(`media/${products[id].icon}`)} width="31" height="31" alt="" /></span><span class="index-copy"><span class="index-name">{products[id].name}</span><span class="index-platform">{platform[id]}</span></span><Icon name="arrow" /></a>)}
+    </div>
+  </section>
+  <section class="wrap home-content" aria-labelledby="home-store-title">
+    <div class="catalog-module">
+      <a class="index-link" href={page(lang, 'products/store')}>
+        <span class="index-icon"><img src={asset('media/store-logo.svg')} width="31" height="31" alt="" /></span>
+        <span class="index-copy"><h2 class="index-name" id="home-store-title">PXL Store</h2><span class="index-platform">Android · {storeVersion}</span></span>
+        <Icon name="arrow" />
+      </a>
+      <p>{ru ? 'Каталог Android-приложений, веб-кабинет издателя и инструменты публикации.' : 'An Android app catalog, web publisher dashboard and publishing tools.'}</p>
+      <div class="actions">
+        <a class="button primary" href={storeUrl('/store')}>{ru ? 'Открыть каталог' : 'Open catalog'} <Icon name="external" /></a>
+        <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>
+      </div>
     </div>
   </section>
   <Bento {lang} />

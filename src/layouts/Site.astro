@@ -111,6 +111,7 @@ const yandex = import.meta.env.PXL_YANDEX_VERIFICATION;
       <div class="wrap footer-inner">
         <div><a class="brand" href={page(lang)} aria-label={ru ? 'PXL, главная' : 'PXL, home'} data-error-en-label={errorEn('PXL, home')} data-error-en-href={errorEn(page('en'))}><Brand /></a><p data-error-en-text={errorEn('An independent project by kakixc')}>{ru ? 'Независимый проект kakixc' : 'An independent project by kakixc'}</p></div>
         <nav aria-label={ru ? 'Ссылки в подвале' : 'Footer links'} data-error-en-label={errorEn('Footer links')}>
+          <a href={page(lang, 'products/store')} data-error-en-href={errorEn(page('en', 'products/store'))}>PXL Store</a>
           <a href={contacts.github}>GitHub <Icon name="external" /></a>
           <a href={contacts.telegram}>Telegram <Icon name="external" /></a>
           <a href={page(lang, 'support')} data-error-en-text={errorEn('Support')} data-error-en-href={errorEn(page('en', 'support'))}>{ru ? 'Поддержка' : 'Support'}</a>

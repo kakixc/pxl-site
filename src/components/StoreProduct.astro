@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
 import { storeProjects, type Locale } from '../data/products';
 import { asset, page } from '../data/site';
+import { storeUrl } from '../data/store';
 const { lang, id } = Astro.props as { lang: Locale; id: string };
 const product = storeProjects.find(item => item.id === id);
 if (!product) throw new Error(`Unknown store product ${id}`);
@@ -19,6 +20,7 @@ const ru = lang === 'ru';
         <div class="actions">
           <a class="button primary" href={product.install ?? product.url}>{product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.install ? 'download' : 'external'} /></a>
           {product.install && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
+          {product.install && <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>}
           {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
         </div>
       </div>
@@ -30,6 +32,14 @@ const ru = lang === 'ru';
       <h2>{ru ? 'Возможности' : 'Features'}</h2>
       <div class="feature-grid">{product.features.map(item => <article><h3>{item.title[lang]}</h3><p>{item.text[lang]}</p></article>)}</div>
     </section>
+    {product.install && <section class="docs-section">
+      <h2>{ru ? 'Публикация приложений' : 'Publishing apps'}</h2>
+      <div class="actions">
+        <a class="button secondary" href={storeUrl('/account')}>{ru ? 'Кабинет издателя' : 'Publisher dashboard'} <Icon name="external" /></a>
+        <a class="button secondary" href={storeUrl('/docs/agent')}>{ru ? 'Подключить AI-агента' : 'Connect an AI agent'} <Icon name="external" /></a>
+        <a class="button secondary" href={storeUrl('/docs/skills/pxl-store/SKILL.md')}>SKILL.md <Icon name="download" /></a>
+      </div>
+    </section>}
     {product.releases && <section class="download-section"><div><h2>{ru ? 'Установка и версии' : 'Installation and versions'}</h2>
       <p>{ru ? 'Android 11 и новее. Актуальная сборка и история обновлений доступны в PXL Store.' : 'Android 11 or later. Find the current build and update history in PXL Store.'}</p></div>
       <ul class="download-list"><li><a href={product.url}>{product.action[lang]} <Icon name="external" /></a></li><li><a href={product.releases}>{ru ? 'История релизов GitHub' : 'GitHub release history'} <Icon name="external" /></a></li></ul>

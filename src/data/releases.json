@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:24:03.867Z",
+  "updatedAt": "2026-12-28T00:21:21.206Z",
   "products": {
     "connect": [
       {
@@ -426,24 +426,24 @@
   },
   "stats": {
     "connect": {
-      "stars": 3,
-      "downloads": 319
+      "stars": 4,
+      "downloads": 395
     },
     "cone": {
-      "stars": 2,
-      "downloads": 42
+      "stars": 3,
+      "downloads": 45
     },
     "presence": {
       "stars": 0,
-      "downloads": 10
+      "downloads": 12
     },
     "meshastick": {
       "stars": 1,
       "downloads": 4
     },
     "weather": {
-      "stars": 0,
-      "downloads": 1
+      "stars": 1,
+      "downloads": 22
     }
   }
 }
