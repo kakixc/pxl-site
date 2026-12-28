@@ -3,7 +3,7 @@ import SectionPage from '../components/SectionPage.astro';
 import Labs from '../components/Labs.astro';
 import Product from '../components/Product.astro';
 import StoreProduct from '../components/StoreProduct.astro';
-import { labIds, labRoute, type LabId } from '../data/labs';
+import { appIds, labRoute, storeProductIds, type LabId } from '../data/labs';
 import { locales, productIds, storeProjects, type Locale, type ProductId } from '../data/products';
 import { page, sections } from '../data/site';
 
@@ -15,7 +15,8 @@ export function getStaticPaths() {
       ...productIds.map(id => ({ params: { path: `${prefix}products/${id}` }, props: { lang, id } })),
       ...storeProjects.map(item => ({ params: { path: `${prefix}products/${item.id}` }, props: { lang, storeId: item.id } })),
       { params: { path: `${prefix}labs` }, props: { lang, isLabs: true } },
-      ...labIds.map(labId => ({ params: { path: `${prefix}${labRoute(labId)}` }, props: { lang, isLabs: true, labId } })),
+      ...appIds.map(labId => ({ params: { path: `${prefix}${labRoute(labId)}` }, props: { lang, isLabs: true, labId } })),
+      ...storeProductIds.map(id => ({ params: { path: `${prefix}labs/${id}` }, props: { lang, redirect: labRoute(id) } })),
       { params: { path: `${prefix}labs/weather` }, props: { lang, redirect: 'products/weather' } },
     ];
   });

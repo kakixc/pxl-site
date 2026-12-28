@@ -5,6 +5,7 @@ import { preferredDownload, releaseDownloads } from '../data/downloads';
 import { catalog, productIds, products, service, storeProjects, type Locale } from '../data/products';
 import { asset, channelLabel, latest, page, productVersion } from '../data/site';
 import { storeAppUrl } from '../data/store';
+import { labs, labRoute, storeProductIds } from '../data/labs';
 
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
@@ -57,6 +58,16 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
         </article>;
       })}
       {storeProjects.filter(product => product.id !== "store").map(product => <StoreProjectRow {product} {lang} />)}
+      {storeProductIds.map(id => {
+        const app = labs[id];
+        return <article class="project-row" data-project={`${app.name} ${app.description?.[lang] ?? ''} ${app.platforms.join(' ')}`} data-project-platforms={app.platforms.join(',')}>
+          <div class="project-symbol" aria-hidden="true">{app.icon && <img src={asset(app.icon)} width="46" height="46" alt="" />}</div>
+          <div><h3><a href={page(lang, labRoute(id))}>{app.name}<Icon name="arrow" /></a></h3><p>{app.description?.[lang]}</p></div>
+          <div class="project-meta"><span>{app.platforms.join(' / ')}</span><small>{[app.version, app.status?.[lang]].filter(Boolean).join(' · ')}</small>
+            {app.storeApp && <div class="project-downloads"><a href={storeAppUrl(app.storeApp)}><Icon name="external" />{ru ? 'Открыть в PXL Store' : 'Open in PXL Store'}</a></div>}
+          </div>
+        </article>;
+      })}
       <article class="project-row service-row" data-project={`${service.name} ${service.description[lang]}`}>
         <div class="project-symbol" aria-hidden="true">{service.icon && <img src={asset(`media/${service.icon}`)} width="46" height="46" alt="" />}</div>
         <div><h3>{service.name}</h3><p>{service.description[lang]}</p></div>

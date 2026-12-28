@@ -224,6 +224,7 @@
   },
   "neontok": {
     "name": "NeonTok",
+    "section": "products",
     "storeApp": 13,
     "version": "47.9.3",
     "description": {
@@ -239,14 +240,15 @@
       "en": "Public beta"
     },
     "requirements": {
-      "ru": "Для установки патча нужны PXL Store 0.6.0 или новее и оригинальный APK. В описании проекта собственная версия беты указана как 1.0.0-beta.3.",
-      "en": "Installing the patch requires PXL Store 0.6.0 or later and the original APK. The project description identifies its own beta build as 1.0.0-beta.3."
+      "ru": "PXL Store 0.6.0 или новее автоматически скачивает оригинальный APK TikTok вместе с патчем NeonTok. Версия беты NeonTok — 1.0.0-beta.3.",
+      "en": "PXL Store 0.6.0 or later automatically downloads the original TikTok APK along with the NeonTok patch. The NeonTok beta version is 1.0.0-beta.3."
     },
     "screenshots": [],
     "releases": []
   },
   "diary": {
     "name": "PXL Дневник НСО",
+    "section": "products",
     "storeApp": 11,
     "version": "1.2.6-beta",
     "status": { "ru": "Бета", "en": "Beta" },

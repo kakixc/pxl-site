@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import CollectibleMark from './CollectibleMark.astro';
 import Playground from './Playground.astro';
-import { labIds, labRoute, labs } from '../data/labs';
+import { appIds, labRoute, labs } from '../data/labs';
 import { catalog, productIds, products, service, storeProjects, type Locale } from '../data/products';
 import { asset, channelLabel, formatDate, page, releases, releasesByProduct, version } from '../data/site';
 
@@ -15,9 +15,9 @@ const themes = [['system', ru ? 'Авто' : 'Auto'], ['light', ru ? 'Светл
 const projectIndex = [
   ...productIds.map(id => ({ name: products[id].name, category: products[id].platform, terms: products[id].summary[lang], url: page(lang, `products/${id}`) })),
   ...storeProjects.map(item => ({ name: item.name, category: item.platform, terms: item.description[lang], url: page(lang, `products/${item.id}`) })),
-  ...labIds.map(id => ({
+  ...appIds.map(id => ({
     name: labs[id].name,
-    category: 'PXL Labs',
+    category: labs[id].section === 'products' ? labs[id].platforms.join(' / ') : 'PXL Labs',
     terms: [...labs[id].platforms, labs[id].summary?.[lang] ?? labs[id].description?.[lang]].filter(Boolean).join(' '),
     url: page(lang, labRoute(id)),
   })),

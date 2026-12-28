@@ -9,7 +9,7 @@ const repositories = JSON.parse(await readFile('src/data/repositories.json', 'ut
 const snapshot = JSON.parse(await readFile('src/data/releases.json', 'utf8'));
 const labs = JSON.parse(await readFile('src/data/labs.json', 'utf8'));
 const routes = ['', 'products', 'releases', 'about', 'support', 'privacy',
-  ...Object.keys(repositories).map(id => `products/${id}`), 'products/store', 'products/music', 'labs', ...Object.keys(labs).map(id => `labs/${id}`)];
+  ...Object.keys(repositories).map(id => `products/${id}`), 'products/store', 'products/music', 'labs', ...Object.entries(labs).map(([id, app]) => `${app.section ?? 'labs'}/${id}`)];
 const routePath = (lang, route) => `${base}/${[lang === 'en' ? 'en' : '', route].filter(Boolean).join('/')}${lang === 'en' || route ? '/' : ''}`;
 const htmlFiles = new Set((await readdir(output, { recursive: true })).filter(file => file.endsWith('.html')).map(file => file.replaceAll('\\', '/')));
 const titles = new Set();
@@ -34,9 +34,11 @@ for (const id of Object.keys(repositories)) {
 }
 
 for (const lang of ['ru', 'en']) {
-  const legacyWeather = await readFile(localFile(routePath(lang, 'labs/weather')), 'utf8');
-  assert.match(legacyWeather, /http-equiv="refresh"/i);
-  assert(legacyWeather.includes(routePath(lang, 'products/weather')), 'Weather redirect must preserve the locale');
+  for (const id of ['weather', ...Object.keys(labs).filter(id => labs[id].section === 'products')]) {
+    const legacy = await readFile(localFile(routePath(lang, `labs/${id}`)), 'utf8');
+    assert.match(legacy, /http-equiv="refresh"/i);
+    assert(legacy.includes(routePath(lang, `products/${id}`)), `${id} redirect must preserve the locale`);
+  }
   for (const route of routes) {
     const path = routePath(lang, route);
     const url = new URL(path, origin);

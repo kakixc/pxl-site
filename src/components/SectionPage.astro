@@ -6,7 +6,7 @@ import Releases from './Releases.astro';
 import Site from '../layouts/Site.astro';
 import { contacts, productIds, products, repoUrl, type Locale } from '../data/products';
 import { page, sections } from '../data/site';
-import { labs } from '../data/labs';
+import { labRoute, labs } from '../data/labs';
 import { storeVersion } from '../data/store';
 
 const { lang, route } = Astro.props as { lang: Locale; route: (typeof sections)[number] };
@@ -32,7 +32,7 @@ const [title, description] = copy[route];
       <h2>{ru ? 'Обновления в PXL Store' : 'PXL Store updates'}</h2>
       <ul class="timeline store-news">
         <li class="timeline-row"><div class="timeline-copy"><h3><a href={page(lang, 'products/store')}>PXL Store {storeVersion} <Icon name="arrow" /></a></h3><p>{ru ? 'Веб-кабинет издателя, QR-вход и REST API публикации APK и патчей.' : 'Web publisher dashboard, QR sign-in and a REST API for publishing APKs and patches.'}</p></div></li>
-        {(['diary', 'neontok'] as const).map(id => <li class="timeline-row"><div class="timeline-copy"><h3><a href={page(lang, `labs/${id}`)}>{labs[id].name} {labs[id].version} <Icon name="arrow" /></a></h3><p>{labs[id].description?.[lang]}</p></div></li>)}
+        {(['diary', 'neontok'] as const).map(id => <li class="timeline-row"><div class="timeline-copy"><h3><a href={page(lang, labRoute(id))}>{labs[id].name} {labs[id].version} <Icon name="arrow" /></a></h3><p>{labs[id].description?.[lang]}</p></div></li>)}
       </ul>
     </section>
     <section><h2>{ru ? 'Релизы на GitHub' : 'GitHub releases'}</h2><Releases {lang} /></section>

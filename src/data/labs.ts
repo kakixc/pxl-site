@@ -19,6 +19,7 @@ type LabProject = {
   status?: Localized;
   version?: string;
   storeApp?: number;
+  section?: string;
   quickStart?: Localized;
   features?: { title: Localized; text: Localized }[];
   requirements?: Localized;
@@ -31,7 +32,9 @@ type LabProject = {
 };
 
 export type LabId = keyof typeof data;
-export const labIds = Object.keys(data) as LabId[];
 export const labs: Record<LabId, LabProject> = data;
-export const labRoute = (id: LabId) => `labs/${id}`;
+export const appIds = Object.keys(data) as LabId[];
+export const storeProductIds = appIds.filter(id => labs[id].section === 'products');
+export const labIds = appIds.filter(id => labs[id].section !== 'products');
+export const labRoute = (id: LabId) => `${labs[id].section === 'products' ? 'products' : 'labs'}/${id}`;
 export const labReleases = (id: LabId) => labs[id].releases.toSorted((a, b) => b.date.localeCompare(a.date));
