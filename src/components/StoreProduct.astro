@@ -1,6 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
+import ImageViewer from './ImageViewer.astro';
+import ScreenshotTilt from './ScreenshotTilt.astro';
 import { externalProjects, type Locale } from '../data/products';
 import { asset, page } from '../data/site';
 import { storeUrl } from '../data/store';
@@ -21,7 +23,7 @@ const title = {
         <a href={page(lang, 'products')} class="breadcrumb"><Icon name="back" />{ru ? 'Все продукты' : 'All products'}</a>
         <div class="product-label"><img src={asset(`media/${product.icon}`)} width="20" height="20" alt="" />{product.platform}<span>·</span>{product.status[lang]}</div>
         <h1>{product.name}</h1>
-        <p>{product.description[lang]}</p>
+        <p>{(product.overview ?? product.description)[lang]}</p>
         <div class="actions">
           <a class="button primary" href={product.download ?? product.install ?? product.url}>{product.download ? (ru ? 'Скачать для Windows' : 'Download for Windows') : product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.download || product.install ? 'download' : 'external'} /></a>
           {(product.install || product.download) && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
@@ -29,7 +31,9 @@ const title = {
           {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
         </div>
       </div>
-      <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />
+      {product.cover ? <div class="product-art" data-screenshot-tilt>
+        <img src={asset(`media/${product.cover.file}`)} width={product.cover.width} height={product.cover.height} alt={product.cover.caption[lang]} data-tilt-surface />
+      </div> : <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />}
     </div>
   </header>
   <div class="wrap content-stack product-content">
@@ -37,6 +41,19 @@ const title = {
       <h2>{ru ? 'Возможности' : 'Features'}</h2>
       <div class="feature-grid">{product.features.map(item => <article><h3>{item.title[lang]}</h3><p>{item.text[lang]}</p></article>)}</div>
     </section>
+    {product.screens?.length && <section class="gallery-section">
+      <h2>{ru ? 'Интерфейс' : 'Interface'}</h2>
+      <p>{ru ? 'Демонстрационные скриншоты версии 2.3.' : 'Demo screenshots from version 2.3.'}</p>
+      <div class="screens-grid">{product.screens.map(item => <figure>
+        <a href={asset(`media/${item.file}`)} aria-label={item.caption[lang]} data-screenshot-tilt data-image-link>
+          <img src={asset(`media/${item.file}`)} width={item.width} height={item.height} alt={item.caption[lang]} loading="lazy" decoding="async" data-tilt-surface />
+        </a><figcaption>{item.caption[lang]}</figcaption>
+      </figure>)}</div>
+    </section>}
+    {product.requirements && <section class="docs-section">
+      <h2>{ru ? 'Системные требования' : 'System requirements'}</h2>
+      <p>{product.requirements[lang]}</p>
+    </section>}
     {product.install && <section class="docs-section">
       <h2>{ru ? 'Публикация приложений' : 'Publishing apps'}</h2>
       <div class="actions">
@@ -50,6 +67,7 @@ const title = {
       <ul class="download-list"><li><a href={product.url}>{product.action[lang]} <Icon name="external" /></a></li><li><a href={product.releases}>{ru ? 'История релизов GitHub' : 'GitHub release history'} <Icon name="external" /></a></li></ul>
     </section>}
   </div>
+  {product.screens?.length && <><ImageViewer {lang} /><ScreenshotTilt /></>}
 </Site>
 <style>
   .store-art { justify-self: center; width: min(45vw, 240px); height: auto; }

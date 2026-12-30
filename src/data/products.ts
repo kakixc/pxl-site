@@ -169,11 +169,21 @@ export const clips = {
   url: 'https://clips.thepxl.xyz/',
   action: tr('Официальный сайт', 'Official website'),
   description: tr('Локальная студия нарезки стримов и монтажа вертикальных клипов 9:16 для Windows.', 'A local Windows studio for cutting streams and editing vertical 9:16 clips.'),
+  overview: tr('PXL Clips ищет удачные моменты в записях стримов по речи, звуку, движению и чату. Уточните границы в редакторе, разместите вебкамеру и геймплей в кадре 9:16, добавьте субтитры и экспортируйте MP4. Основной сценарий работает локально, облачные сервисы можно подключить по желанию.', 'PXL Clips finds highlights in stream recordings using speech, audio, motion and chat. Fine-tune the cuts, lay out the webcam and gameplay in a 9:16 frame, add subtitles and export an MP4. The core workflow runs locally, with optional cloud services.'),
   status: clipsRelease.version ? tr(clipsRelease.version, clipsRelease.version) : tr('Версия на сайте', 'Version on official site'),
   download: clipsRelease.url ?? undefined,
+  cover: screen('clips-studio-preview.webp', 1440, 1000, 'Библиотека клипов PXL Clips', 'The PXL Clips library'),
+  screens: [
+    screen('clips-shot-overview.webp', 1440, 900, 'Обзор записей и клипов', 'Recordings and clips overview'),
+    screen('clips-shot-series.webp', 1440, 980, 'Клипы, сгруппированные в серии', 'Clips grouped into series'),
+    screen('clips-shot-editor.webp', 1440, 940, 'Редактор границ с дорожками звука и чата', 'Trim editor with audio and chat tracks'),
+  ],
+  requirements: tr('Windows 10 или 11, x64. Интерфейс использует WebView2.', 'Windows 10 or 11, x64. The interface uses WebView2.'),
   features: [
     feature('Поиск ярких моментов', 'Highlight detection', 'Находит моменты по речи, звуку, движению и чату.', 'Find highlights using speech, audio, motion and chat.'),
     feature('Вертикальный монтаж', 'Vertical editing', 'Нарезает длинные записи и помогает собрать клипы в формате 9:16.', 'Split long recordings and edit them into 9:16 clips.'),
+    feature('Вебкамера и пресеты', 'Webcam and presets', 'Находит вебкамеру и предлагает готовые компоновки для геймплея и лица.', 'Detect the webcam and choose layouts for gameplay and facecam.'),
+    feature('Субтитры и экспорт', 'Subtitles and export', 'Расшифровывает речь, добавляет субтитры и передаёт готовые клипы на телефон по локальной сети.', 'Transcribe speech, add subtitles and transfer finished clips to a phone over the local network.'),
   ],
 };
 
@@ -191,6 +201,10 @@ type ExternalProject = {
   install?: string;
   source?: string;
   releases?: string;
+  overview?: Localized;
+  cover?: Screen;
+  screens?: Screen[];
+  requirements?: Localized;
 };
 
 export const externalProjects: ExternalProject[] = [...storeProjects, clips];
