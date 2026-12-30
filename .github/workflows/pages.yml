@@ -31,6 +31,8 @@ jobs:
         run: npm run content:update
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Refresh PXL Clips release
+        run: node scripts/update-clips.mjs
       - run: npm run check
       - run: npm run build
       - run: npm run verify

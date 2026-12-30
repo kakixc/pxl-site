@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" style="color:#ffffff"><rect x="3" y="3" width="122" height="122" rx="28" fill="#17181B"/><rect x="3.6" y="3.6" width="120.8" height="120.8" rx="27.4" fill="none" stroke="#363940" stroke-width="1.2"/><g transform="translate(10 10) scale(.84375)"><g fill="currentColor">
+  <g stroke="currentColor" fill="none" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="31" cy="40" r="13"/>
+    <path d="M41.5 48.5 59 64"/>
+    <circle cx="31" cy="88" r="13"/>
+    <path d="M41.5 79.5 59 64"/>
+  </g>
+  <path id="blade" d="M68 55.5 99 30 Q104 26 109.5 26.5 Q112.5 26.8 110.6 30.3 L107 36 Q105 39.2 101.8 42 L79 62.2 Q77.5 63.5 75.6 62.5 L68.6 58.6 Q66.8 57.5 68 55.5Z"/>
+  <use href="#blade" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#blade" transform="translate(0 128) scale(1 -1)"/>
+</g></g></svg>

@@ -1,15 +1,20 @@
 ---
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
-import { storeProjects, type Locale } from '../data/products';
+import { externalProjects, type Locale } from '../data/products';
 import { asset, page } from '../data/site';
 import { storeUrl } from '../data/store';
 const { lang, id } = Astro.props as { lang: Locale; id: string };
-const product = storeProjects.find(item => item.id === id);
+const product = externalProjects.find(item => item.id === id);
 if (!product) throw new Error(`Unknown store product ${id}`);
 const ru = lang === 'ru';
+const title = {
+  store: ru ? 'PXL Store — каталог приложений' : 'PXL Store — app catalog',
+  music: ru ? 'PXL Music — музыкальный плеер' : 'PXL Music — music player',
+  clips: ru ? 'PXL Clips — нарезка стримов' : 'PXL Clips — stream clip editor',
+}[id] ?? product.name;
 ---
-<Site {lang} route={`products/${id}`} title={id === 'store' ? (ru ? 'PXL Store — каталог приложений' : 'PXL Store — app catalog') : (ru ? 'PXL Music — музыкальный плеер' : 'PXL Music — music player')} description={product.description[lang]}>
+<Site {lang} route={`products/${id}`} {title} description={product.description[lang]}>
   <header class="product-intro">
     <div class="wrap product-hero">
       <div>
@@ -18,8 +23,8 @@ const ru = lang === 'ru';
         <h1>{product.name}</h1>
         <p>{product.description[lang]}</p>
         <div class="actions">
-          <a class="button primary" href={product.install ?? product.url}>{product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.install ? 'download' : 'external'} /></a>
-          {product.install && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
+          <a class="button primary" href={product.download ?? product.install ?? product.url}>{product.download ? (ru ? 'Скачать для Windows' : 'Download for Windows') : product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.download || product.install ? 'download' : 'external'} /></a>
+          {(product.install || product.download) && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
           {product.install && <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>}
           {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
         </div>

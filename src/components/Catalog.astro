@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import StoreProjectRow from './StoreProjectRow.astro';
 import { preferredDownload, releaseDownloads } from '../data/downloads';
-import { catalog, productIds, products, service, storeProjects, type Locale } from '../data/products';
+import { catalog, productIds, products, service, externalProjects, type Locale } from '../data/products';
 import { asset, channelLabel, latest, page, productVersion } from '../data/site';
 import { storeAppUrl } from '../data/store';
 import { labs, labRoute, storeProductIds } from '../data/labs';
@@ -28,7 +28,7 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
   <section class="catalog-group" aria-labelledby="published-title" data-catalog-group>
     <h2 id="published-title">{ru ? 'Доступно' : 'Available'}</h2>
     <div class="project-list">
-      {storeProjects.filter(product => product.id === "store").map(product => <StoreProjectRow {product} {lang} />)}
+      {externalProjects.filter(product => product.id === "store").map(product => <StoreProjectRow {product} {lang} />)}
       {productIds.map(id => {
         const product = products[id];
         const release = latest(id);
@@ -57,7 +57,7 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
           </div>
         </article>;
       })}
-      {storeProjects.filter(product => product.id !== "store").map(product => <StoreProjectRow {product} {lang} />)}
+      {externalProjects.filter(product => product.id !== "store").map(product => <StoreProjectRow {product} {lang} />)}
       {storeProductIds.map(id => {
         const app = labs[id];
         return <article class="project-row" data-project={`${app.name} ${app.description?.[lang] ?? ''} ${app.platforms.join(' ')}`} data-project-platforms={app.platforms.join(',')}>

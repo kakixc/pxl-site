@@ -1,4 +1,5 @@
 import repositories from './repositories.json';
+import clipsSnapshot from './clips-release.json';
 import { storeAppUrl, storeUrl, storeVersion } from './store';
 
 export const locales = ['ru', 'en'] as const;
@@ -161,6 +162,38 @@ export const storeProjects = [
     ],
   },
 ];
+
+const clipsRelease: { version: string | null; url: string | null } = clipsSnapshot;
+export const clips = {
+  id: 'clips', name: 'PXL Clips', icon: 'clips-logo.svg', platform: 'Windows',
+  url: 'https://clips.thepxl.xyz/',
+  action: tr('Официальный сайт', 'Official website'),
+  description: tr('Локальная студия нарезки стримов и монтажа вертикальных клипов 9:16 для Windows.', 'A local Windows studio for cutting streams and editing vertical 9:16 clips.'),
+  status: clipsRelease.version ? tr(clipsRelease.version, clipsRelease.version) : tr('Версия на сайте', 'Version on official site'),
+  download: clipsRelease.url ?? undefined,
+  features: [
+    feature('Поиск ярких моментов', 'Highlight detection', 'Находит моменты по речи, звуку, движению и чату.', 'Find highlights using speech, audio, motion and chat.'),
+    feature('Вертикальный монтаж', 'Vertical editing', 'Нарезает длинные записи и помогает собрать клипы в формате 9:16.', 'Split long recordings and edit them into 9:16 clips.'),
+  ],
+};
+
+type ExternalProject = {
+  id: string;
+  name: string;
+  icon: string;
+  platform: string;
+  url: string;
+  action: Localized;
+  description: Localized;
+  status: Localized;
+  features: Product['features'];
+  download?: string;
+  install?: string;
+  source?: string;
+  releases?: string;
+};
+
+export const externalProjects: ExternalProject[] = [...storeProjects, clips];
 
 export const catalog: { id: string; name: Localized; items: CatalogItem[] }[] = [
   { id: 'closed-testing', name: tr('Закрытая бета', 'Closed beta'), items: [
