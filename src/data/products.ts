@@ -172,7 +172,6 @@ export const clips = {
   overview: tr('PXL Clips ищет удачные моменты в записях стримов по речи, звуку, движению и чату. Уточните границы в редакторе, разместите вебкамеру и геймплей в кадре 9:16, добавьте субтитры и экспортируйте MP4. Основной сценарий работает локально, облачные сервисы можно подключить по желанию.', 'PXL Clips finds highlights in stream recordings using speech, audio, motion and chat. Fine-tune the cuts, lay out the webcam and gameplay in a 9:16 frame, add subtitles and export an MP4. The core workflow runs locally, with optional cloud services.'),
   status: clipsRelease.version ? tr(clipsRelease.version, clipsRelease.version) : tr('Версия на сайте', 'Version on official site'),
   download: clipsRelease.url ?? undefined,
-  cover: screen('clips-studio-preview.webp', 1440, 1000, 'Библиотека клипов PXL Clips', 'The PXL Clips library'),
   screens: [
     screen('clips-shot-overview.webp', 1440, 900, 'Обзор записей и клипов', 'Recordings and clips overview'),
     screen('clips-shot-series.webp', 1440, 980, 'Клипы, сгруппированные в серии', 'Clips grouped into series'),
@@ -202,7 +201,6 @@ type ExternalProject = {
   source?: string;
   releases?: string;
   overview?: Localized;
-  cover?: Screen;
   screens?: Screen[];
   requirements?: Localized;
 };

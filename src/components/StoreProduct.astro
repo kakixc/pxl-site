@@ -31,9 +31,7 @@ const title = {
           {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
         </div>
       </div>
-      {product.cover ? <div class="product-art" data-screenshot-tilt>
-        <img src={asset(`media/${product.cover.file}`)} width={product.cover.width} height={product.cover.height} alt={product.cover.caption[lang]} data-tilt-surface />
-      </div> : <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />}
+      <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />
     </div>
   </header>
   <div class="wrap content-stack product-content">
