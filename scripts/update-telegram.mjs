@@ -1,5 +1,5 @@
 
-import { rename, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 
 const snapshot = new URL('../src/data/telegram.json', import.meta.url);
 const temporary = new URL('../src/data/telegram.' + process.pid + '.tmp', import.meta.url);
@@ -42,8 +42,15 @@ try {
     subscribers: Number(subscriberText.replace(/\s/g, '')),
     post: { id: latest.id, date: new Date(latest.date).toISOString(), title, excerpt },
   };
-  await writeFile(temporary, JSON.stringify(data, null, 2) + '\n');
-  await rename(temporary, snapshot);
+  const json = JSON.stringify(data, null, 2) + '\n';
+  const previous = await readFile(snapshot, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  });
+  if (previous.replaceAll('\r\n', '\n') !== json) {
+    await writeFile(temporary, json);
+    await rename(temporary, snapshot);
+  }
   console.log('Telegram snapshot updated from @pxl_serv. Post ' + latest.id);
 } catch (error) {
   console.error('Telegram refresh failed. The previous snapshot was preserved. ' + error.message);

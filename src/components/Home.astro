@@ -28,7 +28,11 @@ const newsTitle = telegram.post.title || (ru ? 'Последняя публик�
         <PixelBand />
         <h1>{ru ? 'Делаю приложения.' : 'I make apps.'} <span>{ru ? 'Иногда даже заканчиваю.' : 'Sometimes I even finish them.'}</span></h1>
         <p class="hero-intro">{ru ? 'Собрал лаунчер для Minecraft, VPN-клиент для Android и утилиту, которая подсказывает ИИ, когда я за компом.' : 'I built a Minecraft launcher, a VPN client for Android and a little tool that tells AI agents when I’m at my desk.'}</p>
-        <div class="actions"><a class="button primary" href={page(lang, 'products')}>{ru ? 'Все проекты' : 'All projects'} <Icon name="arrow" /></a><a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a></div>
+        <div class="actions">
+          <a class="button primary" href={page(lang, 'products')}>{ru ? 'Все проекты' : 'All projects'} <Icon name="arrow" /></a>
+          <a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a>
+          <a class="button secondary" href={contacts.telegram}><Icon name="send" /> Telegram</a>
+        </div>
       </div>
       <div class="desk">
         <div class="hero-stage" role="group" aria-label={ru ? 'Окна приложений' : 'App windows'}>
