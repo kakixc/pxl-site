@@ -535,7 +535,8 @@ summary::-webkit-details-marker { display: none; }
 .tile-accent { position: relative; }
 @media (prefers-reduced-motion: reduce) { .tile, .footer-widget, .index-link { transition: none; } }
 
-/* Bitmap lettering for counters and time. */
+/* Pixel headings and figures from the original homepage. */
+.home-content :is(.section-head h2, .catalog-module h3),
 .bento .big, .footer-version, .local-time {
   font-family: Atai, Golos, system-ui, sans-serif;
   font-weight: 700;
@@ -601,7 +602,7 @@ summary::-webkit-details-marker { display: none; }
 .tile-stack h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .tile-stack small { font-size: .8rem; color: var(--muted); font-weight: 400; }
 .tile-stack .stack-ver { font-family: inherit; font-variant-numeric: tabular-nums; }
-.home-content .section-head h2, .content-stack h2, .catalog-module h3 { font-weight: 550; letter-spacing: -.025em; }
+.content-stack h2 { font-weight: 550; letter-spacing: -.025em; }
 .button:focus-visible, .index-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
 @media (max-width: 900px) {
   .store-feature { grid-template-columns: 1fr; padding: 28px 24px 0; }
@@ -627,19 +628,4 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .stage-work:not([hidden]) { animation: open-window 220ms cubic-bezier(.22, 1, .36, 1); }
   @keyframes open-window { from { opacity: .25; transform: translate(-50%, calc(-50% + 6px)); } }
-}
-
-/* Keep the small action labels in Golos. */
-main :is(.hero-copy, .page-intro, .product-hero, .not-found) h1,
-main :is(.section-head, .content-stack, .catalog-group) h2,
-.home-content .catalog-module h3, .store-feature .index-name, .tile-stack .stack-ver {
-  font-family: Atai, Golos, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.12;
-}
-.hero-copy h1 { font-size: clamp(2rem, 3.8vw, 3.4rem); }
-@media (max-width: 740px) {
-  .hero-copy h1 { font-size: clamp(1.65rem, 8vw, 3rem); }
-  .page-intro h1, .product-hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
 }
