@@ -1,0 +1,32 @@
+---
+import { asset } from '../data/site';
+import type { Locale } from '../data/products';
+const { lang } = Astro.props as { lang: Locale };
+---
+<div class="store-screens">
+  <img src={asset('media/store-light.webp')} alt="" width="640" height="1422" loading="lazy" />
+  <img src={asset('media/store-dark.webp')} alt={lang === 'ru' ? 'Каталог PXL Store с NeonTok и Дневником НСО' : 'PXL Store catalog with NeonTok and PXL Diary'} width="640" height="1422" />
+</div>
+<style>
+  .store-screens {
+    position: relative;
+    width: min(100%, 560px);
+    justify-self: center;
+    aspect-ratio: 1.52;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  img {
+    position: absolute;
+    top: 4%;
+    left: 6%;
+    width: 52%;
+    height: auto;
+    border-radius: 6cqw;
+    border: 1cqw solid #34343e;
+    box-shadow: 0 12px 32px #0003;
+    rotate: -6deg;
+  }
+  img + img { left: 42%; top: 15%; rotate: 5deg; }
+  :global(.store-hero) .store-screens { aspect-ratio: 1.16; }
+</style>

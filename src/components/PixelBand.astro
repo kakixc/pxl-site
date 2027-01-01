@@ -34,10 +34,9 @@
     const layout = () => {
       w = canvas.clientWidth;
       dpr = Math.min(devicePixelRatio || 1, 2);
-      cell = Math.max(12, Math.min(13, Math.floor(w / 46)));
+      cell = 6;
       cols = Math.floor(w / cell);
-      const scale = cols >= 38 ? 2 : 1;
-      const gw = 17 * scale, gh = 7 * scale;
+      const gw = 17, gh = 7;
       rows = gh + 4;
       x0 = (w - cols * cell) / 2;
       const h = rows * cell;
@@ -45,15 +44,13 @@
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = cols * rows;
-      // Keep the archive's sweep timing while using the compact pixel grid.
-      const originalCell = Math.max(12, Math.min(19, Math.floor(w / 46)));
-      revealSweep = Math.max(0, Math.floor(w / originalCell) - 1) * 26;
+      revealSweep = 220;
       revealDelays = Float32Array.from({ length: n }, (_, i) =>
         (i % cols) * revealSweep / Math.max(1, cols - 1) + Math.random() * revealScatter);
       on = new Uint8Array(n); heat = new Float32Array(n); px = new Float32Array(n); py = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
-      const ox = Math.floor((cols - gw) / 2), oy = Math.floor((rows - gh) / 2);
+      const ox = 0, oy = Math.floor((rows - gh) / 2);
       for (let r = 0; r < gh; r++) for (let c = 0; c < gw; c++) {
-        if (bitmap[Math.floor(r / scale)][Math.floor(c / scale)] === '1') on[(oy + r) * cols + ox + c] = 1;
+        if (bitmap[r][c] === '1') on[(oy + r) * cols + ox + c] = 1;
       }
       colors(); draw(performance.now());
     };
@@ -106,6 +103,13 @@
     new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
     if (!still) {
+      const ripple = () => {
+        ripples.push({ x: 0, y: rows * cell / 2, t: performance.now() });
+        repaint(1200);
+      };
+      const stage = document.querySelector('.hero-stage');
+      stage?.addEventListener('pxl-select', ripple);
+      stage?.addEventListener('pxl-drag', ripple);
       repaint(revealSweep + revealScatter + revealGrow);
       const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       band.addEventListener('pointermove', e => { [mx, my] = local(e); repaint(300); });

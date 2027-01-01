@@ -1,4 +1,5 @@
 ---
+import StoreScreens from './StoreScreens.astro';
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
 import ImageViewer from './ImageViewer.astro';
@@ -18,7 +19,7 @@ const title = {
 ---
 <Site {lang} route={`products/${id}`} {title} description={product.description[lang]}>
   <header class="product-intro">
-    <div class="wrap product-hero">
+    <div class:list={['wrap','product-hero',{'store-hero': id === 'store'}]}>
       <div>
         <a href={page(lang, 'products')} class="breadcrumb"><Icon name="back" />{ru ? 'Все продукты' : 'All products'}</a>
         <div class="product-label"><img src={asset(`media/${product.icon}`)} width="20" height="20" alt="" />{product.platform}<span>·</span>{product.status[lang]}</div>
@@ -27,11 +28,10 @@ const title = {
         <div class="actions">
           <a class="button primary" href={product.download ?? product.install ?? product.url}>{product.download ? (ru ? 'Скачать для Windows' : 'Download for Windows') : product.install ? (ru ? 'Установить PXL Store' : 'Install PXL Store') : product.action[lang]} <Icon name={product.download || product.install ? 'download' : 'external'} /></a>
           {(product.install || product.download) && <a class="button secondary" href={product.url}>{product.action[lang]} <Icon name="external" /></a>}
-          {product.install && <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>}
           {product.source && <a class="button secondary" href={product.source}>{ru ? 'Исходный код' : 'Source code'} <Icon name="external" /></a>}
         </div>
       </div>
-      <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />
+      {id === 'store' ? <StoreScreens {lang} /> : <img class="store-art" src={asset(`media/${product.icon}`)} width="240" height="240" alt={product.name} />}
     </div>
   </header>
   <div class="wrap content-stack product-content">
@@ -55,6 +55,7 @@ const title = {
     {product.install && <section class="docs-section">
       <h2>{ru ? 'Публикация приложений' : 'Publishing apps'}</h2>
       <div class="actions">
+        <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>
         <a class="button secondary" href={storeUrl('/account')}>{ru ? 'Кабинет издателя' : 'Publisher dashboard'} <Icon name="external" /></a>
         <a class="button secondary" href={storeUrl('/docs/agent')}>{ru ? 'Подключить AI-агента' : 'Connect an AI agent'} <Icon name="external" /></a>
         <a class="button secondary" href={storeUrl('/docs/skills/pxl-store/SKILL.md')}>SKILL.md <Icon name="download" /></a>

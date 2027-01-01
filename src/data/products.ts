@@ -134,7 +134,7 @@ export const service: CatalogItem = { name: 'PXLNET', icon: 'pxlnet-icon.webp', 
 export const storeProjects = [
   {
     id: 'store', name: 'PXL Store', icon: 'store-logo.svg', platform: 'Android',
-    description: tr('Каталог Android-приложений и прошивок PXL с веб-кабинетом издателя и API публикации.', 'A catalog of PXL Android apps and firmware with a web publisher dashboard and publishing API.'),
+    description: tr('Скачивай приложения для Android и прошивки PXL. Свои приложения можно опубликовать через сайт или API.', 'Download Android apps and PXL firmware. Publish your own apps through the website or API.'),
     url: storeUrl('/store'),
     action: tr('Открыть каталог', 'Open catalog'),
     status: tr(storeVersion + ' · Каталог приложений', storeVersion + ' · App catalog'),

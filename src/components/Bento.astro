@@ -9,7 +9,7 @@ const accents = [['violet', '#8177f5', ru ? 'сиреневый' : 'violet'], ['
 ---
 <section class="wrap bento" aria-label={ru ? 'Коротко о PXL' : 'PXL at a glance'}>
   <article class="tile tile-stack">
-    <h2>{ru ? 'Стек проектов' : 'Project stack'}</h2>
+    <h2>{ru ? 'Версии приложений' : 'App versions'} <small>{ru ? 'Релизов' : 'Releases'}</small></h2>
     <ul>
       {productIds.map(id => {
         const release = latest(id);
@@ -33,7 +33,7 @@ const accents = [['violet', '#8177f5', ru ? 'сиреневый' : 'violet'], ['
   </article>
   <article class="tile tile-accent">
     <h2>{ru ? 'Цвет сайта' : 'Site colour'}</h2>
-    <p>{ru ? 'выбери — запомню' : 'pick one, it sticks'}</p>
+    <p>{ru ? 'Я запомню твой выбор в этом браузере' : 'I’ll remember your choice in this browser'}</p>
     <div class="swatches" role="group" aria-label={ru ? 'Цвет акцента' : 'Accent colour'}>
       {accents.map(([id, color, label]) => <button type="button" data-accent-set={id} style={`--swatch:${color}`} aria-pressed={id === 'violet'} aria-label={label} title={label}></button>)}
     </div>

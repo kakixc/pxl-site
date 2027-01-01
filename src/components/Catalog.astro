@@ -158,8 +158,8 @@ const downloadLabel = ru ? 'Скачать' : 'Download';
   .catalog-controls, .catalog-platforms { display: flex; flex-wrap: wrap; gap: .55rem; }
   .catalog-controls input { width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
   .catalog-controls input::placeholder { color: var(--muted); }
-  .catalog-platforms button { min-height: 40px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
-  .catalog-platforms button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .catalog-platforms button { min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+  .catalog-platforms button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); font-weight: 600; }
   .catalog-empty { color: var(--muted); }
   .catalog :global(.project-downloads) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; margin-top: .35rem; }
   .catalog :global(.project-downloads a) { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font-size: .88rem; font-weight: 650; }

@@ -12,20 +12,20 @@ import { storeVersion } from '../data/store';
 const { lang, route } = Astro.props as { lang: Locale; route: (typeof sections)[number] };
 const ru = lang === 'ru';
 const copy = {
-  products: ru ? ['Всё, что я наделал', 'Приложения, сервисы и недоделки — каждый на своей стадии «ну почти готово».'] : ['Everything I’ve made', 'Apps, services and works in progress, each at its own stage of “almost done”.'],
+  products: ru ? ['Проекты PXL', 'Выбери платформу или найди приложение по названию.'] : ['PXL projects', 'Pick a platform or search by name.'],
   releases: ru ? ['Что нового', 'Обновления PXL Store, экспериментальные сборки Labs и публичные релизы GitHub.'] : ['What’s new', 'PXL Store updates, experimental Labs builds and public GitHub releases.'],
   about: ru ? ['Привет, я PXL', 'Меня зовут kakixc, а PXL — название всей этой пиксельной затеи.'] : ['Hi, I’m PXL', 'I’m kakixc, and PXL is the name of this whole pixel-shaped adventure.'],
   support: ru ? ['Что-то сломалось?', 'Напиши мне, разберёмся. С подробностями я чиню быстрее.'] : ['Something broke?', 'Message me and we’ll sort it out. Details help me fix things faster.'],
   privacy: ru ? ['Приватность', 'Коротко: слежки нет. Подробно — ниже.'] : ['Privacy', 'Short version: no tracking. Long version below.'],
 };
 const stickers = {
-  products: ru ? 'Hello world!' : 'Hello world!', releases: ru ? 'git push' : 'git push',
+  products: '', releases: 'git push',
   about: ru ? '~$ whoami' : '~$ whoami', support: ru ? 'ping' : 'ping', privacy: ru ? '404: trackers not found' : '404: trackers not found',
 };
 const [title, description] = copy[route];
 ---
 <Site {lang} {route} {title} {description}>
-  <header class="page-intro" data-spotlight><div class="wrap"><span class="sticker" aria-hidden="true">{stickers[route]}</span><h1>{title}</h1><p>{description}</p></div></header>
+  <header class="page-intro" data-spotlight><div class="wrap">{stickers[route] && <span class="sticker" aria-hidden="true">{stickers[route]}</span>}<h1>{title}</h1><p>{description}</p></div></header>
   {route === 'products' && <Catalog {lang} />}
   {route === 'releases' && <div class="wrap content-stack release-page">
     <section>

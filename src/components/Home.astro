@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
 import PixelBand from './PixelBand.astro';
+import StoreScreens from './StoreScreens.astro';
 import Bento from './Bento.astro';
 import { contacts, featured, products, type Locale } from '../data/products';
 import telegram from '../data/telegram.json';
@@ -10,10 +11,10 @@ import { storeUrl, storeVersion } from '../data/store';
 
 const { lang } = Astro.props as { lang: Locale };
 const ru = lang === 'ru';
-const title = ru ? 'Простые цифровые сервисы' : 'Simple digital services';
+const title = ru ? 'Приложения для Android, Windows и Linux' : 'Apps for Android, Windows and Linux';
 const description = ru
-  ? 'PXL — независимые приложения для Android, Windows и Linux. Откройте каталог PXL Store, инструменты издателя и экспериментальные сборки PXL Labs.'
-  : 'PXL makes independent apps for Android, Windows, and Linux. Explore the PXL Store catalog, publisher tools, and preview builds from PXL Labs.';
+  ? 'Мои приложения для Android, Windows и Linux. Здесь можно скачать сборку, посмотреть историю версий или заглянуть в PXL Labs.'
+  : 'My apps for Android, Windows and Linux. Download a build, check the release notes or see what I’m working on in PXL Labs.';
 const platform = { connect: 'Android', cone: 'Minecraft', presence: 'Windows' } as const;
 const updates = [...featured, 'weather' as const].map(id => ({ id, ...latest(id) })).sort((a, b) => b.date.localeCompare(a.date));
 const subscribers = telegram.subscribers;
@@ -22,26 +23,33 @@ const newsTitle = telegram.post.title || (ru ? 'Последняя публик�
 ---
 <Site {lang} {title} {description}>
   <section class="home-hero">
-    <div class="wrap"><PixelBand /></div>
     <div class="wrap home-grid">
       <div class="hero-copy">
-        <h1>{ru ? 'Делаю приложения. Иногда даже заканчиваю.' : 'I make apps. Sometimes I even finish them.'}</h1>
-        <p class="hero-intro">{ru ? 'Про VPN, Minecraft и ИИ-агентов, которым надо знать, когда я за компом. Тащи окна, тыкай в пиксели — тут можно.' : 'VPNs, Minecraft and AI agents that need to know when I’m at my desk. Drag the windows, poke the pixels — it’s allowed.'}</p>
-        <div class="actions"><a class="button primary" href={page(lang, 'products')}>{ru ? 'Что я наделал' : 'See everything'} <Icon name="arrow" /></a><a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a><a class="button secondary" href={contacts.telegram}><Icon name="send" /> Telegram</a></div>
+        <PixelBand />
+        <h1>{ru ? 'Делаю приложения.' : 'I make apps.'} <span>{ru ? 'Иногда даже заканчиваю.' : 'Sometimes I even finish them.'}</span></h1>
+        <p class="hero-intro">{ru ? 'Собрал лаунчер для Minecraft, VPN-клиент для Android и утилиту, которая подсказывает ИИ, когда я за компом.' : 'I built a Minecraft launcher, a VPN client for Android and a little tool that tells AI agents when I’m at my desk.'}</p>
+        <div class="actions"><a class="button primary" href={page(lang, 'products')}>{ru ? 'Все проекты' : 'All projects'} <Icon name="arrow" /></a><a class="button secondary" href={contacts.github}><Icon name="github" /> GitHub</a></div>
       </div>
-      <div class="hero-stage" aria-label={ru ? 'Интерфейсы трёх приложений PXL' : 'Three PXL app interfaces'}>
-        <div class="stage-grid" aria-hidden="true"></div>
-        <div class="stage-cross a" aria-hidden="true"></div><div class="stage-cross b" aria-hidden="true"></div>
-        <a class="stage-work stage-cone" href={page(lang, 'products/cone')} data-preview="cone" aria-label="PXL Cone Launcher">
-          <img src={asset('media/cone-home.webp')} srcset={`${asset('media/cone-home-768.webp')} 768w, ${asset('media/cone-home.webp')} 1440w`} sizes="(max-width: 740px) min(68vw, 378px), min(39vw, 490px)" fetchpriority="high" width="1440" height="957" alt="" decoding="async" />
-        </a>
-        <a class="stage-work stage-presence" href={page(lang, 'products/presence')} data-preview="presence" aria-label="PXL Presence">
-          <img src={asset('media/presence-home.webp')} width="956" height="698" alt="" decoding="async" />
-        </a>
-        <a class="stage-work stage-connect" href={page(lang, 'products/connect')} data-preview="connect" aria-label="PXLNET Connect">
-          <img src={asset('media/connect-home.webp')} width="640" height="1332" alt="" decoding="async" />
-        </a>
-        <div class="stage-caption" aria-hidden="true">{featured.map(id => <span class={id}>{products[id].name} / {version(latest(id))}</span>)}</div>
+      <div class="desk">
+        <div class="hero-stage" role="group" aria-label={ru ? 'Окна приложений' : 'App windows'}>
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-cross a" aria-hidden="true"></div><div class="stage-cross b" aria-hidden="true"></div>
+          <a class="stage-work stage-cone" href={page(lang, 'products/cone')} data-preview="cone" aria-label="PXL Cone Launcher">
+            <img src={asset('media/cone-home.webp')} srcset={`${asset('media/cone-home-768.webp')} 768w, ${asset('media/cone-home.webp')} 1440w`} sizes="(max-width: 740px) 90vw, min(49vw, 630px)" fetchpriority="high" width="1440" height="957" alt="" decoding="async" />
+          </a>
+          <a hidden class="stage-work stage-presence" href={page(lang, 'products/presence')} data-preview="presence" aria-label="PXL Presence">
+            <img src={asset('media/presence-home.webp')} width="956" height="698" alt="" decoding="async" />
+          </a>
+          <a hidden class="stage-work stage-connect" href={page(lang, 'products/connect')} data-preview="connect" aria-label="PXLNET Connect">
+            <img src={asset('media/connect-home.webp')} width="640" height="1332" alt="" decoding="async" />
+          </a>
+        </div>
+        <div class="window-switch" hidden role="group" aria-label={ru ? 'Выбрать окно' : 'Choose a window'}>
+          {(['cone','connect','presence'] as const).map(id => <button type="button" data-window={id} aria-pressed={id === 'cone'}>
+            <img src={asset(`media/${products[id].icon}`)} width="20" height="20" alt="" />
+            {id === 'cone' ? 'Cone' : id === 'connect' ? 'Connect' : 'Presence'}
+          </button>)}
+        </div>
       </div>
     </div>
     <div class="wrap hero-index">
@@ -49,17 +57,20 @@ const newsTitle = telegram.post.title || (ru ? 'Последняя публик�
     </div>
   </section>
   <section class="wrap home-content" aria-labelledby="home-store-title">
-    <div class="catalog-module">
-      <a class="index-link" href={page(lang, 'products/store')}>
-        <span class="index-icon"><img src={asset('media/store-logo.svg')} width="31" height="31" alt="" /></span>
-        <span class="index-copy"><h2 class="index-name" id="home-store-title">PXL Store</h2><span class="index-platform">Android · {storeVersion}</span></span>
-        <Icon name="arrow" />
-      </a>
-      <p>{ru ? 'Каталог Android-приложений, веб-кабинет издателя и инструменты публикации.' : 'An Android app catalog, web publisher dashboard and publishing tools.'}</p>
-      <div class="actions">
-        <a class="button primary" href={storeUrl('/store')}>{ru ? 'Открыть каталог' : 'Open catalog'} <Icon name="external" /></a>
-        <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>
+    <div class="catalog-module store-feature">
+      <div>
+        <a class="index-link" href={page(lang, 'products/store')}>
+          <span class="index-icon"><img src={asset('media/store-logo.svg')} width="31" height="31" alt="" /></span>
+          <span class="index-copy"><h2 class="index-name" id="home-store-title">PXL Store</h2><span class="index-platform">Android · {storeVersion}</span></span>
+          <Icon name="arrow" />
+        </a>
+        <p>{ru ? 'Здесь я выкладываю приложения для Android и прошивки. Если хочешь добавить своё приложение, загляни в документацию.' : 'I publish my Android apps and firmware here. Want to list your own app? Start with the developer docs.'}</p>
+        <div class="actions">
+          <a class="button primary" href={storeUrl('/store')}>{ru ? 'Открыть каталог' : 'Open catalog'} <Icon name="external" /></a>
+          <a class="button secondary" href={storeUrl('/docs')}>{ru ? 'Для разработчиков' : 'For developers'} <Icon name="external" /></a>
+        </div>
       </div>
+      <StoreScreens {lang} />
     </div>
   </section>
   <Bento {lang} />
@@ -110,31 +121,60 @@ const newsTitle = telegram.post.title || (ru ? 'Последняя публик�
       });
     }
     const stage = document.querySelector<HTMLElement>('.hero-stage');
-    let top = 10;
-    stage?.querySelectorAll<HTMLElement>('.stage-work').forEach(el => {
-      const pos = { x: 0, y: 0 };
-      let id = -1, sx = 0, sy = 0, bx = 0, by = 0, moved = false;
-      el.draggable = false;
-      el.querySelector('img')?.setAttribute('draggable', 'false');
-      el.addEventListener('pointerdown', event => {
-        if (event.button !== 0) return;
-        id = event.pointerId; sx = event.clientX; sy = event.clientY; bx = pos.x; by = pos.y; moved = false;
-        el.style.zIndex = String(++top);
-        el.setPointerCapture(id);
+    const controls = document.querySelector<HTMLElement>('.window-switch');
+    if (stage && controls) {
+      const windows = stage.querySelectorAll<HTMLElement>('.stage-work');
+      controls.hidden = false;
+      const buttons = Array.from(controls.querySelectorAll('button'));
+      const select = (name: string) => {
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.window === name));
+        for (const win of windows) {
+          win.hidden = win.dataset.preview !== name;
+          win.style.removeProperty('translate');
+        }
+        stage.dispatchEvent(new Event('pxl-select'));
+      };
+      for (const button of buttons) {
+        button.addEventListener('click', () => select(button.dataset.window!));
+      }
+      select(matchMedia('(max-width: 740px)').matches ? 'connect' : 'cone');
+
+      windows.forEach(el => {
+        const pos = { x: 0, y: 0 };
+        let id = -1, sx = 0, sy = 0, bx = 0, by = 0, moved = false;
+        stage.addEventListener('pxl-select', () => { pos.x = pos.y = 0; });
+        el.draggable = false;
+        el.querySelector('img')?.setAttribute('draggable', 'false');
+        el.addEventListener('pointerdown', event => {
+          if (event.button !== 0) return;
+          id = event.pointerId; sx = event.clientX; sy = event.clientY; bx = pos.x; by = pos.y; moved = false;
+          el.setPointerCapture(id);
+        });
+        el.addEventListener('pointermove', event => {
+          if (event.pointerId !== id) return;
+          const dx = event.clientX - sx, dy = event.clientY - sy;
+          if (!moved && Math.hypot(dx, dy) < 5) return;
+          if (!moved) stage.dispatchEvent(new Event('pxl-drag'));
+          moved = true;
+          el.classList.add('dragging');
+          const box = stage.getBoundingClientRect();
+          pos.x = Math.max(-box.width * .12, Math.min(box.width * .12, bx + dx));
+          pos.y = Math.max(-box.height * .1, Math.min(box.height * .1, by + dy));
+          el.style.translate = `${pos.x}px ${pos.y}px`;
+        });
+        const end = (event: PointerEvent) => {
+          if (event.pointerId !== id) return;
+          id = -1;
+          el.classList.remove('dragging');
+          if (event.type !== 'pointerup' || event.pointerType !== 'touch') return;
+          const dx = event.clientX - sx;
+          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(event.clientY - sy)) return;
+          const current = buttons.findIndex(button => button.dataset.window === el.dataset.preview);
+          select(buttons[(current + (dx < 0 ? 1 : -1) + buttons.length) % buttons.length].dataset.window!);
+        };
+        el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+        el.addEventListener('click', event => { if (moved && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); moved = false; } }, true);
       });
-      el.addEventListener('pointermove', event => {
-        if (event.pointerId !== id) return;
-        const dx = event.clientX - sx, dy = event.clientY - sy;
-        if (!moved && Math.hypot(dx, dy) < 5) return;
-        moved = true; el.classList.add('dragging');
-        const box = stage.getBoundingClientRect();
-        pos.x = Math.max(-box.width * .5, Math.min(box.width * .5, bx + dx));
-        pos.y = Math.max(-box.height * .5, Math.min(box.height * .5, by + dy));
-        el.style.translate = `${pos.x}px ${pos.y}px`;
-      });
-      const end = (event: PointerEvent) => { if (event.pointerId === id) { id = -1; el.classList.remove('dragging'); } };
-      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-      el.addEventListener('click', event => { if (moved && event.detail > 0) { event.preventDefault(); event.stopImmediatePropagation(); moved = false; } }, true);
-    });
+    }
   </script>
 </Site>

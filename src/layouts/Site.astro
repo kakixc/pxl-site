@@ -16,7 +16,7 @@ const errorEn = (value: string) => noindex && ru ? value : undefined;
 const absolute = (url: string) => new URL(url, Astro.site).href;
 const canonical = absolute(page(lang, route));
 const siteName = ru ? 'PXL — Простые цифровые сервисы' : 'PXL — Simple digital services';
-const headTitle = route ? `${title} · PXL` : siteName;
+const headTitle = !route ? `PXL · ${title}` : route === 'products' ? title : `${title} · PXL`;
 const ogImage = absolute(asset(`social/${social}.jpg`));
 const entity = { '@type': 'Person', '@id': `${absolute(page('ru'))}#author`, name: 'PXL', alternateName: 'kakixc', url: absolute(page(lang, 'about')), sameAs: [contacts.github] };
 const graph = { '@context': 'https://schema.org', '@graph': [entity, { '@type': 'WebSite', '@id': `${absolute(page('ru'))}#site`, name: 'PXL', alternateName: siteName, url: absolute(page('ru')), inLanguage: ['ru', 'en'], publisher: { '@id': entity['@id'] } }, ...(schema ? [schema] : [])] };
